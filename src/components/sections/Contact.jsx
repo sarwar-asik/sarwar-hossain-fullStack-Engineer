@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Icon from "../ui/Icon";
 import profile from "../../data/profile.json";
+import { VisitorCounterContact } from "../ui/VisitorCounter";
 
 const WHATSAPP_NUM = "8801602819933"; // +880 1602 819933 without + and spaces
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUM}?text=Hi%20Sarwar%2C%20I%20came%20across%20your%20portfolio%20and%20wanted%20to%20connect.`;
@@ -137,6 +138,8 @@ export default function Contact() {
               <span className="whitespace-nowrap text-emerald-600">· response within 24 hrs</span>
             </div>
           )}
+
+          <VisitorCounterContact />
         </div>
 
         <div className="grid lg:grid-cols-[1fr_300px] gap-10 items-start">

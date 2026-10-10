@@ -101,7 +101,9 @@ export default async function handler(req) {
         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
+        // llama-3.x models were retired by Groq (model_not_found → 502)
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+        reasoning_effort: "low",
         messages: [{ role: "system", content: SYSTEM }, ...history],
         stream: true,
         max_tokens: 200,

@@ -53,7 +53,8 @@ function localChatApi(groqKey) {
               Authorization: `Bearer ${groqKey}`,
             },
             body: JSON.stringify({
-              model: 'llama-3.3-70b-versatile',
+              model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
+              reasoning_effort: 'low',
               messages: [{ role: 'system', content: SYSTEM }, ...history],
               stream: true,
               max_tokens: 200,

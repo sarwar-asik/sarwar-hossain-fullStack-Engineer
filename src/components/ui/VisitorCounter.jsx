@@ -39,20 +39,16 @@ function fetchData() {
     _promise = fetch("/api/visitors")
       .then((r) => r.json())
       .then((d) => {
-        console.log(d,'dd','raw is',d._d, 'raw total',d._d?.rawTotal, 'raw unique', d._d?.rawUnique, 'count', d.count);
-        // Support both new { total, unique } and old { count } API shapes
-        const rawTotal = d._d?.rawTotal ?? d._d ?? d.count ?? null;
-        const rawUnique = d._d?.rawUnique ?? d._d ?? d.count ?? null;
+        // Support both new { total, unique } and old { count } API shapes.
+        // No fake fallback numbers: unknown stays null and the UI hides itself.
         _data = {
-          // old API only tracked unique (d.count) — can't derive total visits from it, use floor
-          total: typeof d.total === "number" ? d.total : 620,
-          unique: typeof d.unique === "number" ? d.unique : (typeof d.count === "number" ? d.count : 500),
+          total: typeof d.total === "number" ? d.total : null,
+          unique: typeof d.unique === "number" ? d.unique : typeof d.count === "number" ? d.count : null,
         };
-        console.log("[vc] ac → total:", rawTotal, "unique:", rawUnique,);
         return _data;
       })
       .catch(() => {
-        _data = { total: 620, unique: 500 };
+        _data = { total: null, unique: null };
         return _data;
       });
   }
@@ -76,50 +72,23 @@ function useCountUp(target, duration = 1400) {
   return val;
 }
 
-export function VisitorCounterHero() {
+/* ── Contact variant
+   Social proof next to the "reach me" CTA: "you're one of N visitors"
+*/
+export function VisitorCounterContact() {
   const [data, setData] = useState(null);
-  const totalAnim = useCountUp(data?.total ?? 0);
   const uniqueAnim = useCountUp(data?.unique ?? 0);
-
-  // Ratio animates in sync with the count-up
-  const liveRatio = totalAnim > 0 ? Math.round((uniqueAnim / totalAnim) * 100) : 0;
 
   useEffect(() => {
     onScrollReady(() => fetchData().then(setData));
   }, []);
 
-  if (!data) {
-    return (
-      <div aria-hidden="true" className="flex flex-col gap-1">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700 shrink-0 animate-pulse" />
-          <span className="text-2xl font-bold text-zinc-300 dark:text-zinc-700 tabular-nums">···</span>
-        </div>
-        <div className="font-mono text-xs text-zinc-300 dark:text-zinc-700 pl-3.5">visitors</div>
-      </div>
-    );
-  }
+  if (!data?.unique) return null;
 
   return (
-    <div className="flex flex-col gap-1 select-none" role="status" aria-label={`${data.total.toLocaleString()} total visits, ${data.unique.toLocaleString()} unique`}>
-      {/* Primary — total visits */}
-      <div className="flex items-center gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" aria-hidden="true" />
-        <span className="text-2xl font-bold text-amber-400 tabular-nums" aria-live="polite">
-          {totalAnim.toLocaleString()}
-        </span>
-        <span className="text-xs text-zinc-400 dark:text-zinc-500 font-mono self-end pb-0.5">visits</span>
-      </div>
-
-      {/* Secondary — unique + animated ratio bar */}
-      <div className="pl-3.5 flex items-center gap-2">
-        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-500 tabular-nums">{uniqueAnim.toLocaleString()} unique</span>
-        <div className="relative w-10 h-[3px] rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden" title={`${liveRatio}% unique visitor rate`} aria-hidden="true">
-          <div className="absolute inset-y-0 left-0 bg-amber-500/60 rounded-full" style={{ width: `${liveRatio}%`, transition: "width 50ms linear" }} />
-        </div>
-        <span className="text-[10px] text-zinc-400 dark:text-zinc-600 tabular-nums">{liveRatio}%</span>
-      </div>
-    </div>
+    <p className="mt-3 font-mono text-xs text-zinc-600" role="status" aria-label={`You're one of ${data.unique.toLocaleString()} visitors`}>
+      // you're one of <span className="text-amber-500 tabular-nums">{uniqueAnim.toLocaleString()}</span> visitors so far
+    </p>
   );
 }
 
@@ -133,7 +102,7 @@ export function VisitorCounterFooter() {
     onScrollReady(() => fetchData().then(setData));
   }, []);
 
-  if (!data) return null;
+  if (data?.total == null || data?.unique == null) return null;
 
   return (
     <span className="font-mono text-[11px] text-amber-600/50 dark:text-amber-500/50">

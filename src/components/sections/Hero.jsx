@@ -2,7 +2,6 @@ import { useState } from "react";
 import Icon from "../ui/Icon";
 import Button from "../ui/Button";
 import profile from "../../data/profile.json";
-import { VisitorCounterHero } from "../ui/VisitorCounter";
 
 /* ── Profile photo / avatar ─────────────────────────────── */
 function ProfileAvatar() {
@@ -218,8 +217,6 @@ export default function Hero() {
                   <div className="font-mono text-xs text-zinc-600 mt-0.5">{s.label.toLowerCase().replace(/ /g, "_")}</div>
                 </div>
               ))}
-              <div className="hidden sm:block w-px h-8 bg-zinc-800" aria-hidden="true" />
-              <VisitorCounterHero />
             </div>
 
             {/* CTAs + social */}
