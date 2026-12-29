@@ -1,0 +1,23 @@
+import { useEffect, useRef } from 'react'
+
+/** Calls `run` once, the first time the element is well inside the screen. */
+export function useFirstView(run) {
+  const ref = useRef(null)
+  const latest = useRef(run)
+  useEffect(() => {
+    latest.current = run
+  })
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        latest.current()
+      },
+      { threshold: 0.45 },
+    )
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+  return ref
+}

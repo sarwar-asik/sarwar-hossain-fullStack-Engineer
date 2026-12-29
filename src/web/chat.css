@@ -1,0 +1,28 @@
+#web .over { position: fixed; inset: 0; z-index: 20; background: rgba(8, 14, 24, .5); }
+#web .sheet {
+  position: fixed; z-index: 21; left: 0; right: 0; top: 0; margin: auto; width: min(calc(100% - 48px), 780px); height: min(calc(100dvh - 72px), 760px); transform: translateY(36px); display: flex; flex-direction: column; border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: var(--bg); animation: rise .4s cubic-bezier(.2, .9, .25, 1);
+
+  .sheet-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px 14px 24px; }
+  .who { flex: 1; line-height: 1.25; }
+  .who b { display: block; font-size: 20px; font-weight: 600; }
+  .who span { font-size: 15px; color: var(--soft); }
+  .sheet-head .btn { min-height: 46px; font-size: 17px; }
+  .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 32px 24px; -webkit-user-select: text; user-select: text; }
+  .log:focus-visible { outline-offset: -6px; }
+  .empty { padding: 28px 0 32px; }
+  .empty h2 { margin: 26px 0; font: 600 clamp(38px, 4.4vw, 60px)/1.04 var(--narrow); font-stretch: 75%; letter-spacing: -.03em; text-wrap: balance; }
+  .starters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .starter { font-size: 17px; padding: 0 20px; }
+  .turn { padding: 14px 0 22px; }
+  .asked { display: flex; justify-content: flex-end; }
+  .asked p { margin: 0; max-width: 80%; padding: 12px 20px; border-radius: 24px 24px 6px 24px; background: var(--fill); font-size: 19px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
+  .verdict { margin-top: 10px; font-size: clamp(68px, 7vw, 96px); }
+  .say-more { margin: 6px 0 0; font-size: 21px; line-height: 1.4; font-weight: 500; max-width: 27em; min-height: 2.8em; overflow-wrap: anywhere; }
+  .composer { margin: 0; padding: 0 16px 14px; }
+  .composer-box { display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 24px; border: 2px solid var(--ink); border-radius: 36px; }
+  .composer-box:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+  .small-print { margin: 10px 8px 0; font-size: 14px; line-height: 1.35; color: var(--soft); text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes rise { from { transform: translateY(120px); opacity: 0; } }
