@@ -6,11 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <!-- PWA -->
-    <meta name="theme-color" content="#1d4a86" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Sarwar" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
     <!-- SEO -->
@@ -85,29 +86,10 @@
       ]
     }
     </script>
-
-    <!-- Preload above-fold profile image (shown on the cover) -->
-    <link rel="preload" as="image" href="/portrait.webp" type="image/webp" />
-
-    <!-- Theme: a saved choice, otherwise the system setting. Runs before first paint. -->
-    <script>
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem('sh-theme'); } catch (e) { /* storage blocked */ }
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', dark);
-      })();
-    </script>
+    <!--head-->
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <h1>Sarwar Hossain</h1>
-      <p>Senior backend engineer in Dhaka, Bangladesh. This site needs JavaScript, but you can still
-        <a href="mailto:sarwarasik@gmail.com">email Sarwar</a>, or visit
-        <a href="https://linkedin.com/in/sarwar-asik">LinkedIn</a> and
-        <a href="https://github.com/sarwar-asik">GitHub</a>.</p>
-    </noscript>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="web"><!--web--></div>
+    <div id="phone"><!--phone--></div>
   </body>
 </html>

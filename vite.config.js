@@ -1,79 +1,90 @@
-import { copyFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { Readable } from 'node:stream'
 import { defineConfig, loadEnv } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { VitePWA } from 'vite-plugin-pwa'
-import chatHandler from './api/chat.js'
+import chat from './api/chat.js'
+import visitors from './api/visitors.js'
+import vercel from './vercel.json' with { type: 'json' }
 
-/** Serves the real edge function during `npm run dev`, so there is only one copy of its logic. */
-function localChatApi(env) {
-  return {
-    name: 'local-chat-api',
-    apply: 'serve',
-    configureServer(server) {
-      process.env.GROQ_API_KEY ??= env.GROQ_API_KEY
-      process.env.GROQ_MODEL ??= env.GROQ_MODEL
-
-      server.middlewares.use('/api/chat', async (req, res) => {
+/** Runs the real functions from api/ during `npm run dev` and `npm run preview`, so there is one copy of their logic. */
+function localApi(env) {
+  function use(server) {
+    for (const [path, { fetch: handle }] of Object.entries({ '/api/chat': chat, '/api/visitors': visitors })) {
+      server.middlewares.use(path, async (req, res) => {
         const hasBody = req.method !== 'GET' && req.method !== 'HEAD'
-        const response = await chatHandler(
-          new Request(`http://${req.headers.host}/api/chat`, {
-            method: req.method,
-            headers: { ...req.headers },
-            body: hasBody ? Readable.toWeb(req) : undefined,
-            duplex: 'half',
-          }),
-        )
+        const request = new Request(`http://${req.headers.host}${path}`, {
+          method: req.method,
+          headers: { ...req.headers, 'x-real-ip': req.socket.remoteAddress ?? '' },
+          body: hasBody ? Readable.toWeb(req) : undefined,
+          duplex: 'half',
+        })
+        const response = await handle(request)
         res.writeHead(response.status, Object.fromEntries(response.headers))
         if (response.body) Readable.fromWeb(response.body).pipe(res)
         else res.end()
+      })
+    }
+  }
+  return {
+    name: 'local-api',
+    config() {
+      for (const name of ['GROQ_API_KEY', 'GROQ_MODEL', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'IP_HASH_SECRET']) {
+        if (env[name]) process.env[name] ??= env[name]
+      }
+    },
+    configureServer: use,
+    configurePreviewServer: use,
+  }
+}
+
+/** Gives `npm run preview` the headers that Vercel sends, so the security policy is tested before a deploy. */
+function vercelHeaders() {
+  const rules = vercel.headers.map(({ source, headers }) => ({ matches: new RegExp(`^${source}$`), headers }))
+  return {
+    name: 'vercel-headers',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const { pathname } = new URL(req.url, 'http://localhost')
+        for (const rule of rules) if (rule.matches.test(pathname)) rule.headers.forEach(({ key, value }) => res.setHeader(key, value))
+        next()
       })
     },
   }
 }
 
-/** Vercel serves 404.html, with a 404 status, for unknown paths. The router then shows the NotFound page. */
-function notFoundPage() {
+/** During `npm run dev` the page is rendered in the browser; the build prerenders it instead (scripts/build.mjs). */
+function devPage() {
   return {
-    name: 'not-found-page',
-    apply: 'build',
-    writeBundle: ({ dir }) => copyFile(`${dir}/index.html`, `${dir}/404.html`),
+    name: 'dev-page',
+    apply: 'serve',
+    async transformIndexHtml(html) {
+      const boot = await readFile('src/boot.js', 'utf8')
+      const layouts = ['web', 'phone'].map((name) => `<meta name="layout-${name}" content="/src/${name}/main.jsx">`)
+      return html.replace('<!--head-->', () => `${layouts.join('')}<script>${boot}</script>`).replace(/<!--(web|phone)-->/g, '')
+    },
   }
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [
-    react(),
-    tailwindcss(),
-    VitePWA({
-      strategies: 'injectManifest',
-      srcDir: 'src',
-      filename: 'sw.js',
-      injectRegister: 'script-defer',
-      injectManifest: {
-        globPatterns: ['**/*.{js,css,html,woff2}', 'favicon.svg', 'portrait.webp'],
-        // Only the basic Latin font is worth downloading ahead of time
-        globIgnores: ['404.html', '**/*latin-ext*', '**/*vietnamese*', '**/anek-latin-extra*'],
-      },
-      manifest: {
-        name: 'Sarwar Hossain, senior backend engineer',
-        short_name: 'Sarwar',
-        description: 'Portfolio of Sarwar Hossain, a senior backend engineer in Dhaka.',
-        theme_color: '#1d4a86',
-        background_color: '#dee6e5',
-        display: 'standalone',
-        scope: '/',
-        start_url: '/?source=pwa',
-        categories: ['portfolio'],
-        icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
+export default defineConfig(({ mode, isSsrBuild }) => ({
+  plugins: [localApi(loadEnv(mode, process.cwd(), '')), vercelHeaders(), devPage()],
+  oxc: { jsx: { runtime: 'automatic', importSource: 'react' } },
+  resolve: {
+    // The code is written for React. Preact runs it in 7 KB instead of 60 KB; remove these lines to go back.
+    alias: [
+      { find: /^react\/jsx-(dev-)?runtime$/, replacement: 'preact/jsx-runtime' },
+      { find: 'react-dom/client', replacement: 'preact/compat/client' },
+      { find: 'react-dom/server', replacement: 'preact/compat/server' },
+      { find: /^react(-dom)?$/, replacement: 'preact/compat' },
+    ],
+  },
+  ssr: { noExternal: true },
+  build: {
+    target: 'es2020',
+    cssTarget: ['chrome90', 'safari15', 'firefox100'],
+    modulePreload: { polyfill: false },
+    assetsInlineLimit: 0,
+    ...(!isSsrBuild && {
+      manifest: true,
+      rolldownOptions: { input: { web: 'src/web/main.jsx', phone: 'src/phone/main.jsx' } },
     }),
-    notFoundPage(),
-    localChatApi(loadEnv(mode, process.cwd(), '')),
-  ],
+  },
 }))
