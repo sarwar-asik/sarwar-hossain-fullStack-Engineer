@@ -18,8 +18,9 @@ const addressOf = (request) => request.headers.get('x-real-ip') ?? request.heade
 
 /** A visitor's address as a keyed hash. Without the secret it cannot be turned back into an address by trying them all. */
 export async function visitorId(request) {
-  const secret = process.env.IP_HASH_SECRET
-  if (!secret) throw new Error('IP_HASH_SECRET is not set')
+  // The Redis token is a secret this server always has, so the chat also works before IP_HASH_SECRET is set
+  const secret = process.env.IP_HASH_SECRET || process.env.UPSTASH_REDIS_REST_TOKEN
+  if (!secret) throw new Error('No secret to hash addresses with')
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
   const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(addressOf(request)))
   return Buffer.from(signature).toString('hex').slice(0, 32)
