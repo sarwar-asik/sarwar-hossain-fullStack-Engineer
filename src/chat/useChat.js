@@ -1,21 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { buzz } from '../shared/env'
+import { explain, problemOf } from './problems'
 
 const MAX_SENT = 8
 const TIMEOUT_MS = 25_000
-const EMAIL_INSTEAD = 'Your question is ready to send by email instead.'
-
-const PROBLEMS = {
-  offline: ['Offline.', `This chat needs the internet. ${EMAIL_INSTEAD}`],
-  minute: ['Slow down.', 'That was a lot of questions in one minute. Wait a moment, then ask again.'],
-  day: ['Enough.', `You’ve reached today’s limit. ${EMAIL_INSTEAD}`],
-  busy: ['One moment.', 'The AI is answering other questions. Wait a minute, then ask again.'],
-  site: ['Busy.', `The AI has answered all it can today. ${EMAIL_INSTEAD}`],
-  failed: ['Sorry.', `The answer didn’t arrive. ${EMAIL_INSTEAD}`],
-}
 
 // Kept outside the component, so closing the chat and opening it again shows the same conversation
 let kept = []
+let keptLeft = null
 
 /** An answer opens with a short verdict, such as "Yes." or "Not yet.", which is shown large. */
 export function splitAnswer(text) {
@@ -42,12 +34,6 @@ async function readAnswer(body, onText) {
   }
 }
 
-async function problemOf(response) {
-  if (response.status !== 429) return 'failed'
-  const { limit } = await response.json().catch(() => ({}))
-  return limit in PROBLEMS ? limit : 'site'
-}
-
 const toHistory = (messages) =>
   messages
     .filter((m) => !m.problem)
@@ -60,11 +46,15 @@ export function useChat() {
   const [messages, setMessages] = useState(kept)
   const [draft, setDraft] = useState('')
   const [isBusy, setIsBusy] = useState(false)
+  const [left, setLeft] = useState(keptLeft)
   const request = useRef(null)
 
   useEffect(() => {
     if (!isBusy) kept = messages
   }, [messages, isBusy])
+  useEffect(() => {
+    keptLeft = left
+  }, [left])
   useEffect(() => () => request.current?.abort(), [])
 
   async function ask(text) {
@@ -76,9 +66,9 @@ export function useChat() {
     const before = messages
     let answer = ''
     const show = (change) => setMessages([...before, { question, answer, ...change }])
-    const fail = (problem) => {
-      const [verdict, say] = PROBLEMS[problem]
-      show({ problem, answer: `${verdict} ${say}` })
+    const fail = (problem, resetsAt) => {
+      if (problem === 'day' || problem === 'site') setLeft(0)
+      show({ problem, answer: explain(problem, resetsAt) })
     }
 
     if (!navigator.onLine) return fail('offline')
@@ -95,7 +85,12 @@ export function useChat() {
         body: JSON.stringify({ messages: [...toHistory(before), { role: 'user', content: question }].slice(-MAX_SENT) }),
         signal: controller.signal,
       })
-      if (!response.ok) return fail(await problemOf(response))
+      if (!response.ok) {
+        const { problem, resetsAt } = await problemOf(response)
+        return fail(problem, resetsAt)
+      }
+      const count = response.headers.get('X-Questions-Left')
+      if (count !== null) setLeft(Number(count))
       await readAnswer(response.body, (piece) => {
         answer += piece
         show()
@@ -109,5 +104,5 @@ export function useChat() {
     }
   }
 
-  return { messages, draft, setDraft, isBusy, ask }
+  return { messages, left, draft, setDraft, isBusy, ask }
 }

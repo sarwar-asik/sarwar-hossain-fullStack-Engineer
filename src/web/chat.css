@@ -27,7 +27,8 @@
   .composer-box:focus-within { box-shadow: 0 0 0 2px var(--ink); }
   .say { height: 44px; font-size: 17px; }
   .go { width: 44px; height: 44px; }
-  .small-print { margin: 8px 8px 0; font-size: 13px; line-height: 1.35; color: var(--soft); text-align: center; }
+  .small-print { margin: 8px 8px 0; font-size: 13px; line-height: 1.35; color: var(--soft); text-align: center; text-wrap: balance; }
+  .small-print b { font-weight: 600; color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   #web .chat, #web .chat.is-open { transition: none; }

@@ -4,6 +4,7 @@ import { mailLink } from '../shared/useContact'
 import Icon from '../shared/Icon'
 import Orb from '../shared/Orb'
 import { partsOf, plainText } from './links'
+import { questionsLeft } from './problems'
 import { splitAnswer } from './useChat'
 
 export const statusOf = (isBusy) => (isBusy ? 'Checking his work' : 'Knows his real work')
@@ -48,7 +49,7 @@ function Answer({ message, isWaiting }) {
           )}
         </p>
       )}
-      {message.problem && message.problem !== 'minute' && (
+      {message.problem && message.problem !== 'minute' && message.problem !== 'busy' && (
         <a className="btn mail-instead" href={mailLink('A question from your website', message.question)}>
           Email this question
         </a>
@@ -117,7 +118,9 @@ export function Composer({ chat, inputRef }) {
           <Icon name="up" weight={2.6} />
         </button>
       </div>
-      <p className="small-print">Answers by AI, through Groq. It can be wrong.</p>
+      <p className="small-print">
+        <b>{questionsLeft(chat.left)}</b> Answers by AI, through Groq. It can be wrong.
+      </p>
     </form>
   )
 }

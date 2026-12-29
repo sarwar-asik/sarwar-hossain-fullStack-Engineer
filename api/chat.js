@@ -1,3 +1,4 @@
+import assistant from '../src/data/assistant.json' with { type: 'json' }
 import profile from '../src/data/profile.json' with { type: 'json' }
 import projects from '../src/data/projects.json' with { type: 'json' }
 import skills from '../src/data/skills.json' with { type: 'json' }
@@ -22,7 +23,7 @@ const DAY = 24 * 60 * 60
 // Groq allows 100 questions a day for each of the two models. The limit for the whole site stays below that sum.
 const LIMITS = [
   { name: 'minute', scope: 'visitor', max: 6, seconds: MINUTE },
-  { name: 'day', scope: 'visitor', max: 25, seconds: DAY },
+  { name: 'day', scope: 'visitor', max: assistant.questionsPerDay, seconds: DAY },
   { name: 'site', scope: 'site', max: 150, seconds: DAY },
 ]
 
@@ -95,26 +96,33 @@ function readHistory(body) {
   return history.at(-1)?.role === 'user' ? history : null
 }
 
-/** Counts this question and returns the name of the limit it breaks, if any. */
-async function brokenLimit(request) {
+/** Counts this question. Gives the counters, the one whose limit it breaks if any, and how many questions the visitor has left today. */
+async function count(request) {
   const visitor = await visitorId(request)
   const now = Math.floor(Date.now() / 1000)
-  const counters = LIMITS.map((limit) => ({
-    ...limit,
-    key: `portfolio:chat:${limit.name}:${limit.scope === 'site' ? 'all' : visitor}:${Math.floor(now / limit.seconds)}`,
-  }))
+  const counters = LIMITS.map((limit) => {
+    const period = Math.floor(now / limit.seconds)
+    return {
+      ...limit,
+      key: `portfolio:chat:${limit.name}:${limit.scope === 'site' ? 'all' : visitor}:${period}`,
+      resetsAt: (period + 1) * limit.seconds,
+    }
+  })
   const results = await redis(
     counters.flatMap(({ key, seconds }) => [
       ['INCR', key],
       ['EXPIRE', key, String(seconds)],
     ]),
   )
-  const broken = counters.find(({ max }, i) => results[i * 2] > max)
-  if (broken?.scope === 'visitor') {
-    // A refused question must not use up the day for everyone else
-    await redis(counters.filter((c) => c.scope === 'site').map(({ key }) => ['DECR', key]))
-  }
-  return broken?.name
+  const isOver = ({ max }, i) => results[i * 2] > max
+  const daily = counters.map(({ max }, i) => max - results[i * 2]).filter((_, i) => counters[i].seconds === DAY)
+  return { counters, broken: counters.find(isOver), left: Math.max(0, Math.min(...daily)) }
+}
+
+/** A question that got no answer must not use up the day, neither the visitor's nor everyone's. */
+async function giveBack(counters, broken) {
+  const keys = counters.filter((counter) => counter.seconds === DAY && counter !== broken).map(({ key }) => key)
+  await redis(keys.map((key) => ['DECR', key])).catch((error) => console.error('Question not given back:', error.message))
 }
 
 /** Asks each model in turn until one starts to answer. The text itself may take until UPSTREAM_TIMEOUT_MS. */
@@ -145,6 +153,8 @@ async function askGroq(messages, visitorGone) {
   return refusal
 }
 
+const refuse = (limit, resetsAt) => reply(429, JSON.stringify({ limit, resetsAt }), { 'Content-Type': 'application/json' })
+
 async function handle(request) {
   if (request.method !== 'POST') return reply(405, 'Method Not Allowed', { Allow: 'POST' })
   if (isForeign(request)) return reply(403, 'Forbidden')
@@ -154,23 +164,28 @@ async function handle(request) {
   const history = readHistory(json)
   if (!history) return reply(400, 'Bad Request')
 
-  let limit
+  let counted
   try {
-    limit = await brokenLimit(request)
+    counted = await count(request)
   } catch (error) {
     // Without a working counter anyone could spend the quota, so the chat rests until it is back
     console.error('Chat limit unavailable:', error.message)
     return reply(503, 'Service Unavailable')
   }
-  if (limit) return reply(429, JSON.stringify({ limit }), { 'Content-Type': 'application/json' })
+  const { counters, broken, left } = counted
+  if (broken) {
+    await giveBack(counters, broken)
+    return refuse(broken.name, broken.resetsAt)
+  }
 
   const upstream = await askGroq(toMessages(history), request.signal)
+  if (!upstream?.ok) await giveBack(counters)
   if (upstream?.status === 429) {
     const isShort = Number(upstream.headers.get('retry-after') ?? Infinity) <= SHORT_WAIT_SECONDS
-    return reply(429, JSON.stringify({ limit: isShort ? 'busy' : 'site' }), { 'Content-Type': 'application/json' })
+    return refuse(isShort ? 'busy' : 'site')
   }
   if (!upstream?.ok) return reply(502, 'Service unavailable')
-  return reply(200, upstream.body, { 'Content-Type': 'text/event-stream; charset=utf-8' })
+  return reply(200, upstream.body, { 'Content-Type': 'text/event-stream; charset=utf-8', 'X-Questions-Left': String(left) })
 }
 
 export default { fetch: handle }
