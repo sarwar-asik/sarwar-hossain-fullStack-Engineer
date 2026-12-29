@@ -1,0 +1,44 @@
+/** Helpers for the functions in this folder. Files that start with an underscore are not deployed as functions. */
+
+const encoder = new TextEncoder()
+
+export function reply(status, body = null, headers = {}) {
+  return new Response(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers } })
+}
+
+/** True when the request comes from another site, or from something that sends a broken Origin header. */
+export function isForeign(request) {
+  const origin = request.headers.get('origin')
+  if (!origin) return false
+  return !URL.canParse(origin) || new URL(origin).host !== request.headers.get('host')
+}
+
+/** Vercel sets x-real-ip itself, so a visitor cannot choose it. */
+const addressOf = (request) => request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown'
+
+/** A visitor's address as a keyed hash. Without the secret it cannot be turned back into an address by trying them all. */
+export async function visitorId(request) {
+  const secret = process.env.IP_HASH_SECRET
+  if (!secret) throw new Error('IP_HASH_SECRET is not set')
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(addressOf(request)))
+  return Buffer.from(signature).toString('hex').slice(0, 32)
+}
+
+/** Runs several Redis commands in one round trip and returns their results. */
+export async function redis(commands) {
+  const url = process.env.UPSTASH_REDIS_REST_URL
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN
+  if (!url || !token) throw new Error('Redis is not set up')
+  const response = await fetch(`${url}/pipeline`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(commands),
+    signal: AbortSignal.timeout(3000),
+  })
+  if (!response.ok) throw new Error(`Redis answered ${response.status}`)
+  const results = await response.json()
+  const failed = results.find((item) => item.error)
+  if (failed) throw new Error(`Redis: ${failed.error}`)
+  return results.map((item) => item.result)
+}
