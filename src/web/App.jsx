@@ -15,8 +15,8 @@ import Skills from './Skills'
 import { chatPart, projectPart } from './parts'
 import { useCardMorph } from './useCardMorph'
 
-/** Tells whether any of the watched elements is on screen. The floating button hides while one is. */
-function useAnyVisible() {
+/** Tells whether any of the watched elements is on screen, or inside `rootMargin` around it. */
+function useAnyVisible(rootMargin = '0px') {
   const [isAnyVisible, setIsAnyVisible] = useState(true)
   const seen = useRef(new Set())
   const observer = useRef(null)
@@ -25,10 +25,10 @@ function useAnyVisible() {
     observer.current ??= new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => seen.current[isIntersecting ? 'add' : 'delete'](target))
       setIsAnyVisible(seen.current.size > 0)
-    })
+    }, { rootMargin })
     observer.current.observe(element)
     return () => observer.current.unobserve(element)
-  }, [])
+  }, [rootMargin])
   return [isAnyVisible, watch]
 }
 
@@ -36,7 +36,10 @@ export default function App() {
   const rootRef = useRef(null)
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [open, setOpen] = useState({ index: -1, isMorphing: false })
-  const [isDockHidden, watch] = useAnyVisible()
+  // The floating button waits until the hero's box has gone off the top, and makes room for the pocket, the photos and contact
+  const [isBoxAhead, watchBox] = useAnyVisible('0px 0px 99999px')
+  const [isBusyHere, watch] = useAnyVisible()
+  const isDockHidden = isBoxAhead || isBusyHere
   const [ChatDialog, ensureChat] = useLazyPart(chatPart)
   const [ProjectPage, ensureProject] = useLazyPart(projectPart)
   const morph = useCardMorph(rootRef)
@@ -92,7 +95,7 @@ export default function App() {
         <a className="btn skip" href="#challenges">
           Skip to content
         </a>
-        <Hero onAsk={ask} onAskVisible={watch} />
+        <Hero onAsk={ask} onAskVisible={watchBox} />
         <Challenges />
         <Experience />
         <Projects onOpen={openProject} onNear={projectPart.warm} onPocketVisible={watch} />

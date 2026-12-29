@@ -1,7 +1,7 @@
 @import '../styles/base.css';
 
 #phone {
-  position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; background: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 
   a { color: inherit; }
   button { appearance: none; border: 0; background: none; margin: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -29,7 +29,7 @@
 
   /* ---------- Home ---------- */
   .home { padding: 0; background: #e9edf2; }
-  .home-fit { position: relative; flex: 1 0 auto; min-height: 500px; overflow: hidden; }
+  .home-fit { position: relative; flex: 1 0 auto; min-height: 560px; overflow: hidden; }
   .me { position: absolute; left: 50%; top: 72px; height: 500px; width: auto; transform: translateX(-51%); filter: contrast(1.04) saturate(1.12); }
   .name { position: relative; padding: calc(env(safe-area-inset-top) + 20px) 20px 0; }
   .name h1 { margin: 0; font-size: 34px; }
@@ -48,10 +48,17 @@
     .wheel { height: 132px; }
     .me { height: 400px; top: 58px; }
   }
+  /* Too short for a face under the name, so it goes beside it */
+  @media (max-height: 630px) {
+    .me { height: 290px; top: 4px; left: 78%; }
+  }
 
   /* ---------- Work ---------- */
-  .challenge { flex: 1; min-height: 146px; box-sizing: border-box; padding: 20px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; }
+  .challenge { flex: 1; min-height: 146px; box-sizing: border-box; padding: 20px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
   .challenge.dark { background: #000; color: #fff; }
+  @media (max-width: 340px) {
+    .challenge { min-height: 172px; }
+  }
   .mini-bars { display: block; width: 100%; }
   .mini-bars i { display: block; height: 16px; border-radius: 8px; background: #59626e; }
   .mini-bars i + i { width: 25%; margin-top: 8px; background: #fff; }
@@ -108,7 +115,7 @@
   .fold p + p { padding-bottom: 20px; font-size: 16px; line-height: 1.45; font-weight: 400; color: var(--soft); }
 
   /* ---------- Photos ---------- */
-  .photos { padding: calc(env(safe-area-inset-top) + 22px) 0 calc(env(safe-area-inset-bottom) + 108px); overflow: hidden; background: #e9edf2; }
+  .photos { padding: calc(env(safe-area-inset-top) + 22px) 0 calc(env(safe-area-inset-bottom) + 108px); background: #e9edf2; }
   .photos .title { margin: 0 20px 14px; }
   .search { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 3px 5px 3px 20px; border-radius: 27px; background: #fff; }
   .search:focus-within, .composer-box:focus-within { box-shadow: 0 0 0 3px #1c569e; }
@@ -122,7 +129,7 @@
   .photos .chips button { background: #fff; }
   .photos .chips button[aria-pressed='true'] { background: #000; color: #fff; }
   .found { flex: none; margin: 6px 20px 8px; font-size: 16px; font-weight: 500; color: var(--quiet-ink); }
-  .cloud { flex: 1; min-height: 0; }
+  .cloud { flex: 1 0 230px; }
   .space { position: relative; height: 100%; isolation: isolate; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; }
   .ph { position: absolute; left: 50%; top: 50%; border-radius: 14px; overflow: hidden; background: #c9d1db; will-change: transform; }
   .ph img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

@@ -52,6 +52,8 @@ export function usePan({ axis, onMove, onEnd, ignore }) {
         now.at = time
         handlers.current.onMove(distance)
       },
+      // Without this, Chrome sees a quick pull down as a fling and swallows the next tap
+      ...(axis === 'y' && { onTouchMove: (event) => pan.current?.isLocked && event.preventDefault() }),
       onPointerUp: finish,
       onPointerCancel: finish,
     }
