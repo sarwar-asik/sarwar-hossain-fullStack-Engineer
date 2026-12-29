@@ -138,7 +138,7 @@
 
   /* ---------- Tab bar ---------- */
   .bar { position: absolute; z-index: 4; left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 12px); height: 70px; border-radius: 35px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: 0 0 0 1px rgba(8, 14, 24, .07), 0 10px 30px rgba(8, 14, 24, .14); padding: 5px; box-sizing: border-box; }
-  .pill { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / 5); border-radius: 30px; background: #e6eaef; transition: transform .45s var(--spring); }
+  .pill { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / 5); border-radius: 30px; background: #e6eaef; transition: transform .45s var(--spring), opacity .2s; }
   .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--soft); transition: color .2s; }
   .tab[aria-pressed='true'], .tab.ask { color: #000; }
   .tab > * { transition: transform .25s var(--spring); }
@@ -149,7 +149,7 @@
   /* ---------- A page over the tabs ---------- */
   .detail { position: absolute; inset: 0; z-index: 6; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px); background: #f2f4f7; display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; overflow-y: auto; scrollbar-width: none; box-shadow: -20px 0 50px rgba(8, 14, 24, .12); }
   .back { align-self: flex-start; display: flex; align-items: center; gap: 4px; min-height: 48px; padding-right: 14px; margin-left: -6px; font-size: 18px; font-weight: 600; }
-  .detail .title { margin: 8px 4px 22px; font-size: 46px; line-height: 1; text-wrap: balance; }
+  .detail .title, .contact .title { margin: 8px 4px 22px; font-size: 46px; line-height: 1; text-wrap: balance; }
   .how { margin: 20px 6px 0; font-size: 17px; line-height: 1.42; font-weight: 500; color: var(--quiet-ink); }
   .speed { padding: 26px 20px 20px; }
   .speed .bar-row { margin-bottom: 26px; }
@@ -168,7 +168,7 @@
   .pages div { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding-right: 20px; font-size: 19px; font-weight: 500; }
   .pages div + div { border-top: 1px solid var(--line); }
   .saved { font-size: 17px; color: var(--soft); }
-  .detail .pair { border-radius: 28px; }
+  .detail .pair, .contact .pair { border-radius: 28px; }
   .picks button { min-height: 50px; border-radius: 25px; font-size: 17px; }
   .reply { margin-top: 14px; padding: 24px 22px; min-height: 190px; box-sizing: border-box; }
   .reply p { margin: 18px 0 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }

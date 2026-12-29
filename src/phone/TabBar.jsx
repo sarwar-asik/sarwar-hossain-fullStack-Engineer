@@ -38,9 +38,10 @@ export default function TabBar({ tab, onTab, onAsk }) {
   }
   // The chat button sits in the middle, so the last two tabs are one place further along
   const place = tab < 2 ? tab : tab + 1
+  const isElsewhere = tab >= TABS.length // Contact has no tab of its own
   return (
     <nav className="bar" aria-label="Main">
-      <div className="pill" style={{ transform: `translateX(${place * 100}%)` }} aria-hidden="true" />
+      <div className="pill" style={isElsewhere ? { opacity: 0 } : { transform: `translateX(${place * 100}%)` }} aria-hidden="true" />
       {button(0)}
       {button(1)}
       <button type="button" className="tab ask" aria-haspopup="dialog" {...onAsk}>

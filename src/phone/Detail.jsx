@@ -2,13 +2,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import projects from '../data/projects.json'
 import Icon from '../shared/Icon'
 import ChallengeDetail from './ChallengeDetail'
-import ContactDetail from './ContactDetail'
 import { projectPart } from './parts'
 import { GLIDE_MS, slide } from './slide'
 import { usePan } from './usePan'
 
 /** A page that slides in from the right over the tabs. Swipe it to the right to go back. */
-export default function Detail({ detail, isOpen, baseRef, backTo, onBack, onNext, onGone }) {
+export default function Detail({ detail, isOpen, baseRef, onBack, onNext, onGone }) {
   const pageRef = useRef(null)
   const backRef = useRef(null)
   const project = detail.kind === 'project' ? projects[detail.index] : null
@@ -63,10 +62,9 @@ export default function Detail({ detail, isOpen, baseRef, backTo, onBack, onNext
     >
       <button type="button" className="back" ref={backRef} onClick={onBack}>
         <Icon name="left" size={26} />
-        {backTo}
+        Work
       </button>
       {detail.kind === 'challenge' && <ChallengeDetail id={detail.id} />}
-      {detail.kind === 'contact' && <ContactDetail />}
       {project && <ProjectDetail index={detail.index} onNext={onNext} />}
     </section>
   )

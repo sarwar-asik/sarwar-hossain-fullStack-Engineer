@@ -6,7 +6,8 @@ import Icon from '../shared/Icon'
 import { SETTLED, animateIn } from '../shared/env'
 import { useContact } from '../shared/useContact'
 
-export default function ContactDetail() {
+/** The last section of the page. */
+export default function Contact() {
   const { draft, clocks, mailTo, whatsappTo, topics } = useContact()
   const draftRef = useRef(null)
   const shown = useRef(draft)

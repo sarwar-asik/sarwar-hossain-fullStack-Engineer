@@ -6,6 +6,7 @@ import { closeLayer, openLayer, useFocusReturn } from '../shared/layers'
 import { useLazyPart } from '../shared/lazyPart'
 import { mailLink } from '../shared/useContact'
 import About from './About'
+import Contact from './Contact'
 import Detail from './Detail'
 import Home from './Home'
 import Photos from './Photos'
@@ -13,6 +14,8 @@ import TabBar from './TabBar'
 import Work from './Work'
 import { chatPart, projectPart } from './parts'
 import { useSections } from './useSections'
+
+const CONTACT = 4
 
 export default function App() {
   const { pagerRef, current: tab, goTo } = useSections()
@@ -66,10 +69,11 @@ export default function App() {
   )
 
   const screens = [
-    ['Home', 'screen home', <Home key="home" onHello={() => openDetail({ kind: 'contact' })} />],
+    ['Home', 'screen home', <Home key="home" onHello={() => goTab(CONTACT)} />],
     ['Work', 'screen', <Work key="work" isShown={tab === 1} onChallenge={(id) => openDetail({ kind: 'challenge', id })} onProject={openProject} />],
     ['About', 'screen', <About key="about" isShown={tab === 2} />],
     ['Photos', 'screen photos', <Photos key="photos" isNear={tab >= 2} />],
+    ['Contact', 'screen contact', <Contact key="contact" />],
   ]
 
   return (
@@ -90,7 +94,6 @@ export default function App() {
             detail={detail}
             isOpen={isDetailOpen}
             baseRef={baseRef}
-            backTo={detail.kind === 'contact' ? 'Home' : 'Work'}
             onBack={closeLayer}
             onNext={() => setDetail({ kind: 'project', index: (detail.index + 1) % projects.length })}
             onGone={dropDetail}
