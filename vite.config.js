@@ -1,3 +1,4 @@
+import { copyFile } from 'node:fs/promises'
 import { Readable } from 'node:stream'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -32,6 +33,15 @@ function localChatApi(env) {
   }
 }
 
+/** Vercel serves 404.html, with a 404 status, for unknown paths. The router then shows the NotFound page. */
+function notFoundPage() {
+  return {
+    name: 'not-found-page',
+    apply: 'build',
+    writeBundle: ({ dir }) => copyFile(`${dir}/index.html`, `${dir}/404.html`),
+  }
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
@@ -44,7 +54,7 @@ export default defineConfig(({ mode }) => ({
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,woff2}', 'favicon.svg', 'portrait.webp'],
         // Only the basic Latin font is worth downloading ahead of time
-        globIgnores: ['**/*latin-ext*', '**/*vietnamese*', '**/anek-latin-extra*'],
+        globIgnores: ['404.html', '**/*latin-ext*', '**/*vietnamese*', '**/anek-latin-extra*'],
       },
       manifest: {
         name: 'Sarwar Hossain, senior backend engineer',
@@ -63,6 +73,7 @@ export default defineConfig(({ mode }) => ({
         ],
       },
     }),
+    notFoundPage(),
     localChatApi(loadEnv(mode, process.cwd(), '')),
   ],
 }))
