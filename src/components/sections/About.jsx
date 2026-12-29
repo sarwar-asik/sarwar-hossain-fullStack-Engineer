@@ -1,13 +1,18 @@
 import { useCallback, useState } from 'react'
 import photos from '../../data/gallery.json'
 import profile from '../../data/profile.json'
+import PhotoRow from '../ui/PhotoRow'
 import PhotoViewer from '../ui/PhotoViewer'
 
 const urls = import.meta.glob('../../assets/photos/*.webp', { eager: true, query: '?url', import: 'default' })
-const gallery = photos.map((photo) => ({ ...photo, src: urls[`../../assets/photos/${photo.file}`] }))
+const gallery = photos.map((photo, index) => ({ ...photo, index, src: urls[`../../assets/photos/${photo.file}`] }))
+const middle = Math.ceil(gallery.length / 2)
+const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function About() {
   const [openIndex, setOpenIndex] = useState(null)
+  const [isMoving, setIsMoving] = useState(() => !prefersStill())
+  const isPlaying = isMoving && openIndex === null
   const close = useCallback(() => setOpenIndex(null), [])
 
   return (
@@ -31,30 +36,32 @@ export default function About() {
           </div>
         </div>
 
-        <h3 className="type-title mt-16 lg:mt-24">People, tea and the odd balloon</h3>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mt-24">
+          <h3 className="type-title">People, tea and the odd balloon</h3>
+          <button type="button" className="btn btn-ink" onClick={() => setIsMoving((moving) => !moving)}>
+            {isMoving ? 'Pause photos' : 'Play photos'}
+          </button>
+        </div>
       </div>
 
-      <ul
-        className="photo-strip mt-6 flex snap-x gap-3 overflow-x-auto pb-6 pr-5 lg:mt-8 lg:gap-5"
-        aria-label="Photos"
-      >
-        {gallery.map((photo, index) => (
-          <li key={photo.file} className="shrink-0 snap-start">
-            <button type="button" onClick={() => setOpenIndex(index)} className="block text-left">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-                className="h-64 w-auto bg-ruling lg:h-96"
-              />
-              <span className="type-small mt-2 block">{photo.caption}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-6 space-y-5 lg:mt-8 lg:space-y-7">
+        <PhotoRow
+          photos={gallery.slice(0, middle)}
+          label="Photos, first row"
+          direction={1}
+          isPlaying={isPlaying}
+          imageClass="h-44 lg:h-64"
+          onOpen={setOpenIndex}
+        />
+        <PhotoRow
+          photos={gallery.slice(middle)}
+          label="Photos, second row"
+          direction={-1}
+          isPlaying={isPlaying}
+          imageClass="h-56 lg:h-80"
+          onOpen={setOpenIndex}
+        />
+      </div>
       <div className="h-14 lg:h-20" />
 
       <PhotoViewer photos={gallery} index={openIndex} onChange={setOpenIndex} onClose={close} />

@@ -361,11 +361,13 @@
     }
   }
 
-  .photo-strip {
-    padding-left: calc(var(--margin) + var(--gutter-start));
-    scroll-padding-left: var(--gutter-start);
-    scrollbar-width: thin;
-    scrollbar-color: var(--mark) transparent;
+  /* The rows drift by themselves, so a scrollbar would only flicker along underneath */
+  .photo-row {
+    scrollbar-width: none;
+  }
+
+  .photo-row::-webkit-scrollbar {
+    display: none;
   }
 }
 
