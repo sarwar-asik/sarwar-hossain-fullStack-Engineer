@@ -1,7 +1,7 @@
 [
   {
     "id": "experience",
-    "keys": "how many years much long total seniority senior junior level background career summary overview koto bochor obhiggota অভিজ্ঞতা বছর কত ক্যারিয়ার",
+    "keys": "worked works working employer employers company companies besides anywhere else other history jobs career starconnect how many years much long total seniority senior junior level background career summary overview koto bochor obhiggota অভিজ্ঞতা বছর কত ক্যারিয়ার",
     "text": "Sarwar has four years of professional experience. December 2022 to February 2025: Full Stack Developer at Bright Future Soft, remote. March 2025 to now: StarConnect in Dhaka, on site, first as Backend Engineer and since November 2025 as Senior Software Engineer. His résumé lists these two employers and no others."
   },
   {
@@ -16,7 +16,7 @@
   },
   {
     "id": "bright-future-soft",
-    "keys": "before earlier previously bright future soft previous last former old job company first remote erp shop আগের কোম্পানি চাকরি ager",
+    "keys": "worked employer employers companies besides anywhere else other before earlier previously bright future soft previous last former old job company first remote erp shop আগের কোম্পানি চাকরি ager",
     "text": "At Bright Future Soft, December 2022 to February 2025, remote, he built 6+ business apps for Bangladeshi companies, from ERP systems to a multi-vendor online shop. He linked them to payment gateways, couriers such as Pathao and Steadfast, and the Daraz marketplace. He also split a growing application into services one piece at a time."
   },
   {
@@ -71,7 +71,7 @@
   },
   {
     "id": "security",
-    "keys": "security secure auth authentication authorization login jwt oauth rbac permission role roles rate limit attack abuse সিকিউরিটি নিরাপত্তা",
+    "keys": "security secure auth authentication authorization login jwt oauth rbac permission permissions rate limit attack abuse সিকিউরিটি নিরাপত্তা",
     "text": "He builds sign-in, role-based permissions, input checks and rate limits as a normal part of backend work. In Amader Hatiya he found that links to notices that do not exist could flood the database, and closed that hole."
   },
   {
@@ -86,7 +86,7 @@
   },
   {
     "id": "backend",
-    "keys": "backend back-end node nodejs nestjs express typescript javascript rest api language languages programming best strongest main stack skill skills strong tech technology technologies tools ব্যাকএন্ড ভাষা দক্ষতা স্কিল ki ki pare",
+    "keys": "fit suitable good backend back-end node nodejs nestjs express typescript javascript rest api language languages programming best strongest main stack skill skills strong tech technology technologies tools ব্যাকএন্ড ভাষা দক্ষতা স্কিল ki ki pare",
     "text": "TypeScript and Node.js are his strongest, with NestJS and Express. Around them: PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, Elasticsearch, Docker and AWS. On the front end he uses React and Next.js."
   },
   {
@@ -198,6 +198,11 @@
     "id": "strengths",
     "keys": "strength strengths strong why hire choose best good different special value reason কেন নেব হায়ার শক্তি keno hire",
     "text": "Why hire him: he finishes things end to end, from the requirement to the release and the fix afterwards. He looks for the root cause before he changes code, uses real data instead of guesses, and explains things plainly. His main proof is payments, bookings and AI features used by real customers, and an app he runs alone."
+  },
+  {
+    "id": "hard-problems",
+    "keys": "problem problems solved solve challenge challenges hard hardest difficult proud achievement achievements accomplishment biggest সমস্যা চ্যালেঞ্জ অর্জন",
+    "text": "Problems he has solved: endpoints that went from 800 ms to 200 ms, an AI assistant that cannot make up a price, money given back without losing track of it, seat counts that stay right when people abandon a payment, services that keep working when one breaks, and a ferry timetable that opens without internet. Which one he is most proud of is not known here."
   },
   {
     "id": "weaknesses",
