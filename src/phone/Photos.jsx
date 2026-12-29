@@ -5,12 +5,12 @@ import { cloudPart } from './parts'
 
 const SIZES = { small: '124px', open: '92vw', icon: 22 }
 
-export default function Photos({ isShown }) {
+export default function Photos({ isNear }) {
   const search = usePhotoSearch()
   const [PhotoCloud, ensureCloud] = useLazyPart(cloudPart)
   useEffect(() => {
-    if (isShown) ensureCloud().catch(() => {}) // offline before the first visit: the next visit tries again
-  }, [isShown, ensureCloud])
+    if (isNear) ensureCloud().catch(() => {}) // offline before the first visit: the next visit tries again
+  }, [isNear, ensureCloud])
 
   return (
     <>

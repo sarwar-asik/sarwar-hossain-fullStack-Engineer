@@ -7,14 +7,12 @@
   button { appearance: none; border: 0; background: none; margin: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 3px solid #1c569e; outline-offset: 2px; }
 
-  /* ---------- Frame: tabs side by side, a page that slides over them, a sheet on top ---------- */
+  /* ---------- Frame: one long page of sections, a page that slides over it, a sheet on top ---------- */
   .stage { position: absolute; inset: 0; overflow: hidden; background: #f2f4f7; transform-origin: 50% 0; }
   .base, .pager { position: absolute; inset: 0; }
-  /* Must also sit on each scrolling screen: a scroller does not look further up for it */
-  .pager, .screen { touch-action: pan-y pinch-zoom; }
-  .tabs { display: flex; height: 100%; width: 400%; will-change: transform; }
-  .screen { position: relative; width: 25%; height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 112px); display: flex; flex-direction: column; }
-  .screen::-webkit-scrollbar, .chips::-webkit-scrollbar, .log::-webkit-scrollbar, .detail::-webkit-scrollbar { display: none; }
+  .pager { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-y pinch-zoom; }
+  .screen { position: relative; min-height: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 112px); display: flex; flex-direction: column; }
+  .pager::-webkit-scrollbar, .chips::-webkit-scrollbar, .log::-webkit-scrollbar, .detail::-webkit-scrollbar { display: none; }
   .title { margin: 0 4px 14px; font: 600 38px/1.05 var(--narrow); font-stretch: 75%; letter-spacing: -.025em; }
   .group { background: #fff; border-radius: 26px; overflow: hidden; }
   .press { transition: transform .22s var(--spring); }
@@ -38,8 +36,8 @@
   .next { font-size: 17px; font-weight: 500; color: var(--soft); }
   .reel-frame { position: relative; }
   .reel-frame::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin-top: -25px; border-radius: 16px; background: #eef1f5; }
-  .wheel { position: relative; height: 196px; overflow: hidden; touch-action: pinch-zoom; cursor: grab; font: 600 35px/normal var(--narrow); font-stretch: 75%; letter-spacing: -.02em; -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); }
-  .wheel button { position: absolute; left: 50%; top: 50%; height: 44px; margin-top: -22px; line-height: 44px; white-space: nowrap; font-stretch: inherit; letter-spacing: inherit; touch-action: pinch-zoom; }
+  .wheel { position: relative; height: 196px; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; font: 600 35px/normal var(--narrow); font-stretch: 75%; letter-spacing: -.02em; -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); }
+  .wheel button { position: absolute; left: 50%; top: 50%; height: 44px; margin-top: -22px; line-height: 44px; white-space: nowrap; font-stretch: inherit; letter-spacing: inherit; touch-action: pan-y pinch-zoom; }
   .wheel button:focus-visible { outline-offset: -3px; }
   .proof { margin: 6px auto 14px; font-size: 18px; line-height: 1.32; font-weight: 500; min-height: 2.64em; max-width: 17.5em; text-wrap: balance; }
   .buttons { display: flex; gap: 10px; }
@@ -94,7 +92,7 @@
   .where { margin: 10px 0 0; font-size: 16px; line-height: 1.4; color: var(--soft); }
   .career .cta { flex: none; margin-top: 18px; }
   .slider { flex: none; padding: 12px 20px 8px; }
-  .scrub { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 52px; margin: 0; background: none; touch-action: pinch-zoom; }
+  .scrub { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 52px; margin: 0; background: none; touch-action: pan-y pinch-zoom; }
   .scrub::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #000 var(--p, 0%), #dde2e8 var(--p, 0%)); }
   .scrub::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #000 var(--p, 0%), #dde2e8 var(--p, 0%)); }
   .scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 30px; margin-top: -11px; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px rgba(8, 14, 24, .08), 0 3px 12px rgba(8, 14, 24, .26); }
@@ -115,7 +113,7 @@
   .fold p + p { padding-bottom: 20px; font-size: 16px; line-height: 1.45; font-weight: 400; color: var(--soft); }
 
   /* ---------- Photos ---------- */
-  .photos { padding: calc(env(safe-area-inset-top) + 22px) 0 calc(env(safe-area-inset-bottom) + 108px); background: #e9edf2; }
+  .photos { height: max(100%, 584px); padding: calc(env(safe-area-inset-top) + 22px) 0 calc(env(safe-area-inset-bottom) + 108px); background: #e9edf2; }
   .photos .title { margin: 0 20px 14px; }
   .search { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 3px 5px 3px 20px; border-radius: 27px; background: #fff; }
   .search:focus-within, .composer-box:focus-within { box-shadow: 0 0 0 3px #1c569e; }

@@ -25,6 +25,7 @@ export const restingPose = (geometry, index, count) => rowPose(geometry, offsetO
 
 /**
  * A wheel of choices: drag it, flick it, click a row, or use the arrow keys.
+ * With `geometry.drag: 'x'` it turns with a sideways drag, so that a finger moving up still scrolls the page.
  * Frames are only requested while it is moving.
  */
 export function useWheel({ count, geometry, onTick }) {
@@ -38,6 +39,7 @@ export function useWheel({ count, geometry, onTick }) {
     const state = { position: 0, target: 0, chosen: 0, drag: null, frame: 0, last: 0, isIntro: false }
     let fits = []
 
+    const along = (event) => (geometry.drag === 'x' ? event.clientX : event.clientY)
     const pixelsPerEm = () => parseFloat(getComputedStyle(wheel).fontSize)
     const toPixels = (value) => (geometry.unit === 'em' ? value * pixelsPerEm() : value)
 
@@ -78,19 +80,19 @@ export function useWheel({ count, geometry, onTick }) {
     engine.current = {
       down(event) {
         state.isIntro = false
-        state.drag = { from: event.clientY, start: state.position, last: event.clientY, moved: 0, speed: 0, at: 0 }
+        state.drag = { from: along(event), start: state.position, last: along(event), moved: 0, speed: 0, at: 0 }
         wake()
       },
       move(event) {
         const { drag } = state
         if (!drag) return
         const perRow = toPixels(geometry.row)
-        drag.moved = Math.max(drag.moved, Math.abs(event.clientY - drag.from))
+        drag.moved = Math.max(drag.moved, Math.abs(along(event) - drag.from))
         if (drag.moved > 5 && !wheel.hasPointerCapture(event.pointerId)) wheel.setPointerCapture(event.pointerId)
-        drag.speed = (drag.last - event.clientY) / perRow
-        drag.last = event.clientY
+        drag.speed = (drag.last - along(event)) / perRow
+        drag.last = along(event)
         drag.at = performance.now()
-        state.position = state.target = drag.start + (drag.from - event.clientY) / perRow
+        state.position = state.target = drag.start + (drag.from - along(event)) / perRow
       },
       up(event) {
         const { drag } = state

@@ -5,7 +5,7 @@ import { buzz } from '../shared/env'
 import { PORTRAIT, PORTRAIT_SIZES } from '../shared/portrait'
 import { restingPose, useWheel } from '../shared/useWheel'
 
-const GEOMETRY = { shift: '-50%', reach: 86, unit: 'px', row: 42, flick: 6, speed: 8, fade: 0.32, fadeFar: 0.2, inset: 24 }
+const GEOMETRY = { shift: '-50%', reach: 86, unit: 'px', row: 42, flick: 6, speed: 8, fade: 0.32, fadeFar: 0.2, inset: 24, drag: 'x' }
 const RESTING = roles.map((_, i) => restingPose(GEOMETRY, i, roles.length))
 
 export default function Home({ onHello }) {
