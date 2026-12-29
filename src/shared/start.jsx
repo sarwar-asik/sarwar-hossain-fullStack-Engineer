@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { isIdleStill, savesData, whenIdle } from './env'
+import { watchForUpdate } from './update'
 
 /** Counts a visit once somebody really uses the page. The site never shows these numbers. */
 function countVisit() {
@@ -15,12 +16,14 @@ function countVisit() {
 
 async function afterLoad(parts) {
   if ('serviceWorker' in navigator) {
+    const isReturning = Boolean(navigator.serviceWorker.controller)
     navigator.serviceWorker.register('/sw.js').catch(() => {}) // the site works without it
     // Both layouts share one worker, so the page tells it which files this device uses
-    const { active } = await navigator.serviceWorker.ready
+    const registration = await navigator.serviceWorker.ready
+    watchForUpdate(registration, isReturning)
     if (!savesData()) await Promise.allSettled(parts.map((part) => part.load()))
     const own = performance.getEntriesByType('resource').map((entry) => entry.name)
-    active.postMessage({ keep: own.filter((url) => url.startsWith(`${location.origin}/assets/`)) })
+    registration.active.postMessage({ keep: own.filter((url) => url.startsWith(`${location.origin}/assets/`)) })
   }
   if (import.meta.env.VITE_VERCEL) import('@vercel/analytics').then(({ inject }) => inject(), () => {})
 }

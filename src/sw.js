@@ -1,17 +1,19 @@
 import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
-import { CacheFirst, NetworkFirst } from 'workbox-strategies'
+import { CacheFirst, NetworkOnly } from 'workbox-strategies'
 import { ExpirationPlugin } from 'workbox-expiration'
 
-const PAGES = 'pages-v3'
 const PARTS = 'parts-v1'
 const PICTURES = 'pictures-v1'
 
 // Everything earlier versions of this site stored. The v1 site served pages from the cache first.
 const FIRST_SITE = ['offline-v1', 'images-v1', 'fonts-v1', 'api-v1', 'static-resources-v1', 'contact-v1']
-const OLD_CACHES = [...FIRST_SITE, 'pages-v2', 'images-v2']
+const OLD_CACHES = [...FIRST_SITE, 'pages-v2', 'pages-v3', 'images-v2']
 
-self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('install', (event) => {
+  self.skipWaiting()
+  event.waitUntil(renewParts())
+})
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -29,9 +31,10 @@ self.addEventListener('activate', (event) => {
   )
 })
 
-// Pages: always the latest from the network, with the stored copy when offline.
+// Pages: always the latest from the network. Offline, or after 4 seconds, the page this worker was installed with,
+// because that is the one whose code is stored too. The page then offers the update itself (shared/update.js).
 // Registered before precacheAndRoute so "/" does not match the precached index first.
-const pages = new NetworkFirst({ cacheName: PAGES, networkTimeoutSeconds: 4 })
+const pages = new NetworkOnly({ networkTimeoutSeconds: 4 })
 registerRoute(
   new NavigationRoute(
     async (options) => {
@@ -53,8 +56,19 @@ cleanupOutdatedCaches()
 const parts = new CacheFirst({ cacheName: PARTS, plugins: [new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 60 * 24 * 60 * 60 })] })
 registerRoute(({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith('/assets/'), parts)
 
+/** On an update, fetches the new code of the layouts this device has used, so the new version opens at once and offline. */
+async function renewParts() {
+  if (!(await caches.has(PARTS))) return
+  const cache = await caches.open(PARTS)
+  const stored = (await cache.keys()).map(({ url }) => new URL(url).pathname)
+  const used = Object.entries(__LAYOUTS__).filter(([name]) => stored.some((path) => path.startsWith(`/assets/${name}-`)))
+  const missing = [...new Set(used.flatMap(([, files]) => files))].filter((file) => !stored.includes(file))
+  await Promise.allSettled(missing.map((file) => cache.add(file))) // a failure must not hold back the update
+}
+
 self.addEventListener('message', (event) => {
-  const { keep } = event.data ?? {}
+  const { keep, ask } = event.data ?? {}
+  if (ask === 'version') event.ports[0]?.postMessage(__VERSION__)
   if (!Array.isArray(keep)) return
   event.waitUntil(
     Promise.all(

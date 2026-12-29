@@ -35,6 +35,14 @@ function collect(chunk, kind) {
   return [...(chunk.imports ?? []).flatMap((key) => collect(manifest[key], kind)), ...own]
 }
 
+/** Every script a layout can load, now or later. */
+function everyScript(key, seen = new Set()) {
+  if (seen.has(key)) return []
+  seen.add(key)
+  const { file, imports = [], dynamicImports = [] } = manifest[key]
+  return [file, ...[...imports, ...dynamicImports].flatMap((next) => everyScript(next, seen))]
+}
+
 async function checkPolicy() {
   const policy = JSON.stringify(JSON.parse(await read('vercel.json')).headers)
   const hash = `'sha256-${sha256(boot, 'base64')}'`
@@ -52,7 +60,7 @@ const portrait = `<link rel="preload" as="image" type="image/avif" imagesrcset="
 const fontLink = `<link rel="preload" as="font" type="font/woff2" href="${font}" crossorigin>`
 const fill = (html, parts) => Object.entries(parts).reduce((page, [name, value]) => page.replace(`<!--${name}-->`, () => value), html)
 
-const page = fill(template, {
+const content = fill(template, {
   head: [
     portrait,
     fontLink,
@@ -65,6 +73,9 @@ const page = fill(template, {
   web,
   phone,
 })
+// Same content, same version. The page compares its own with the one of the newest service worker.
+const version = sha256(content, 'hex').slice(0, 16)
+const page = content.replace('</head>', `  <meta name="version" content="${version}">\n  </head>`)
 await writeFile(`${DIST}/index.html`, page)
 
 // Vercel serves 404.html, with a 404 status, for unknown addresses. It needs no JavaScript.
@@ -78,14 +89,18 @@ await writeFile(
 )
 
 const portraitFile = server.srcSetOf(server.PORTRAIT, 'avif').split(', ')[1].split(' ')[0]
+const stored = new Set(shared)
+const layouts = Object.fromEntries(
+  ['web', 'phone'].map((name) => [name, everyScript(`src/${name}/main.jsx`).filter((file) => !stored.has(file)).map((file) => `/${file}`)]),
+)
 const precache = [
-  { url: '/index.html', revision: sha256(page, 'hex').slice(0, 16) },
+  { url: '/index.html', revision: version },
   ...[font, portraitFile, ...shared.map((file) => `/${file}`)].map((url) => ({ url, revision: null })),
 ]
 await build({
   configFile: false,
   logLevel: 'warn',
-  define: { __PRECACHE__: JSON.stringify(precache), 'process.env.NODE_ENV': '"production"' },
+  define: { __PRECACHE__: JSON.stringify(precache), __LAYOUTS__: JSON.stringify(layouts), __VERSION__: JSON.stringify(version), 'process.env.NODE_ENV': '"production"' },
   build: { outDir: DIST, emptyOutDir: false, copyPublicDir: false, target: 'es2020', lib: { entry: 'src/sw.js', formats: ['iife'], name: 'sw', fileName: () => 'sw.js' } },
 })
 

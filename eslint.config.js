@@ -30,6 +30,6 @@ export default defineConfig([
   },
   {
     files: ['src/sw.js'],
-    languageOptions: { globals: { ...globals.serviceworker, __PRECACHE__: 'readonly' } },
+    languageOptions: { globals: { ...globals.serviceworker, __PRECACHE__: 'readonly', __LAYOUTS__: 'readonly', __VERSION__: 'readonly' } },
   },
 ])
