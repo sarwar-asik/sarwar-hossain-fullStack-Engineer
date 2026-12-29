@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import projects from '../data/projects.json'
+import Icon from '../shared/Icon'
 import Orb from '../shared/Orb'
 import { holdPage } from '../shared/holdPage'
 import { closeLayer, openLayer, useFocusReturn } from '../shared/layers'
@@ -15,60 +16,62 @@ import Skills from './Skills'
 import { chatPart, projectPart } from './parts'
 import { useCardMorph } from './useCardMorph'
 
-/** Tells whether any of the watched elements is on screen, or inside `rootMargin` around it. */
-function useAnyVisible(rootMargin = '0px') {
-  const [isAnyVisible, setIsAnyVisible] = useState(true)
-  const seen = useRef(new Set())
-  const observer = useRef(null)
-
-  const watch = useCallback((element) => {
-    observer.current ??= new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => seen.current[isIntersecting ? 'add' : 'delete'](target))
-      setIsAnyVisible(seen.current.size > 0)
-    }, { rootMargin })
-    observer.current.observe(element)
-    return () => observer.current.unobserve(element)
-  }, [rootMargin])
-  return [isAnyVisible, watch]
+/** Tells whether an element is on screen, or inside `rootMargin` around it. */
+function useIsVisible(rootMargin = '0px') {
+  const [isVisible, setIsVisible] = useState(true)
+  const watch = useCallback(
+    (element) => {
+      const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { rootMargin })
+      observer.observe(element)
+      return () => observer.disconnect()
+    },
+    [rootMargin],
+  )
+  return [isVisible, watch]
 }
 
 export default function App() {
   const rootRef = useRef(null)
-  const [isChatOpen, setIsChatOpen] = useState(false)
+  const chatOpenerRef = useRef(null)
+  const [chat, setChat] = useState({ isMounted: false, isOpen: false })
   const [open, setOpen] = useState({ index: -1, isMorphing: false })
-  // The floating button waits until the hero's box has gone off the top, and makes room for the pocket, the photos and contact
-  const [isBoxAhead, watchBox] = useAnyVisible('0px 0px 99999px')
-  const [isBusyHere, watch] = useAnyVisible()
-  const isDockHidden = isBoxAhead || isBusyHere
-  const [ChatDialog, ensureChat] = useLazyPart(chatPart)
+  // The corner button shows between the page's own two chat buttons. The margin makes the first one count until it leaves through the top.
+  const [isBoxAhead, watchBox] = useIsVisible('0px 0px 99999px')
+  const [isCardVisible, watchCard] = useIsVisible()
+  const isLauncherShown = chat.isOpen || !(isBoxAhead || isCardVisible)
+  const [ChatPanel, ensureChat] = useLazyPart(chatPart)
   const [ProjectPage, ensureProject] = useLazyPart(projectPart)
   const morph = useCardMorph(rootRef)
-  const isCovered = isChatOpen || open.index >= 0
+  const isCovered = open.index >= 0
   const openerRef = useFocusReturn(isCovered)
 
   useEffect(() => holdPage(isCovered), [isCovered])
+
+  const closeChat = useCallback(() => {
+    const hadFocus = document.activeElement?.closest('#chat, .launcher')
+    setChat({ isMounted: true, isOpen: false })
+    if (hadFocus) chatOpenerRef.current?.focus({ preventScroll: true })
+  }, [])
 
   const ask = useMemo(
     () => ({
       onPointerEnter: chatPart.warm,
       onFocus: chatPart.warm,
       onClick(event) {
-        openerRef.current = event.currentTarget
+        chatOpenerRef.current = event.currentTarget
         ensureChat().then(
-          () => {
-            setIsChatOpen(true)
-            openLayer(() => setIsChatOpen(false))
-          },
+          () => setChat({ isMounted: true, isOpen: true }),
           () => location.assign(mailLink('A question from your website', 'Hi Sarwar, ')),
         )
       },
     }),
-    [ensureChat, openerRef],
+    [ensureChat],
   )
 
   const openProject = useCallback(
     (index) => {
       openerRef.current = document.activeElement
+      setChat((now) => ({ ...now, isOpen: false }))
       const { id } = projects[index]
       ensureProject().then(() => {
         morph(id, true, (isMorphing) => setOpen({ index, isMorphing }))
@@ -98,17 +101,31 @@ export default function App() {
         <Hero onAsk={ask} onAskVisible={watchBox} />
         <Challenges />
         <Experience />
-        <Projects onOpen={openProject} onNear={projectPart.warm} onPocketVisible={watch} />
+        <Projects onOpen={openProject} onNear={projectPart.warm} />
         <Skills />
-        <Photos onCloudVisible={watch} />
-        <Contact onAsk={ask} onEndVisible={watch} />
-        <div className={isDockHidden ? 'dock' : 'dock is-shown'}>
-          <button type="button" aria-haspopup="dialog" {...ask}>
-            <Orb size="44px" />
-            Ask my AI
-          </button>
-        </div>
+        <Photos />
+        <Contact onAsk={ask} onAskVisible={watchCard} />
       </main>
+      <div inert={isCovered}>
+        {ChatPanel && chat.isMounted && <ChatPanel isOpen={chat.isOpen} onClose={closeChat} />}
+        <button
+          type="button"
+          className={isLauncherShown ? 'launcher is-shown' : 'launcher'}
+          aria-expanded={chat.isOpen}
+          aria-controls="chat"
+          {...ask}
+          onClick={chat.isOpen ? closeChat : ask.onClick}
+        >
+          {chat.isOpen ? (
+            <span className="cross">
+              <Icon name="close" />
+            </span>
+          ) : (
+            <Orb size="44px" />
+          )}
+          {chat.isOpen ? 'Close' : 'Ask my AI'}
+        </button>
+      </div>
       {ProjectPage && open.index >= 0 && (
         <ProjectPage
           index={open.index}
@@ -117,7 +134,6 @@ export default function App() {
           onNext={() => setOpen({ index: (open.index + 1) % projects.length, isMorphing: false })}
         />
       )}
-      {ChatDialog && isChatOpen && <ChatDialog onClose={closeLayer} />}
     </div>
   )
 }

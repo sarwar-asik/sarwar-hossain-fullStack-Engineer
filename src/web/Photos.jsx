@@ -7,11 +7,10 @@ import { cloudPart } from './parts'
 
 const SIZES = { small: '260px', open: '700px', icon: 26 }
 
-export default function Photos({ onCloudVisible }) {
+export default function Photos() {
   const search = usePhotoSearch()
   const stageRef = useRef(null)
   const [PhotoCloud, ensureCloud] = useLazyPart(cloudPart)
-  useEffect(() => onCloudVisible(stageRef.current), [onCloudVisible])
 
   useEffect(() => {
     const observer = new IntersectionObserver(

@@ -27,5 +27,9 @@
       "label": "services in one system"
     }
   ],
-  "overlap": "of our working days overlap"
+  "overlap": "of our working days overlap",
+  "chat": {
+    "title": "Not ready to write yet?",
+    "say": "Ask my AI about my work first. It tells you when it doesn’t know."
+  }
 }

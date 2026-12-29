@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { Composer, Log, Starters, statusOf } from '../chat/ChatParts'
 import { useChat } from '../chat/useChat'
-import '../chat/verdict.css'
+import '../chat/answer.css'
 import Orb from '../shared/Orb'
 import './chat.css'
 import { GLIDE_MS, slide } from './slide'

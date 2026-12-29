@@ -12,12 +12,12 @@
   .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 8px; scrollbar-width: none; -webkit-user-select: text; user-select: text; }
   .log:focus-visible { outline-offset: -4px; }
   .empty { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 0; box-sizing: border-box; }
-  .empty h2 { margin: 26px 0 0; font: 600 42px/1.03 var(--narrow); font-stretch: 75%; letter-spacing: -.03em; text-wrap: balance; }
+  .empty h2 { margin: 22px 0 0; font: 600 36px/1.05 var(--narrow); font-stretch: 75%; letter-spacing: -.03em; text-wrap: balance; }
   .turn { padding: 12px 0 18px; }
   .asked { display: flex; justify-content: flex-end; }
-  .asked p { margin: 0; max-width: 82%; padding: 11px 18px; border-radius: 22px 22px 6px 22px; background: #000; color: #fff; font-size: 18px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
-  .verdict { margin-top: 8px; font-size: 72px; }
-  .say-more { margin: 4px 0 0; font-size: 20px; line-height: 1.38; font-weight: 500; min-height: 2.76em; overflow-wrap: anywhere; }
+  .asked p { margin: 0; max-width: 82%; padding: 11px 18px; border-radius: 22px 22px 6px 22px; background: #000; color: #fff; font-size: 17px; line-height: 1.38; font-weight: 500; overflow-wrap: anywhere; }
+  .verdict { margin-top: 12px; font-size: 44px; }
+  .say-more { margin: 4px 0 0; font-size: 18px; line-height: 1.42; font-weight: 500; overflow-wrap: anywhere; }
   .mail-instead { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; padding: 0 20px; border-radius: 24px; background: #000; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
   .chips button { min-height: 46px; border-radius: 23px; }
   .composer { margin: 0; padding: 0 12px calc(env(safe-area-inset-bottom) + 12px); }

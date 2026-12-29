@@ -23,25 +23,19 @@ function CopyAddress() {
   }
 
   return (
-    <>
-      <div className="mail-line">
-        <button type="button" className="mail" onClick={copy} aria-label={`${profile.email}, copy my email address`}>
-          {profile.email}
-        </button>
-      </div>
-      <p className="copied" aria-live="polite">
-        {isCopied ? 'Copied.' : 'Tap the address to copy it.'}
-      </p>
-    </>
+    <button type="button" className="copy" onClick={copy} title="Copy my email address">
+      <span>{profile.email}</span>
+      <em aria-live="polite">{isCopied ? 'Copied' : 'Copy'}</em>
+    </button>
   )
 }
 
-export default function Contact({ onAsk, onEndVisible }) {
+export default function Contact({ onAsk, onAskVisible }) {
   const { draft, clocks, mailTo, whatsappTo, topics } = useContact()
-  const endRef = useRef(null)
   const draftRef = useRef(null)
+  const askRef = useRef(null)
+  useEffect(() => onAskVisible(askRef.current), [onAskVisible])
   const shownDraft = useRef(draft)
-  useEffect(() => onEndVisible(endRef.current), [onEndVisible])
 
   useEffect(() => {
     if (shownDraft.current === draft) return
@@ -50,7 +44,7 @@ export default function Contact({ onAsk, onEndVisible }) {
   }, [draft])
 
   return (
-    <section className="end" ref={endRef}>
+    <section className="end">
       <div className="hello">
         <div>
           <h2 className="big">{contact.title}</h2>
@@ -103,10 +97,26 @@ export default function Contact({ onAsk, onEndVisible }) {
           <p className="clocks">{clocks?.text}</p>
         </div>
       </div>
-      <CopyAddress />
-      <button type="button" className="big-orb" aria-haspopup="dialog" aria-label="Ask my AI" {...onAsk}>
-        <Orb size="340px" />
-      </button>
+      <div className="ask-first" ref={askRef}>
+        <Orb size="64px" />
+        <div>
+          <h3>{contact.chat.title}</h3>
+          <p>{contact.chat.say}</p>
+        </div>
+        <button type="button" className="btn" aria-haspopup="dialog" {...onAsk}>
+          Ask my AI
+        </button>
+      </div>
+      <footer className="foot">
+        <p>
+          <b>{profile.name}</b>
+          {profile.location}
+        </p>
+        <CopyAddress />
+        <a href={profile.resumeUrl} target="_blank" rel="noopener">
+          Résumé
+        </a>
+      </footer>
     </section>
   )
 }

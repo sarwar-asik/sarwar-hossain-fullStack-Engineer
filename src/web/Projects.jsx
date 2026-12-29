@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import projects from '../data/projects.json'
 import Picture from '../shared/Picture'
 import Pocket from '../shared/Pocket'
@@ -18,13 +17,11 @@ function Card({ project, onOpen, onNear, children }) {
   )
 }
 
-export default function Projects({ onOpen, onNear, onPocketVisible }) {
-  const pocketRef = useRef(null)
-  useEffect(() => onPocketVisible(pocketRef.current.querySelector('.hand')), [onPocketVisible])
+export default function Projects({ onOpen, onNear }) {
   return (
     <section className="sec">
       <h2 className="big">Projects</h2>
-      <div className="duo" ref={pocketRef}>
+      <div className="duo">
         <Card project={starconnect} onOpen={() => onOpen(0)} onNear={onNear}>
           <Picture name="starconnect-find" className="fan f0" sizes="178px" />
           <Picture name="starconnect-meet" className="fan f1" sizes="178px" alt="A live video session on StarConnect" />

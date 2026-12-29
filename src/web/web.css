@@ -178,18 +178,23 @@
   .reach.small { padding: 0 14px; gap: 10px; font-size: 17px; }
   .reach:active { transform: scale(.97); }
   .clocks { margin: 18px 4px 2px; min-height: 1.4em; font-size: 16px; line-height: 1.4; font-weight: 500; color: var(--soft); }
-  .mail-line { container-type: inline-size; margin-top: clamp(44px, 5 * var(--u), 76px); }
-  /* The address is 7.37 times as wide as its font size, so this fills the line */
-  .mail { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; text-align: left; font: 600 clamp(36px, 11.6 * var(--u), 176px)/1.05 var(--narrow); font-size: min(220px, calc(100cqw / 7.38)); font-stretch: 75%; letter-spacing: -.045em; white-space: nowrap; }
-  .copied { margin: 10px 0 0; font-size: 19px; font-weight: 500; color: var(--soft); }
-  .big-orb { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: block; margin: 56px auto -150px; transition: transform .5s var(--spring); }
-  .big-orb:hover { transform: translateY(-34px); }
-  .big-orb .eye { top: 20%; height: 24%; }
+  .ask-first { display: flex; align-items: center; gap: 22px; margin-top: 32px; padding: 24px 28px; border-radius: 36px; background: var(--fill); }
+  .ask-first > div { flex: 1; min-width: 0; }
+  .ask-first h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+  .ask-first p { margin: 4px 0 0; font-size: 18px; line-height: 1.4; font-weight: 500; color: var(--quiet-ink); }
+  .foot { display: flex; align-items: center; gap: 12px 32px; margin-top: clamp(40px, 5 * var(--u), 72px); padding: 22px 0 28px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 500; }
+  .foot p { flex: 1; margin: 0; color: var(--soft); }
+  .foot b { margin-right: 12px; font-weight: 600; color: var(--ink); }
+  .foot a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .copy { appearance: none; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 17px var(--text); cursor: pointer; }
+  .copy em { min-width: 3.6em; padding: 5px 12px; border-radius: 16px; background: var(--fill); font-size: 15px; font-style: normal; text-align: center; }
+  .copy:hover em { background: #dce2ea; }
 
-  /* ---------- Floating button ---------- */
-  .dock { position: sticky; bottom: 16px; z-index: 5; display: flex; justify-content: center; pointer-events: none; height: 60px; margin-top: -76px; opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
-  .dock.is-shown { opacity: 1; transform: none; visibility: visible; transition: opacity .25s, transform .25s; }
-  .dock button { appearance: none; border: 0; cursor: pointer; pointer-events: auto; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 26px 8px 9px; border-radius: 30px; background: var(--ink); color: var(--bg); font: 600 19px var(--text); box-shadow: 0 10px 30px rgba(8, 14, 24, .28); }
+  /* ---------- The chat button in the corner. It opens the panel above it, and closes it again. ---------- */
+  .launcher { appearance: none; position: fixed; z-index: 22; right: clamp(24px, 4vw, 80px); bottom: 24px; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 24px 0 8px; border: 0; border-radius: 30px; background: var(--ink); color: var(--bg); font: 600 18px var(--text); cursor: pointer; box-shadow: 0 10px 30px rgba(8, 14, 24, .28); opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity .2s, transform .25s var(--spring), visibility 0s .25s; }
+  .launcher.is-shown { opacity: 1; transform: none; visibility: visible; transition: opacity .2s, transform .25s var(--spring); }
+  .launcher.is-shown:active { transform: scale(.96); }
+  .cross { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
 
   /* ---------- Wider screens: the page sits in the middle, its two grey areas as cards ---------- */
   @media (min-width: 1340px) {
@@ -213,6 +218,7 @@
   }
   /* The names of the contact buttons need more room than three narrow columns give */
   @media (min-width: 720px) and (max-width: 1000px) {
+    .topic { font-size: 15px; }
     .reaches { grid-template-columns: minmax(0, 1fr); }
     .reach.small { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 4px; font-size: 15px; line-height: 1.2; }
   }
@@ -279,11 +285,10 @@
       .pull:nth-of-type(3) { animation-range: entry 55% entry 95%; }
       .pull:nth-of-type(4) { animation-range: entry 60% entry 100%; }
       .pull:nth-of-type(5) { animation-range: entry 65% contain 5%; }
-      .big-orb { animation: peek linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn, .box, .fcard, .knob, .dock, .big-orb, .pull, .pocket, .fan, .dash, .item, .reach { transition: none; }
+    .btn, .box, .fcard, .knob, .launcher, .pull, .pocket, .fan, .dash, .item, .reach { transition: none; }
   }
 }
 
@@ -293,7 +298,6 @@
 @keyframes slidein { from { translate: 18% 0; } }
 @keyframes tossin { from { translate: 70% 90px; rotate: 22deg; } }
 @keyframes popout { from { translate: 0 170px; } }
-@keyframes peek { from { translate: 0 46%; } }
 
 /* A project card grows into its page and shrinks back */
 ::view-transition-group(job) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }

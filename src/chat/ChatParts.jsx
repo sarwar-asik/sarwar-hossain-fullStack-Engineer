@@ -5,8 +5,6 @@ import Icon from '../shared/Icon'
 import Orb from '../shared/Orb'
 import { splitAnswer } from './useChat'
 
-const REEL = ['Hmm.', 'Yes.', 'No.', 'Maybe.', 'Hmm.']
-
 export const statusOf = (isBusy) => (isBusy ? 'Checking his work' : 'Knows his real work')
 
 export function Starters({ ask, className }) {
@@ -23,29 +21,20 @@ export function Starters({ ask, className }) {
 
 function Answer({ message, isWaiting }) {
   const { verdict, say } = splitAnswer(message.answer)
-  // A few letters may still grow into a verdict, so keep the reel turning until that is settled
-  if (isWaiting && !verdict && say.length <= 16) {
+  // A few letters may still grow into a verdict, so keep the dots until that is settled
+  if (isWaiting && !verdict && say.length <= 24) {
     return (
-      <>
-        <div className="verdict" aria-hidden="true">
-          <div className="reel">
-            {REEL.map((word, i) => (
-              <div key={i}>{word}</div>
-            ))}
-          </div>
-        </div>
-        <p className="say-more" />
-      </>
+      <div className="dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
     )
   }
   return (
     <>
-      {verdict && (
-        <div className="verdict">
-          <div className="landed">{verdict}</div>
-        </div>
-      )}
-      <p className="say-more">{say}</p>
+      {verdict && <div className="verdict">{verdict}</div>}
+      {say && <p className="say-more">{say}</p>}
       {message.problem && message.problem !== 'minute' && (
         <a className="btn mail-instead" href={mailLink('A question from your website', message.question)}>
           Email this question
