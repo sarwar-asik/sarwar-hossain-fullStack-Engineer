@@ -2,7 +2,7 @@
   {
     "id": "experience",
     "keys": "worked works working employer employers company companies besides anywhere else other history jobs career starconnect how many years much long total seniority senior junior level background career summary overview koto bochor obhiggota অভিজ্ঞতা বছর কত ক্যারিয়ার",
-    "text": "Sarwar has four years of professional experience. December 2022 to February 2025: Full Stack Developer at Bright Future Soft, remote. March 2025 to now: StarConnect in Dhaka, on site, first as Backend Engineer and since November 2025 as Senior Software Engineer. His résumé lists these two employers and no others."
+    "text": "Sarwar has more than four years of professional experience. July 2022 to February 2025: Full Stack Developer at Bright Future Soft, remote. March 2025 to now: StarConnect in Dhaka, on site, first as Backend Engineer and since November 2025 as Senior Software Engineer. His résumé lists these two employers and no others."
   },
   {
     "id": "starconnect",
@@ -17,7 +17,7 @@
   {
     "id": "bright-future-soft",
     "keys": "worked employer employers companies besides anywhere else other before earlier previously bright future soft previous last former old job company first remote erp shop আগের কোম্পানি চাকরি ager",
-    "text": "At Bright Future Soft, December 2022 to February 2025, remote, he built 6+ business apps for Bangladeshi companies, from ERP systems to a multi-vendor online shop. He linked them to payment gateways, couriers such as Pathao and Steadfast, and the Daraz marketplace. He also split a growing application into services one piece at a time."
+    "text": "At Bright Future Soft, July 2022 to February 2025, remote, he built 6+ business apps for Bangladeshi companies, from ERP systems to a multi-vendor online shop. He linked them to payment gateways, couriers such as Pathao and Steadfast, and the Daraz marketplace. He also split a growing application into services one piece at a time."
   },
   {
     "id": "speed",
@@ -57,7 +57,7 @@
   {
     "id": "testing",
     "keys": "test tests testing tdd jest supertest unit integration e2e quality coverage qa bug bugs টেস্ট",
-    "text": "He writes unit, integration and end-to-end tests with Jest and SuperTest and has pushed his team towards writing tests first. Releases are blocked until the tests pass. For AI features he keeps a fixed set of questions and checks the answers after each change."
+    "text": "He writes unit, integration and end-to-end tests with Jest and SuperTest and has pushed his team towards writing tests first. His résumé puts coverage at about 80% across unit, integration and end-to-end tests, and about 75% on the critical service paths. Releases are blocked until the tests pass. For AI features he keeps a fixed set of questions and checks the answers after each change."
   },
   {
     "id": "devops",
@@ -226,18 +226,28 @@
   },
   {
     "id": "looking-for",
-    "keys": "looking open available availability hire hiring role roles position job opportunity freelance contract part-time full-time join চাকরি নিয়োগ available",
-    "text": "He is open to new roles in AI, backend and forward deployed engineering. For freelance or contract work, ask him directly by email."
+    "keys": "looking open available availability hire hiring role roles position job opportunity freelance freelancer freelancing contract contractor consultant ফ্রিল্যান্স part-time full-time join চাকরি নিয়োগ available",
+    "text": "Yes, he is open to new roles in AI, backend and forward deployed engineering. He also takes freelance and contract work. His notice period is one month. Next step: write to him at [email]."
   },
   {
     "id": "where",
-    "keys": "remote remotely open where based location live lives city country dhaka bangladesh timezone time zone utc hours overlap remote relocate relocation abroad visa onsite কোথায় থাকেন ঢাকা রিমোট thaken",
-    "text": "He lives in Dhaka, Bangladesh, which is UTC+6 all year. He works on site now and worked remotely for more than two years at Bright Future Soft. Whether he would move abroad is not known here, so for that and for visa questions the headline is \"Not sure.\" without guessing, and the visitor should email him."
+    "keys": "remote remotely open where based location live lives city country dhaka bangladesh timezone time zone utc hours overlap remote relocate relocation move moving বিদেশ বিদেশে যেতে abroad onsite কোথায় থাকেন ঢাকা রিমোট thaken",
+    "text": "He lives in Dhaka, Bangladesh, which is UTC+6 all year. He works on site now and worked remotely for more than two years at Bright Future Soft. Asked whether he would relocate or move, the headline is \"Yes.\": he is willing to move to another city or abroad."
+  },
+  {
+    "id": "visa",
+    "keys": "visa sponsorship sponsor work permit passport ভিসা",
+    "text": "Only for questions about a visa, sponsorship or work permit: the headline is \"Not sure.\" and he answers that himself by email."
+  },
+  {
+    "id": "notice",
+    "keys": "notice period start starting date when join joining soon available availability নোটিশ কবে জয়েন শুরু kobe",
+    "text": "His notice period is one month, so he can start about one month after he accepts an offer. For \"when\" or \"how long\" questions the headline is \"One month.\"."
   },
   {
     "id": "terms",
-    "keys": "salary rate price cost charge pay expectation expected notice period start date when join money hourly বেতন কত টাকা নোটিশ salary koto",
-    "text": "Salary, rates, notice period and start date are not in these notes, so the headline is \"Not sure.\". He answers those himself by email."
+    "keys": "salary rate rates price cost charge pay expectation expected money hourly বেতন কত টাকা salary koto",
+    "text": "Salary and rates are not in these notes, so the headline is \"Not sure.\". He answers those himself by email."
   },
   {
     "id": "contact",
