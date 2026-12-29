@@ -91,15 +91,22 @@ function readHistory(body) {
 async function brokenLimit(request) {
   const visitor = await visitorId(request)
   const now = Math.floor(Date.now() / 1000)
-  const commands = LIMITS.flatMap(({ name, scope, seconds }) => {
-    const key = `portfolio:chat:${name}:${scope === 'site' ? 'all' : visitor}:${Math.floor(now / seconds)}`
-    return [
+  const counters = LIMITS.map((limit) => ({
+    ...limit,
+    key: `portfolio:chat:${limit.name}:${limit.scope === 'site' ? 'all' : visitor}:${Math.floor(now / limit.seconds)}`,
+  }))
+  const results = await redis(
+    counters.flatMap(({ key, seconds }) => [
       ['INCR', key],
       ['EXPIRE', key, String(seconds)],
-    ]
-  })
-  const results = await redis(commands)
-  return LIMITS.find(({ max }, i) => results[i * 2] > max)?.name
+    ]),
+  )
+  const broken = counters.find(({ max }, i) => results[i * 2] > max)
+  if (broken?.scope === 'visitor') {
+    // A refused question must not use up the day for everyone else
+    await redis(counters.filter((c) => c.scope === 'site').map(({ key }) => ['DECR', key]))
+  }
+  return broken?.name
 }
 
 async function handle(request) {
