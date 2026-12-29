@@ -13,8 +13,8 @@ export const LINKS = {
   ...Object.fromEntries(projects.filter((p) => p.links.length).map(({ id, name, links }) => [id, { label: name, url: links[0].url }])),
 }
 
-const CODE_OR_ADDRESS = /\[([a-z-]+)\]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/\S+/gi
-const UNFINISHED_CODE = /\[[a-z-]*$/i
+const CODE_OR_ADDRESS = /\[\s*([a-z-]+)\s*\]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/\S+/gi
+const UNFINISHED_CODE = /\[\s*[a-z-]*\s*$/i
 
 /** Splits an answer into text and links. Codes and addresses that are not in the list are left out. */
 export function partsOf(answer) {

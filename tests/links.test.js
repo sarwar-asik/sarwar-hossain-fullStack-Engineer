@@ -10,6 +10,11 @@ test('a code becomes the real link', () => {
   assert.equal(plainText('Write to him at [email].'), `Write to him at ${LINKS.email.label}.`)
 })
 
+test('spaces inside a code do no harm', () => {
+  assert.deepEqual(urls('[ email ]-এ লিখুন।'), [LINKS.email.url])
+  assert.equal(plainText('Write to [ em'), 'Write to ')
+})
+
 test('an address the AI wrote itself never reaches the visitor', () => {
   assert.deepEqual(urls('Write to wrong.person@example.com'), [LINKS.email.url])
   assert.equal(plainText('See https://example.com/fake now'), 'See  now')
