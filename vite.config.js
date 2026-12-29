@@ -30,7 +30,7 @@ function localApi(env) {
     config() {
       // A name server that drops a question costs 5 seconds on Linux, which looks like a broken chat. Ask again after one.
       process.env.RES_OPTIONS ??= 'timeout:1 attempts:3'
-      for (const name of ['GROQ_API_KEY', 'GROQ_MODEL', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'IP_HASH_SECRET']) {
+      for (const name of ['GROQ_API_KEY', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'IP_HASH_SECRET']) {
         if (env[name]) process.env[name] ??= env[name]
       }
     },

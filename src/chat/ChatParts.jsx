@@ -3,6 +3,7 @@ import assistant from '../data/assistant.json'
 import { mailLink } from '../shared/useContact'
 import Icon from '../shared/Icon'
 import Orb from '../shared/Orb'
+import { partsOf, plainText } from './links'
 import { splitAnswer } from './useChat'
 
 export const statusOf = (isBusy) => (isBusy ? 'Checking his work' : 'Knows his real work')
@@ -34,7 +35,19 @@ function Answer({ message, isWaiting }) {
   return (
     <>
       {verdict && <div className="verdict">{verdict}</div>}
-      {say && <p className="say-more">{say}</p>}
+      {say && (
+        <p className="say-more">
+          {partsOf(say).map(({ text, url }, i) =>
+            url ? (
+              <a key={i} href={url} target="_blank" rel="noopener">
+                {text}
+              </a>
+            ) : (
+              text
+            ),
+          )}
+        </p>
+      )}
       {message.problem && message.problem !== 'minute' && (
         <a className="btn mail-instead" href={mailLink('A question from your website', message.question)}>
           Email this question
@@ -44,7 +57,7 @@ function Answer({ message, isWaiting }) {
   )
 }
 
-/** The conversation. Answers are always plain text. */
+/** The conversation. Answers are plain text; the only links are the ones in links.js. */
 export function Log({ messages, isBusy, orbSize, children }) {
   const logRef = useRef(null)
   const last = messages.at(-1)
@@ -71,7 +84,7 @@ export function Log({ messages, isBusy, orbSize, children }) {
         </div>
       ))}
       <p className="vh" aria-live="polite">
-        {!isBusy && last ? last.answer : ''}
+        {!isBusy && last ? plainText(last.answer) : ''}
       </p>
     </div>
   )

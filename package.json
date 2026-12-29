@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "node scripts/build.mjs",
     "lint": "eslint .",
+    "test": "node --test tests/*.test.js",
     "preview": "vite preview",
     "images": "node scripts/images.mjs"
   },

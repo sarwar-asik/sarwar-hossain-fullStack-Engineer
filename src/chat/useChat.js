@@ -19,7 +19,7 @@ let kept = []
 
 /** An answer opens with a short verdict, such as "Yes." or "Not yet.", which is shown large. */
 export function splitAnswer(text) {
-  const match = /^\s*([^.!?।\n]{1,24}[.!?।])(?:\s+([\s\S]*))?$/.exec(text)
+  const match = /^\s*([^.!?।\n[]{1,24}[.!?।])(?:\s+([\s\S]*))?$/.exec(text)
   return match ? { verdict: match[1], say: match[2] ?? '' } : { verdict: '', say: text.trim() }
 }
 

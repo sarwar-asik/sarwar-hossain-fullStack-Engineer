@@ -1,5 +1,6 @@
 /* The large first words of an answer */
 .verdict { overflow: hidden; font-family: var(--narrow); font-weight: 600; font-stretch: 75%; line-height: 1.15; letter-spacing: -.035em; white-space: nowrap; animation: arrive .3s cubic-bezier(.2, .8, .2, 1); }
+#web .say-more a, #phone .say-more a { font-weight: 600; text-underline-offset: 3px; }
 /* Three dots while the answer is on its way */
 .dots { display: inline-flex; gap: 6px; margin-top: 12px; padding: 15px 18px; border-radius: 6px 20px 20px 20px; background: #eef1f5; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: #59626e; animation: dot 1.1s ease-in-out infinite; }

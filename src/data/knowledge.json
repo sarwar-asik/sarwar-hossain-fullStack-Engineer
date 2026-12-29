@@ -1,0 +1,252 @@
+[
+  {
+    "id": "experience",
+    "keys": "how many years much long total seniority senior junior level background career summary overview koto bochor obhiggota অভিজ্ঞতা বছর কত ক্যারিয়ার",
+    "text": "Sarwar has four years of professional experience. December 2022 to February 2025: Full Stack Developer at Bright Future Soft, remote. March 2025 to now: StarConnect in Dhaka, on site, first as Backend Engineer and since November 2025 as Senior Software Engineer. His résumé lists these two employers and no others."
+  },
+  {
+    "id": "starconnect",
+    "keys": "starconnect current job company work now today role position expert booking platform webinar কাজ চাকরি বর্তমান কোম্পানি কোথায় করেন kothay chakri",
+    "text": "StarConnect is a platform where people book paid video calls and webinars with experts. Sarwar builds its backend: booking, payments, refunds, search, messaging and AI features across 10+ services, mostly in NestJS and TypeScript. He is the most frequent contributor to its core service."
+  },
+  {
+    "id": "ownership",
+    "keys": "lead leader leadership own ownership team manage mentor mentoring review hiring sprint plan planning estimate senior responsibility নেতৃত্ব টিম দায়িত্ব",
+    "text": "He takes features from requirements to release: he plans the work, breaks it down, estimates it and tracks it in sprints. He reviews code and designs, writes technical specs with the product manager and takes part in technical hiring. He leads features and releases, but he has not been a people manager. If asked whether he led a team, the headline is \"A bit.\"."
+  },
+  {
+    "id": "bright-future-soft",
+    "keys": "before earlier previously bright future soft previous last former old job company first remote erp shop আগের কোম্পানি চাকরি ager",
+    "text": "At Bright Future Soft, December 2022 to February 2025, remote, he built 6+ business apps for Bangladeshi companies, from ERP systems to a multi-vendor online shop. He linked them to payment gateways, couriers such as Pathao and Steadfast, and the Daraz marketplace. He also split a growing application into services one piece at a time."
+  },
+  {
+    "id": "speed",
+    "keys": "speed slow fast performance latency optimise optimize optimisation query queries api endpoint 800 200 ms milliseconds response time n+1 index caching scale scaling traffic load দ্রুত স্লো গতি পারফরম্যান্স slow fast korte",
+    "text": "At Bright Future Soft he took the busiest endpoints from 800 ms to 200 ms at p95, meaning 95 of 100 requests were at least that fast. He removed repeated (N+1) queries, added compound indexes and cached the most-read data in Redis. Yes, he can speed up a slow API: he measures first, then fixes the slowest part."
+  },
+  {
+    "id": "payments",
+    "keys": "payment payments pay paid gateway checkout money bkash nagad stripe sslcommerz ssl amarpay card transaction পেমেন্ট টাকা বিকাশ নগদ",
+    "text": "At StarConnect he works with SSLCommerz and Stripe, including refunds. At Bright Future Soft he integrated bKash, Nagad and Amarpay. He checks that a payment confirmation is genuine before the system trusts it, gives each payment its own recorded status, and handles the same confirmation arriving twice without charging twice."
+  },
+  {
+    "id": "architecture",
+    "keys": "architecture architect microservice microservices service services design system distributed monolith event driven scalable from scratch আর্কিটেকচার সিস্টেম ডিজাইন মাইক্রোসার্ভিস",
+    "text": "At StarConnect he designed a system of 10+ services, each deployed on its own. They talk through RabbitMQ, so a broken service holds up no other and catches up when it returns. Before that he split a growing application into services step by step."
+  },
+  {
+    "id": "queues",
+    "keys": "rabbitmq bullmq kafka queue queues message messaging broker async asynchronous background job jobs event events amqp retry",
+    "text": "RabbitMQ and BullMQ are his daily tools for messages between services and background jobs, with retries after a pause. He has used Kafka hands-on in his Study Live server, not in his jobs."
+  },
+  {
+    "id": "realtime",
+    "keys": "realtime real time socket websocket chat video audio call calling webrtc live streaming messaging notification push apns fcm রিয়েলটাইম ভিডিও কল",
+    "text": "He has built live chat with Socket.IO, video calls with WebRTC, booking by time slot, and push notifications for phones. He did this both at StarConnect and in his own Study Live project."
+  },
+  {
+    "id": "search",
+    "keys": "search elasticsearch elastic opensearch full text find filter সার্চ",
+    "text": "He built search on Elasticsearch and OpenSearch at StarConnect and keeps its index in step with the database through messages between services."
+  },
+  {
+    "id": "databases",
+    "keys": "database databases db sql nosql postgresql postgres mysql mongodb mongo redis schema migration transaction prisma typeorm ডাটাবেস",
+    "text": "He works with PostgreSQL, MySQL, MongoDB and Redis: schema design, migrations, indexes, transactions and slow-query fixes. MySQL is what he uses most at StarConnect, MongoDB in Amader Hatiya, and PostgreSQL in his savings app."
+  },
+  {
+    "id": "testing",
+    "keys": "test tests testing tdd jest supertest unit integration e2e quality coverage qa bug bugs টেস্ট",
+    "text": "He writes unit, integration and end-to-end tests with Jest and SuperTest and has pushed his team towards writing tests first. Releases are blocked until the tests pass. For AI features he keeps a fixed set of questions and checks the answers after each change."
+  },
+  {
+    "id": "devops",
+    "keys": "devops cloud aws ec2 s3 docker kubernetes k8s ci cd cicd github actions deploy deployment pipeline linux nginx server infrastructure ক্লাউড ডেপ্লয় সার্ভার",
+    "text": "He ships with Docker and GitHub Actions on AWS (EC2, load balancer, S3) and is at home on Linux. With Kubernetes he deploys, reads logs and debugs; a DevOps team owns the cluster itself."
+  },
+  {
+    "id": "incidents",
+    "keys": "incident production outage debug debugging root cause monitoring logging logs alert alerts tracing observability grafana prometheus on-call problem crash",
+    "text": "He works on live production problems: structured logs and alerts to notice them, then the root cause before the fix, and a short write-up afterwards."
+  },
+  {
+    "id": "security",
+    "keys": "security secure auth authentication authorization login jwt oauth rbac permission role roles rate limit attack abuse সিকিউরিটি নিরাপত্তা",
+    "text": "He builds sign-in, role-based permissions, input checks and rate limits as a normal part of backend work. In Amader Hatiya he found that links to notices that do not exist could flood the database, and closed that hole."
+  },
+  {
+    "id": "integrations",
+    "keys": "integration integrations third party api apis courier pathao steadfast daraz sms whatsapp email webhook partner ইন্টিগ্রেশন",
+    "text": "He has connected payment gateways, SMS, WhatsApp, push services, the couriers Pathao and Steadfast, and the Daraz marketplace. When a partner's API misbehaves he joins the call and works it out with them."
+  },
+  {
+    "id": "customers",
+    "keys": "customer customers client clients talk call calls communication communicate forward deployed stakeholder meeting explain কাস্টমার ক্লায়েন্ট যোগাযোগ",
+    "text": "Yes, he talks to customers. He has joined customer calls to troubleshoot third-party integrations, and he writes requirements with product managers. He explains technical things in short, plain sentences."
+  },
+  {
+    "id": "backend",
+    "keys": "backend back-end node nodejs nestjs express typescript javascript rest api language languages programming best strongest main stack skill skills strong tech technology technologies tools ব্যাকএন্ড ভাষা দক্ষতা স্কিল ki ki pare",
+    "text": "TypeScript and Node.js are his strongest, with NestJS and Express. Around them: PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, Elasticsearch, Docker and AWS. On the front end he uses React and Next.js."
+  },
+  {
+    "id": "frontend",
+    "keys": "frontend front-end react nextjs next css tailwind ui ux interface web website redux fullstack full-stack ফ্রন্টএন্ড",
+    "text": "He is backend first, and builds complete products with React and Next.js: Amader Hatiya, admin tools and this website are examples. He has contributed to the StarConnect web app too."
+  },
+  {
+    "id": "mobile",
+    "keys": "mobile app android ios react native expo flutter swift kotlin capacitor play store phone মোবাইল অ্যাপ",
+    "text": "He has built a savings-group app in React Native with Expo, and the Android version of Amader Hatiya with Capacitor. He does not list native Swift, Kotlin or Flutter work."
+  },
+  {
+    "id": "go",
+    "keys": "go golang গো",
+    "text": "He uses Go in his own time: the server of his savings app is written in Go with PostgreSQL. Go is newer to him than TypeScript, and he has not used it in a job."
+  },
+  {
+    "id": "python",
+    "keys": "python django fastapi flask machine learning ml data science পাইথন",
+    "text": "He uses Python for smaller things: scripts, automation and testing AI models. He has tried Django in early projects. It is not his main language, and he is not a data scientist."
+  },
+  {
+    "id": "rust",
+    "keys": "rust রাস্ট",
+    "text": "The headline is \"Not yet.\", followed by what he uses instead: Rust is not among his tools, TypeScript and Node.js are his strongest, and he is learning Go."
+  },
+  {
+    "id": "other-languages",
+    "keys": "java php laravel c# dotnet .net ruby rails scala elixir spring angular vue c c++ cpp জাভা",
+    "text": "No professional work with Java, C#, Ruby, Angular or Vue is on record. He has solved practice problems in C and C++. TypeScript is his main language."
+  },
+  {
+    "id": "ai",
+    "keys": "ai artificial intelligence llm llms gpt claude openai bedrock groq model models rag embedding embeddings vector agent agents generative engineer built এআই কৃত্রিম বুদ্ধিমত্তা",
+    "text": "At StarConnect he works on an assistant that recommends real experts and cannot invent a price, a content filter on AWS Bedrock that understands context, and an internal tool that turns a Slack message into a checked Jira ticket with the Claude API. Separately, in his own time and not for StarConnect, he has a learning lab for AI agents. He is a backend engineer moving into applied AI, not a researcher."
+  },
+  {
+    "id": "ai-truth",
+    "keys": "hallucination hallucinate make making up invent invented wrong fake price prices reliable trust stop accurate guard ভুল বানিয়ে মিথ্যা দাম",
+    "text": "Yes, he can stop AI making things up in the places that matter. In his assistant the AI may only point to an expert by number. Ordinary server code then takes the name, price and link from the database, and leaves out anyone who does not exist. People can also ask it in Bangla."
+  },
+  {
+    "id": "ai-tickets",
+    "keys": "slack jira ticket tickets claude api structured output zod automation internal tool tools",
+    "text": "He built an internal Slack command on the Claude API. It turns free text into a Jira ticket, checks every field against a schema, and handles bad model output instead of passing it on."
+  },
+  {
+    "id": "ai-lab",
+    "keys": "agent agents agentic mcp model context protocol langgraph langchain multi-agent tool calling function orchestration human approval lab learning এজেন্ট",
+    "text": "In his own AI lab he built a small support team of AI agents with LangGraph and an MCP server: a supervisor decides which agent acts, tools read a sample shop database, and a refund waits for a person's approval. He also breaks it on purpose to test timeouts and retries. It is a learning project with made-up data, not production work."
+  },
+  {
+    "id": "ai-tests",
+    "keys": "eval evals evaluation evaluate test prompt injection iso 29119 llama ollama research paper thesis masters university গবেষণা থিসিস",
+    "text": "For his master's degree he did a case study on testing AI features, following ISO/IEC TR 29119-11. He ran the same bug-report prompt many times on a small local Llama model, with paraphrases, typos and prompt injection, and found that it failed the pass mark in every category. His point: an AI feature needs repeated tests, not one good answer."
+  },
+  {
+    "id": "ai-tools",
+    "keys": "copilot cursor claude code vibe coding assistant tools use workflow productivity",
+    "text": "On his own projects he works with AI coding tools such as Claude Code. He sets the direction, asks for the root cause before a fix, and wants to see it tested before he accepts it. He built this website that way too."
+  },
+  {
+    "id": "hatiya",
+    "keys": "amader hatiya hatiya island launch ferry boat timetable schedule own personal side project app আমাদের হাতিয়া দ্বীপ লঞ্চ প্রজেক্ট",
+    "text": "Amader Hatiya is his own app for the people of Hatiya, an island in Bangladesh reached only by water: launch times, weather and signals, emergency numbers, notices, places to visit and photos, all in Bangla. The promise is to know in five seconds whether to go to the jetty today. He does the design, code, servers and Android version himself. [amader-hatiya]"
+  },
+  {
+    "id": "hatiya-tech",
+    "keys": "hatiya offline pwa service worker internet weak network cache next mongodb capacitor how built works অফলাইন ইন্টারনেট",
+    "text": "Amader Hatiya uses Next.js, TypeScript, MongoDB and Capacitor. It keeps a copy of its pages on the phone. If the network is slow for more than a few seconds, it opens the last saved copy, so the timetable and emergency numbers work with no internet. Every timetable shows when it was last checked, and it never guesses a time or fare."
+  },
+  {
+    "id": "hatiya-load",
+    "keys": "load test k6 capacity crash requests per second stress traffic cpu hatiya",
+    "text": "When Amader Hatiya failed a load test he rebuilt the test on a separate database and found the limit was the processor drawing pages, not the database. He cut the phone page from 357 to 212 KB and added limits per visitor. These figures are from his own machine, not the live server."
+  },
+  {
+    "id": "savings",
+    "keys": "savings somiti group fund deposit ledger expo go postgres money app সমিতি সঞ্চয়",
+    "text": "He is building a private app for a savings group: React Native on the phone, Go and PostgreSQL on the server. Members send deposits, admins approve them, and a mistake can be voided once with a record of who did it. It has fingerprint sign-in and keeps working through network gaps. He also got the Android file from over 100 MB to under 20 MB."
+  },
+  {
+    "id": "doob",
+    "keys": "doob shop ecommerce e-commerce commerce marketplace vendor seller online store দোকান",
+    "text": "Doob is an online shop platform for small businesses in Bangladesh. He worked on the one backend behind shop owners, admins and mobile apps: who may do what, payments, and deployment on AWS. [doob]"
+  },
+  {
+    "id": "erp",
+    "keys": "erp warehouse courier inventory multi-vendor business software",
+    "text": "In the multi-vendor ERP he built the courier and marketplace links, and payment records that match the gateway's. It is client work, so there is no public link."
+  },
+  {
+    "id": "study-live",
+    "keys": "study live room webrtc kafka socket group call github",
+    "text": "Study Live lets a group call, chat and share files in one room. He wrote the realtime server with WebRTC, Socket.IO, Kafka and PostgreSQL. [study-live]"
+  },
+  {
+    "id": "open-source",
+    "keys": "github open source repo repos repository code sample public grpc starter ordain interior portfolio link links projects project প্রজেক্ট গিটহাব",
+    "text": "His public code is on [github]. Good ones to open: [study-live] (realtime calls), [starter] (a ready start for Express and MongoDB) and [grpc] (two services over gRPC). An older one is Ordain, an interior-design booking site with Next.js, PostgreSQL and SSLCommerz. His work code is private."
+  },
+  {
+    "id": "website",
+    "keys": "this website site portfolio built made how preact chat bot assistant you who are তুমি কে বট",
+    "text": "This website is his own: Preact and plain CSS, drawn as ready HTML so it opens fast on cheap phones, and it works offline. This chat is an AI that runs on Groq and answers from notes about his work. It can be wrong. The site does not store the questions, but they do go to Groq."
+  },
+  {
+    "id": "strengths",
+    "keys": "strength strengths strong why hire choose best good different special value reason কেন নেব হায়ার শক্তি keno hire",
+    "text": "Why hire him: he finishes things end to end, from the requirement to the release and the fix afterwards. He looks for the root cause before he changes code, uses real data instead of guesses, and explains things plainly. His main proof is payments, bookings and AI features used by real customers, and an app he runs alone."
+  },
+  {
+    "id": "weaknesses",
+    "keys": "weakness weaknesses weak bad gap gaps lack cannot can't limits improve honest দুর্বলতা",
+    "text": "The headline is \"No Rust yet.\". Honest limits: he does not write Rust. Go and Python are newer to him than TypeScript. He uses Kubernetes but does not run the cluster. His AI work is applied, not research. He is a senior engineer who has not managed people."
+  },
+  {
+    "id": "learning",
+    "keys": "learning learn learns next now studying study interested interest curious future goal শিখছেন শেখা",
+    "text": "Right now he is learning AI agents, MCP, LangGraph and how to test AI, plus Go and how Linux uses processor and memory. He learns by building small projects."
+  },
+  {
+    "id": "education",
+    "keys": "education educated study studied learnt subject degree university study studied school college masters msc bachelor cse jahangirnagar শিক্ষা পড়াশোনা বিশ্ববিদ্যালয় ডিগ্রি porashona",
+    "text": "He is doing an M.Sc. in Computer Science (PMSCS) at Jahangirnagar University, 2025 to 2026, alongside his job."
+  },
+  {
+    "id": "languages",
+    "keys": "english bangla bengali speak spoken language languages hindi arabic fluent ইংরেজি বাংলা",
+    "text": "He speaks Bangla as a native and English at a professional level."
+  },
+  {
+    "id": "looking-for",
+    "keys": "looking open available availability hire hiring role roles position job opportunity freelance contract part-time full-time join চাকরি নিয়োগ available",
+    "text": "He is open to new roles in AI, backend and forward deployed engineering. For freelance or contract work, ask him directly by email."
+  },
+  {
+    "id": "where",
+    "keys": "remote remotely open where based location live lives city country dhaka bangladesh timezone time zone utc hours overlap remote relocate relocation abroad visa onsite কোথায় থাকেন ঢাকা রিমোট thaken",
+    "text": "He lives in Dhaka, Bangladesh, which is UTC+6 all year. He works on site now and worked remotely for more than two years at Bright Future Soft. Whether he would move abroad is not known here, so for that and for visa questions the headline is \"Not sure.\" without guessing, and the visitor should email him."
+  },
+  {
+    "id": "terms",
+    "keys": "salary rate price cost charge pay expectation expected notice period start date when join money hourly বেতন কত টাকা নোটিশ salary koto",
+    "text": "Salary, rates, notice period and start date are not in these notes, so the headline is \"Not sure.\". He answers those himself by email."
+  },
+  {
+    "id": "contact",
+    "keys": "contact email mail whatsapp phone number reach message linkedin talk hire resume cv résumé download যোগাযোগ ইমেইল নম্বর রিজুমি jogajog",
+    "text": "Email is best: [email]. [whatsapp] and [linkedin] work too. For the résumé, say: \"You can open it here: [resume].\""
+  },
+  {
+    "id": "private",
+    "keys": "age old married wife girlfriend family children religion politics address home father mother বয়স বিয়ে পরিবার ধর্ম",
+    "text": "Private life, such as age, family, religion or home address, is not something this chat talks about. The headline is \"That’s private.\" and you offer to answer a question about his work instead."
+  },
+  {
+    "id": "outside-work",
+    "keys": "hobby hobbies fun free time weekend tea adda travel photo photos friends outside শখ অবসর",
+    "text": "The Photos part of this page shows him with his team, at iftar and out with friends. His free time goes into Amader Hatiya and small learning projects. Other hobbies are not in these notes."
+  }
+]
