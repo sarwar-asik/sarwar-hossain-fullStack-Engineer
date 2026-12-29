@@ -34,23 +34,21 @@ export default function Contact() {
       </div>
       <div className="reaches">
         <a className="cta press" href={mailTo}>
-          <BrandIcon name="Email" size={28} />
+          <BrandIcon name="Email" size={22} />
           Email
         </a>
         <a className="cta press" href={whatsappTo} target="_blank" rel="noopener">
-          <BrandIcon name="WhatsApp" size={30} />
+          <BrandIcon name="WhatsApp" size={23} />
           WhatsApp
         </a>
       </div>
       <div className="group profiles">
         {profile.social.map(({ name, handle, url }) => (
           <a key={name} href={url} target="_blank" rel="noopener">
-            <BrandIcon name={name} size={36} />
-            <span>
-              <b>{name}</b>
-              {handle}
-            </span>
-            <Icon name="right" size={20} />
+            <BrandIcon name={name} size={26} />
+            <b>{name}</b>
+            <span>{handle}</span>
+            <Icon name="right" size={16} />
           </a>
         ))}
       </div>

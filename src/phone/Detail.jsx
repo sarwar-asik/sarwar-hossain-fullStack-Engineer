@@ -5,6 +5,7 @@ import ChallengeDetail from './ChallengeDetail'
 import { projectPart } from './parts'
 import { GLIDE_MS, slide } from './slide'
 import { usePan } from './usePan'
+import { sidewaysProps } from '../shared/sideways'
 
 /** A page that slides in from the right over the tabs. Swipe it to the right to go back. */
 export default function Detail({ detail, isOpen, baseRef, onBack, onNext, onGone }) {
@@ -59,6 +60,7 @@ export default function Detail({ detail, isOpen, baseRef, onBack, onNext, onGone
       style={{ background: project?.tint }}
       tabIndex={-1}
       {...pan}
+      {...sidewaysProps}
     >
       <button type="button" className="back" ref={backRef} onClick={onBack}>
         <Icon name="left" size={26} />

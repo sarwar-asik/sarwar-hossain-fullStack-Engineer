@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import projects from '../data/projects.json'
 import { buzz, isIdleStill } from './env'
+import { sidewaysProps } from './sideways'
 
 /** The first two projects have their own cards; the rest live in the pocket. */
 export const FIRST_IN_POCKET = 2
@@ -89,6 +90,7 @@ export function usePocket(onOpen) {
   }
 
   const handProps = {
+    ...sidewaysProps,
     ref: handRef,
     onPointerDown(event) {
       pressedCard.current = cardUnder(event) >= 0

@@ -3,6 +3,7 @@ import gallery from '../data/gallery.json'
 import Icon from '../shared/Icon'
 import Picture from '../shared/Picture'
 import { isCalm, isIdleStill } from '../shared/env'
+import { sidewaysProps } from '../shared/sideways'
 import { globe, ratios, rows } from './cloudLayout'
 
 const REST_TILT = -0.18
@@ -175,6 +176,7 @@ export default function PhotoCloud({ search, sizes }) {
       onPointerUp={release}
       onPointerCancel={release}
       onKeyDown={onKeyDown}
+      {...sidewaysProps}
     >
       {gallery.photos.map((photo, i) => (
         <button key={photo.image} type="button" className="ph" aria-label={`${photo.caption}: ${photo.alt}`} aria-pressed={focus === i} onClick={() => !wasDragged.current && search.toggleFocus(i)}>

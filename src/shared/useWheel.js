@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { isCalm, isIdleStill } from './env'
+import { sidewaysProps } from './sideways'
 
 /** Distance from the chosen row, going the short way round a wheel of `count` rows. */
 function offsetOf(index, position, count) {
@@ -135,6 +136,7 @@ export function useWheel({ count, geometry, onTick }) {
   const goTo = useCallback((index) => engine.current?.goTo(index), [])
 
   const wheelProps = {
+    ...(geometry.drag === 'x' && sidewaysProps),
     ref: wheelRef,
     onPointerDown: (event) => engine.current?.down(event),
     onPointerMove: (event) => engine.current?.move(event),
