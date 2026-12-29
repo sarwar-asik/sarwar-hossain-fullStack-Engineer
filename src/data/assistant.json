@@ -1,0 +1,41 @@
+{
+  "starters": [
+    "Can he speed up our API?",
+    "Can he stop AI making things up?",
+    "Will he talk to our customers?",
+    "Does he write Rust?"
+  ],
+  "facts": [
+    "He took the busiest endpoints from 800 ms to 200 ms, with Redis caching on the most-read data.",
+    "He has joined customer calls to troubleshoot third-party integrations.",
+    "Rust isn’t among his tools yet. TypeScript and Node.js are his strongest.",
+    "He takes payments through bKash, Nagad, Stripe and SSLCommerz, with refunds that are tracked and tested.",
+    "He ships with Docker and GitHub Actions on AWS, and works with Kubernetes."
+  ],
+  "jobs": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "StarConnect",
+      "place": "Dhaka, on site",
+      "period": "March 2025 to now",
+      "note": "Joined as Backend Engineer, senior since November 2025",
+      "points": [
+        "Build booking, payment, refund and AI features for a platform where people book paid video calls and webinars with experts.",
+        "Work across the 10+ services behind the app, and am the most frequent contributor to its core service.",
+        "Look after releases: automated tests, CI/CD in GitHub Actions, Docker and Kubernetes on AWS, and the alerts that say when something is wrong."
+      ]
+    },
+    {
+      "title": "Full Stack Developer",
+      "company": "Bright Future Soft",
+      "place": "Dhaka, remote",
+      "period": "December 2022 to February 2025",
+      "note": null,
+      "points": [
+        "Built business software for Bangladeshi companies: ERP systems and a multi-vendor online shop.",
+        "Connected it to bKash, Nagad and Amarpay for payments, and to Pathao, Steadfast and Daraz for deliveries and orders.",
+        "Added live chat and notifications, reworked slow database queries, and split a growing application into services one piece at a time."
+      ]
+    }
+  ]
+}

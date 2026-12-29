@@ -1,16 +1,198 @@
-[
-  { "file": "at-desk.webp", "width": 950, "height": 1200, "alt": "Sarwar looking up from behind two monitors", "caption": "At my desk" },
-  { "file": "team-meeting.webp", "width": 1200, "height": 900, "alt": "The team seated around a long white meeting table", "caption": "Team meeting" },
-  { "file": "tea-break.webp", "width": 1200, "height": 995, "alt": "Sarwar and three colleagues drinking tea around a small table", "caption": "Tea and adda" },
-  { "file": "office-iftar.webp", "width": 1200, "height": 900, "alt": "Colleagues on stage with gift boxes at the office iftar", "caption": "Office iftar" },
-  { "file": "office-group.webp", "width": 1200, "height": 900, "alt": "A group selfie of about twenty colleagues in the office", "caption": "Most of the office" },
-  { "file": "laptop.webp", "width": 900, "height": 1200, "alt": "Sarwar working on a laptop with a cup of tea, balloons behind", "caption": "Working beside somebody's balloons" },
-  { "file": "alumni-iftar.webp", "width": 1200, "height": 800, "alt": "A large crowd photographed from above in a garden", "caption": "Alumni iftar" },
-  { "file": "office-iftar-gift.webp", "width": 1030, "height": 1200, "alt": "Sarwar receiving a gift box from the CTO", "caption": "With the CTO at iftar" },
-  { "file": "street-friends.webp", "width": 1200, "height": 900, "alt": "Sarwar taking a selfie with friends on a Dhaka street", "caption": "Out with friends" },
-  { "file": "alumni-event.webp", "width": 1200, "height": 800, "alt": "A group of about thirty alumni posing in a hall", "caption": "Alumni event" },
-  { "file": "course-event.webp", "width": 1200, "height": 900, "alt": "Four people in front of a web development course banner", "caption": "Course meet-up" },
-  { "file": "wedding-gift.webp", "width": 1029, "height": 960, "alt": "Colleagues presenting a wedding gift", "caption": "A wedding gift for a colleague" },
-  { "file": "new-year-card.webp", "width": 900, "height": 1200, "alt": "A New Year 2026 card held over a desk", "caption": "New Year card, 2026" },
-  { "file": "office-shelf.webp", "width": 1200, "height": 900, "alt": "Sarwar pointing at a StarConnect sign on an office shelf", "caption": "At the office" }
-]
+{
+  "words": [
+    "tea",
+    "iftar",
+    "friends",
+    "team",
+    "gifts",
+    "me"
+  ],
+  "photos": [
+    {
+      "image": "at-desk",
+      "caption": "At my desk",
+      "alt": "Sarwar looking up from behind two monitors",
+      "tags": [
+        "me",
+        "work",
+        "desk",
+        "office",
+        "code",
+        "screen"
+      ]
+    },
+    {
+      "image": "team-meeting",
+      "caption": "Team meeting",
+      "alt": "The team seated around a long white meeting table",
+      "tags": [
+        "team",
+        "work",
+        "office",
+        "meeting",
+        "table",
+        "colleagues"
+      ]
+    },
+    {
+      "image": "tea-break",
+      "caption": "Tea and adda",
+      "alt": "Sarwar and three colleagues drinking tea around a small table",
+      "tags": [
+        "tea",
+        "team",
+        "break",
+        "adda",
+        "colleagues"
+      ]
+    },
+    {
+      "image": "office-iftar",
+      "caption": "Office iftar",
+      "alt": "Colleagues on stage with gift boxes at the office iftar",
+      "tags": [
+        "iftar",
+        "ramadan",
+        "team",
+        "gifts",
+        "colleagues",
+        "party"
+      ]
+    },
+    {
+      "image": "office-group",
+      "caption": "Most of the office",
+      "alt": "A group selfie of about twenty colleagues in the office",
+      "tags": [
+        "team",
+        "office",
+        "selfie",
+        "colleagues"
+      ]
+    },
+    {
+      "image": "laptop",
+      "caption": "Working beside somebody’s balloons",
+      "alt": "Sarwar working on a laptop with a cup of tea, balloons behind",
+      "tags": [
+        "me",
+        "work",
+        "laptop",
+        "tea",
+        "balloons",
+        "code",
+        "party"
+      ]
+    },
+    {
+      "image": "alumni-iftar",
+      "caption": "Alumni iftar",
+      "alt": "A large crowd photographed from above in a garden",
+      "tags": [
+        "iftar",
+        "ramadan",
+        "alumni",
+        "friends",
+        "crowd",
+        "garden"
+      ]
+    },
+    {
+      "image": "office-iftar-gift",
+      "caption": "With the CTO at iftar",
+      "alt": "Sarwar receiving a gift box from the CTO",
+      "tags": [
+        "iftar",
+        "ramadan",
+        "gifts",
+        "cto",
+        "boss",
+        "me"
+      ]
+    },
+    {
+      "image": "street-friends",
+      "caption": "Out with friends",
+      "alt": "Sarwar taking a selfie with friends on a Dhaka street",
+      "tags": [
+        "friends",
+        "street",
+        "dhaka",
+        "selfie",
+        "me"
+      ]
+    },
+    {
+      "image": "alumni-event",
+      "caption": "Alumni event",
+      "alt": "A group of about thirty alumni posing in a hall",
+      "tags": [
+        "alumni",
+        "friends",
+        "crowd",
+        "event"
+      ]
+    },
+    {
+      "image": "course-event",
+      "caption": "Course meet-up",
+      "alt": "Four people in front of a web development course banner",
+      "tags": [
+        "alumni",
+        "friends",
+        "course",
+        "learning",
+        "event",
+        "code"
+      ]
+    },
+    {
+      "image": "wedding-gift",
+      "caption": "A wedding gift for a colleague",
+      "alt": "Colleagues presenting a wedding gift",
+      "tags": [
+        "gifts",
+        "wedding",
+        "team",
+        "colleagues",
+        "party"
+      ]
+    },
+    {
+      "image": "new-year-card",
+      "caption": "New Year card, 2026",
+      "alt": "A New Year 2026 card held over a desk",
+      "tags": [
+        "gifts",
+        "new",
+        "year",
+        "card",
+        "desk",
+        "party"
+      ]
+    },
+    {
+      "image": "office-shelf",
+      "caption": "At the office",
+      "alt": "Sarwar pointing at a StarConnect sign on an office shelf",
+      "tags": [
+        "me",
+        "office",
+        "work",
+        "shelf"
+      ]
+    },
+    {
+      "image": "id-card",
+      "caption": "My work card",
+      "alt": "Sarwar’s StarConnect work card, with a photo, name and job title",
+      "tags": [
+        "me",
+        "office",
+        "work",
+        "card",
+        "id"
+      ]
+    }
+  ]
+}

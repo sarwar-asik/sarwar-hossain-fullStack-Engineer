@@ -1,12 +1,79 @@
 [
-  { "category": "Languages and frameworks", "items": ["TypeScript", "Node.js", "NestJS", "Express.js"] },
-  { "category": "Databases", "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis"] },
-  { "category": "Queues and background jobs", "items": ["RabbitMQ", "BullMQ", "Kafka"] },
-  { "category": "Search", "items": ["Elasticsearch", "OpenSearch"] },
-  { "category": "Payments", "items": ["Stripe", "SSLCommerz", "bKash", "Nagad", "Amarpay"] },
-  { "category": "Chat and video calls", "items": ["WebRTC", "Socket.IO", "Pusher", "Agora"] },
-  { "category": "AI", "items": ["AWS Bedrock", "Claude API", "Embeddings", "RAG"] },
-  { "category": "Cloud and monitoring", "items": ["Docker", "Kubernetes", "AWS", "GitHub Actions", "Grafana", "Prometheus"] },
-  { "category": "Testing", "items": ["Jest", "SuperTest"] },
-  { "category": "Frontend", "items": ["React", "Next.js"] }
+  {
+    "name": "AI",
+    "say": "Free text goes in, a checked ticket comes out.",
+    "items": [
+      "Claude API",
+      "AWS Bedrock",
+      "RAG and embeddings",
+      "Tool calling",
+      "Evals"
+    ]
+  },
+  {
+    "name": "Backend",
+    "say": "10+ services, each deployed on its own.",
+    "items": [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "Express",
+      "REST and gRPC"
+    ]
+  },
+  {
+    "name": "Data",
+    "say": "Slow queries rewritten, hot reads cached.",
+    "items": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Elasticsearch"
+    ]
+  },
+  {
+    "name": "Real time",
+    "say": "Live chat and video calls, built in.",
+    "items": [
+      "WebRTC",
+      "Socket.IO",
+      "RabbitMQ",
+      "BullMQ",
+      "Kafka"
+    ]
+  },
+  {
+    "name": "Payments",
+    "say": "Every payment and refund has a recorded status.",
+    "items": [
+      "Stripe",
+      "SSLCommerz",
+      "bKash",
+      "Nagad",
+      "Amarpay"
+    ]
+  },
+  {
+    "name": "Cloud",
+    "say": "Nothing ships until the tests pass.",
+    "items": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "Grafana and Prometheus"
+    ]
+  },
+  {
+    "name": "Frontend",
+    "say": "Web apps, and an Android app I run myself.",
+    "items": [
+      "React",
+      "Next.js",
+      "React Native",
+      "Capacitor",
+      "Tailwind CSS"
+    ]
+  }
 ]

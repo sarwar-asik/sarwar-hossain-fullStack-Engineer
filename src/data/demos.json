@@ -1,0 +1,36 @@
+{
+  "speed": {
+    "title": "Feel 800 ms become 200 ms.",
+    "short": "800 ms became 200 ms",
+    "how": "How: Redis caching on the most-read data.",
+    "bars": [
+      {
+        "name": "Before",
+        "ms": 800
+      },
+      {
+        "name": "After",
+        "ms": 200
+      }
+    ]
+  },
+  "offline": {
+    "title": "Cut the internet. It still opens.",
+    "short": "No internet, still opens",
+    "how": "How: the app keeps a copy of its pages on the phone.",
+    "pages": [
+      "Launch times",
+      "Weather",
+      "Emergency numbers"
+    ]
+  },
+  "invented": {
+    "title": "Ask the AI for someone who isn’t real.",
+    "short": "AI that can’t invent people",
+    "how": "How: the AI only points to a record. Ordinary code fills in the name and the price.",
+    "real": "Found. The name and price come from the database, not from the AI.",
+    "realShort": "Found. The name and price come from the database.",
+    "fake": "Not in the database, so the answer leaves them out.",
+    "idle": "Pick one and see what comes back."
+  }
+}

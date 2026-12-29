@@ -1,30 +1,26 @@
 [
   {
-    "id": "starconnect",
-    "title": "Senior Software Engineer",
-    "company": "StarConnect",
-    "url": "https://www.starconnect.com",
-    "place": "Dhaka, on site",
-    "period": "March 2025 to now",
-    "note": "Joined as Backend Engineer, senior since November 2025",
-    "points": [
-      "Build booking, payment, refund and AI features for a platform where people book paid video calls and webinars with experts.",
-      "Work across the 10+ services behind the app, and am the most frequent contributor to its core service.",
-      "Look after releases: automated tests, CI/CD in GitHub Actions, Docker and Kubernetes on AWS, and the alerts that say when something is wrong."
-    ]
+    "when": "2022",
+    "title": "Full-stack developer",
+    "did": "Built 6+ business apps, from ERP systems to a multi-vendor shop.",
+    "where": "Bright Future Soft, remote"
   },
   {
-    "id": "bright-future-soft",
-    "title": "Full Stack Developer",
-    "company": "Bright Future Soft",
-    "url": "https://www.brightfuturesoft.com",
-    "place": "Dhaka, remote",
-    "period": "December 2022 to February 2025",
-    "note": null,
-    "points": [
-      "Built business software for Bangladeshi companies: ERP systems and a multi-vendor online shop.",
-      "Connected it to bKash, Nagad and Amarpay for payments, and to Pathao, Steadfast and Daraz for deliveries and orders.",
-      "Added live chat and notifications, reworked slow database queries, and split a growing application into services one piece at a time."
-    ]
+    "when": "2025",
+    "title": "Backend engineer",
+    "did": "Designed a system of 10+ services from scratch.",
+    "where": "StarConnect, Dhaka"
+  },
+  {
+    "when": "Now",
+    "title": "Senior software engineer",
+    "did": "I own features from plan to release, review code, and fix what breaks in production.",
+    "where": "StarConnect, Dhaka. M.Sc. in Computer Science, 2025 to 2026"
+  },
+  {
+    "when": "Next",
+    "title": "Your team",
+    "did": "I’m open to new roles in AI, backend and forward deployed engineering.",
+    "where": ""
   }
 ]

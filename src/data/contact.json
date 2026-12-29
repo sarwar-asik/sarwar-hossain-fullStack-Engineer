@@ -1,0 +1,31 @@
+{
+  "title": "Bring me something hard",
+  "topics": [
+    {
+      "label": "A role",
+      "subject": "A role for you",
+      "draft": "Hi Sarwar, we have a role I think fits you."
+    },
+    {
+      "label": "A project",
+      "subject": "A project for you",
+      "draft": "Hi Sarwar, I have a project I’d like your help with."
+    },
+    {
+      "label": "A question",
+      "subject": "A quick question",
+      "draft": "Hi Sarwar, I have a quick question for you."
+    }
+  ],
+  "stats": [
+    {
+      "figure": "4+",
+      "label": "years building products"
+    },
+    {
+      "figure": "10+",
+      "label": "services in one system"
+    }
+  ],
+  "overlap": "of our working days overlap"
+}

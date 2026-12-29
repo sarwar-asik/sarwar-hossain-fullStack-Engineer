@@ -1,56 +1,327 @@
 [
   {
-    "id": "amader-hatiya",
-    "title": "Amader Hatiya",
-    "kind": "Personal project",
-    "description": "A Bangla app for the people of Hatiya island: launch times, weather, emergency numbers, notices and places to visit.",
-    "role": "I design, build and run it, including the Android version.",
-    "tech": ["Next.js", "TypeScript", "MongoDB", "Capacitor"],
-    "link": {"label": "Open the app", "url": "https://www.amaderhatiya.com"}
+    "id": "starconnect",
+    "name": "StarConnect",
+    "kind": "Expert sessions online",
+    "line": "Book an expert, meet on video",
+    "tint": "#E7E4F7",
+    "why": "You have a question. Someone out there knows the answer. StarConnect puts you both in one call.",
+    "did": "I build the backend: 10+ services for search, booking, payments and live calls.",
+    "tech": [
+      "NestJS",
+      "RabbitMQ",
+      "Elasticsearch",
+      "Redis",
+      "MySQL",
+      "WebRTC",
+      "Kubernetes"
+    ],
+    "steps": [
+      {
+        "title": "Find",
+        "say": "Elasticsearch finds the right expert. A booked seat is held for a few minutes, then frees itself."
+      },
+      {
+        "title": "Meet",
+        "say": "One-to-one and group video calls over WebRTC."
+      },
+      {
+        "title": "Message",
+        "say": "Live chat between people and experts."
+      },
+      {
+        "title": "Get paid",
+        "say": "SSLCommerz or Stripe. No payment counts until it’s checked."
+      }
+    ],
+    "layout": "phone",
+    "shots": [
+      {
+        "image": "starconnect-find",
+        "alt": "StarConnect search, with a list of matched experts"
+      },
+      {
+        "image": "starconnect-meet",
+        "alt": "A live video session on StarConnect"
+      },
+      {
+        "image": "starconnect-message",
+        "alt": "StarConnect messages"
+      },
+      {
+        "image": "starconnect-earnings",
+        "alt": "An expert’s earnings on StarConnect"
+      }
+    ],
+    "links": [
+      {
+        "label": "Visit StarConnect",
+        "url": "https://www.starconnect.com"
+      },
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.starconnect"
+      }
+    ]
   },
   {
     "id": "doob",
-    "title": "Doob",
-    "kind": "Client product",
-    "description": "An e-commerce and reseller platform for Bangladesh. One backend serves shop owners, administrators and mobile apps.",
-    "role": "I worked on the shared API: who may do what, payments through Stripe and local gateways, and deployment on AWS.",
-    "tech": ["Node.js", "TypeScript", "MongoDB", "PostgreSQL", "Redis", "AWS"],
-    "link": {"label": "Visit doob.com.bd", "url": "https://doob.com.bd"}
+    "name": "Doob",
+    "kind": "Online shop platform",
+    "line": "An online shop for anyone",
+    "tint": "#DDE8F8",
+    "why": "A small shop in Bangladesh shouldn’t need a developer to sell, take payment and ship.",
+    "did": "I worked on the one backend behind shop owners, admins and mobile apps: who may do what, payments, and deployment on AWS.",
+    "tech": [
+      "Node.js",
+      "TypeScript",
+      "MongoDB",
+      "PostgreSQL",
+      "Redis",
+      "AWS"
+    ],
+    "steps": [
+      {
+        "title": "Open a shop",
+        "say": "Cash on delivery, bKash and Nagad from day one."
+      },
+      {
+        "title": "Take orders",
+        "say": "Sales, orders and couriers on one dashboard."
+      },
+      {
+        "title": "Sell without stock",
+        "say": "Suppliers keep the goods and ship the parcel."
+      }
+    ],
+    "layout": "wide",
+    "shots": [
+      {
+        "image": "doob-home",
+        "alt": "The Doob home page",
+        "width": 96
+      },
+      {
+        "image": "doob-dashboard",
+        "alt": "The Doob shop dashboard",
+        "width": 62
+      },
+      {
+        "image": "doob-resell",
+        "alt": "Doob’s reselling page",
+        "width": 96
+      }
+    ],
+    "links": [
+      {
+        "label": "Visit Doob",
+        "url": "https://doob.com.bd"
+      }
+    ]
   },
   {
-    "id": "erp",
-    "title": "Multi-vendor ERP",
-    "kind": "Client product, private",
-    "description": "Stock, warehouses, couriers and payment reconciliation in one place, for businesses that sell through several channels.",
-    "role": "I built courier and marketplace integrations, and the payment records that have to match the gateway's.",
-    "tech": ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker"],
-    "link": null
+    "id": "amader-hatiya",
+    "name": "Amader Hatiya",
+    "kind": "Ferry times for an island",
+    "tint": "#D5E9E7",
+    "card": "#BFE0DD",
+    "why": "Hatiya is an island. Miss the launch and you wait. Now everyone can see the next one, in Bangla.",
+    "did": "It’s mine from start to finish: design, code, servers and the Android version.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Capacitor"
+    ],
+    "steps": [
+      {
+        "title": "Next launch",
+        "say": "The first thing you see is the next boat and its fare."
+      },
+      {
+        "title": "All times",
+        "say": "Launch, ferry, speedboat and sea truck. Cancelled trips are crossed out."
+      },
+      {
+        "title": "Weather",
+        "say": "Today by the hour, with the storm signal."
+      }
+    ],
+    "layout": "phone",
+    "shots": [
+      {
+        "image": "hatiya-home",
+        "alt": "Amader Hatiya home screen in Bangla, showing the next launch"
+      },
+      {
+        "image": "hatiya-times",
+        "alt": "The launch timetable"
+      },
+      {
+        "image": "hatiya-weather",
+        "alt": "The weather screen"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open the app",
+        "url": "https://www.amaderhatiya.com"
+      }
+    ]
   },
   {
     "id": "study-live",
-    "title": "Study Live",
-    "kind": "Personal project",
-    "description": "A server for study groups: text chat, audio and video calls, file sharing and who is online.",
-    "role": "Calls are set up over WebRTC, and room and call events travel through Kafka.",
-    "tech": ["WebRTC", "Socket.IO", "Kafka", "PostgreSQL"],
-    "link": {"label": "Read the code", "url": "https://github.com/sarwar-asik/study-live-server"}
+    "name": "Study Live",
+    "kind": "Study groups on video",
+    "tint": "#DCE5F7",
+    "card": "#BBD0F6",
+    "art": "M30 50h90a12 12 0 0 1 12 12v76a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12V62a12 12 0 0 1 12-12zM132 90l50-28v76l-50-28",
+    "why": "Studying alone is hard. Here a group can call, chat and share files in one room.",
+    "did": "I wrote the realtime server.",
+    "tech": [
+      "WebRTC",
+      "Socket.IO",
+      "Kafka",
+      "PostgreSQL"
+    ],
+    "steps": [
+      {
+        "title": "Join a room",
+        "say": "Socket.IO tells everyone who’s here."
+      },
+      {
+        "title": "Call",
+        "say": "Audio and video run over WebRTC."
+      },
+      {
+        "title": "Pass it on",
+        "say": "Room and call events travel through Kafka."
+      },
+      {
+        "title": "Keep it",
+        "say": "What must last goes to PostgreSQL."
+      }
+    ],
+    "links": [
+      {
+        "label": "Read the code",
+        "url": "https://github.com/sarwar-asik/study-live-server"
+      }
+    ]
   },
   {
-    "id": "grpc-poc",
-    "title": "gRPC order flow",
-    "kind": "Experiment",
-    "description": "Two small services that talk over gRPC. An order is confirmed only after the user service vouches for the customer.",
-    "role": null,
-    "tech": ["gRPC", "Protocol Buffers", "TypeScript"],
-    "link": {"label": "Read the code", "url": "https://github.com/sarwar-asik/grpc-poc"}
+    "id": "erp",
+    "name": "Multi-vendor ERP",
+    "kind": "Private client work",
+    "tint": "#E1E7EE",
+    "card": "#A9B8CA",
+    "art": "M26 104h66v66H26zM108 104h66v66h-66zM67 24h66v66H67z",
+    "why": "Many sellers, many warehouses, many couriers. One place to see it all.",
+    "did": "I built the courier and marketplace links, and payment records that match the gateway’s.",
+    "tech": [
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "steps": [
+      {
+        "title": "Order",
+        "say": "It comes in from a marketplace."
+      },
+      {
+        "title": "Stock",
+        "say": "The right warehouse gives up the goods."
+      },
+      {
+        "title": "Courier",
+        "say": "The parcel is booked with a courier."
+      },
+      {
+        "title": "Payment",
+        "say": "Our record must match the gateway’s."
+      }
+    ],
+    "links": []
   },
   {
     "id": "starter",
-    "title": "Modular server starter",
+    "name": "Server starter",
     "kind": "Open source",
-    "description": "A ready starting point for Express and MongoDB servers: sign-in, roles, validation, rate limits and logging, each in its own module.",
-    "role": null,
-    "tech": ["Express.js", "TypeScript", "MongoDB", "Zod"],
-    "link": {"label": "Read the code", "url": "https://github.com/sarwar-asik/moduler-server-starter"}
+    "tint": "#E6EBF1",
+    "card": "#DCE3EB",
+    "art": "M40 50l50 50-50 50M108 152h56",
+    "why": "Nobody should write sign-in from zero for the tenth time.",
+    "did": "I made a ready start for Express and MongoDB, each part in its own module.",
+    "tech": [
+      "Express",
+      "TypeScript",
+      "MongoDB",
+      "Zod"
+    ],
+    "steps": [
+      {
+        "title": "Slow down",
+        "say": "Rate limits stop a flood."
+      },
+      {
+        "title": "Who are you?",
+        "say": "Sign-in is already there."
+      },
+      {
+        "title": "May you?",
+        "say": "Roles decide."
+      },
+      {
+        "title": "Is it right?",
+        "say": "Zod checks what was sent."
+      }
+    ],
+    "links": [
+      {
+        "label": "Read the code",
+        "url": "https://github.com/sarwar-asik/moduler-server-starter"
+      }
+    ]
+  },
+  {
+    "id": "grpc",
+    "name": "gRPC order flow",
+    "kind": "Experiment",
+    "tint": "#E5E2F4",
+    "card": "#CDC7EF",
+    "art": "M16 62h50v76H16zM134 62h50v76h-50zM84 86h32M106 74l12 12-12 12M116 114H84M94 102l-12 12 12 12",
+    "why": "I wanted to see two small services trust each other over gRPC.",
+    "did": "I wrote both sides and the contract between them.",
+    "tech": [
+      "gRPC",
+      "Protocol Buffers",
+      "TypeScript"
+    ],
+    "steps": [
+      {
+        "title": "Order arrives",
+        "say": "The order service picks it up."
+      },
+      {
+        "title": "Ask",
+        "say": "It calls the user service over gRPC."
+      },
+      {
+        "title": "Vouch",
+        "say": "The user service knows this customer."
+      },
+      {
+        "title": "Confirm",
+        "say": "Only now is the order real."
+      }
+    ],
+    "links": [
+      {
+        "label": "Read the code",
+        "url": "https://github.com/sarwar-asik/grpc-poc"
+      }
+    ]
   }
 ]

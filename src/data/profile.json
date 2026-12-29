@@ -5,14 +5,11 @@
   "company": "StarConnect",
   "companyUrl": "https://www.starconnect.com",
   "location": "Dhaka, Bangladesh",
-  "timeZone": "Asia/Dhaka",
-  "photo": "/portrait.webp",
-  "statement": "I build the part of an app you don’t see, and keep it working.",
   "bio": "Payments, bookings, messaging and AI features, mostly in Node.js and TypeScript. I have four years of professional experience, and in my own time I build an app for the people of Hatiya island.",
   "email": "sarwarasik@gmail.com",
   "whatsapp": {
     "display": "+880 1602 819933",
-    "url": "https://wa.me/8801602819933?text=Hi%20Sarwar%2C%20I%20came%20across%20your%20portfolio%20and%20wanted%20to%20connect."
+    "number": "8801602819933"
   },
   "resumeUrl": "https://drive.google.com/file/d/1NSpEFxwPQkg-SRZw83MtwBPvA29rfAG_/view",
   "available": true,
