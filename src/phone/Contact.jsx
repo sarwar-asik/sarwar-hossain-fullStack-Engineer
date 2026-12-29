@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import contact from '../data/contact.json'
 import profile from '../data/profile.json'
 import BrandIcon from '../shared/BrandIcon'
+import CopyAddress from '../shared/CopyAddress'
 import Icon from '../shared/Icon'
 import { SETTLED, animateIn } from '../shared/env'
 import { useContact } from '../shared/useContact'
@@ -20,6 +21,20 @@ export default function Contact() {
   return (
     <>
       <h2 className="title">{contact.title}</h2>
+      <div className="stats">
+        {contact.stats.map(({ figure, label }) => (
+          <p key={label}>
+            <b>{figure}</b>
+            {label}
+          </p>
+        ))}
+        {clocks?.sharedHours > 0 && (
+          <p>
+            <b>{clocks.sharedHours} h</b>
+            {contact.overlap}
+          </p>
+        )}
+      </div>
       <div className="pair topics" role="group" aria-label="What are you writing about?">
         {topics.map(({ label, isOn, pick }) => (
           <button key={label} type="button" aria-pressed={isOn} onClick={pick}>
@@ -42,7 +57,7 @@ export default function Contact() {
           WhatsApp
         </a>
       </div>
-      <div className="group profiles">
+      <div className="group profiles" style={{ '--rows': profile.social.length }}>
         {profile.social.map(({ name, handle, url }) => (
           <a key={name} href={url} target="_blank" rel="noopener">
             <BrandIcon name={name} size={26} />
@@ -52,12 +67,14 @@ export default function Contact() {
           </a>
         ))}
       </div>
-      {clocks && (
-        <p className="how">
-          {clocks.text}
-          {clocks.sharedHours > 0 && ` We share ${clocks.sharedHours} h of the working day.`}
-        </p>
-      )}
+      <div className="group profiles" style={{ '--rows': 2 }}>
+        <CopyAddress />
+        <a href={profile.resumeUrl} target="_blank" rel="noopener">
+          <b>Résumé</b>
+          <Icon name="right" size={16} />
+        </a>
+      </div>
+      <p className="how">{clocks?.text}</p>
     </>
   )
 }
