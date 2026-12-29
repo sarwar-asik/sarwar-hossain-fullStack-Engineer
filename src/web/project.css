@@ -1,22 +1,26 @@
 #web .pp {
-  position: fixed; inset: 0; z-index: 30; overflow-y: auto; overscroll-behavior: contain; color: #000; animation: pageup .5s var(--spring);
+  position: fixed; inset: 0; z-index: 30; overflow: hidden auto; overscroll-behavior: contain; color: #000; animation: pageup .5s var(--spring);
 
   &.vt { animation: none; }
-  .ppin { --mob: clamp(196px, 29dvh, 268px); --mobgap: 300px; box-sizing: border-box; min-height: min(100dvh, 980px); padding: 24px clamp(20px, 3.4vw, 48px) 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px 56px; }
+  .ppin { max-width: var(--page); margin-inline: auto; --mob: clamp(196px, 29dvh, 268px); --mobgap: 300px; box-sizing: border-box; min-height: min(100dvh, 980px); padding: 24px var(--side) 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px 56px; }
   .ppbar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .ppbar .btn { display: flex; align-items: center; gap: 8px; padding-left: 16px; }
   .ppbar .btn + .btn, .pplinks .btn + .btn { background: #fff; color: #000; }
   .ppbar .btn + .btn { padding: 0 16px 0 26px; }
-  .pptext { align-self: center; display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); }
-  .ppname { margin: 0; font: 600 clamp(56px, 6.2vw, 104px)/.92 var(--narrow); font-stretch: 75%; letter-spacing: -.04em; text-wrap: balance; }
-  .ppwhy { margin: 0; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -.015em; max-width: 21em; text-wrap: pretty; }
+  .pptext { align-self: center; display: flex; flex-direction: column; gap: clamp(20px, 2.4 * var(--u), 32px); }
+  .ppname { margin: 0; font: 600 clamp(56px, 6.2 * var(--u), 104px)/.92 var(--narrow); font-stretch: 75%; letter-spacing: -.04em; text-wrap: balance; }
+  .ppwhy { margin: 0; font-size: clamp(22px, 1.9 * var(--u), 28px); line-height: 1.3; font-weight: 600; letter-spacing: -.015em; max-width: 21em; text-wrap: pretty; }
   dl { margin: 0; display: grid; gap: 18px; max-width: 28em; }
   dt { font-size: 17px; font-weight: 600; }
   dd { margin: 4px 0 0; font-size: 19px; line-height: 1.4; font-weight: 500; color: #3e4752; }
   .pplinks { display: flex; flex-wrap: wrap; gap: 10px; }
   .pplinks p { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 500; color: #3e4752; }
   .ppshow { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-  .show { container-type: inline-size; position: relative; height: clamp(440px, 66dvh, 620px); margin: 0 clamp(-48px, -3.4vw, -20px) 0 -56px; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; }
+  .show { container-type: inline-size; position: relative; height: clamp(440px, 66dvh, 620px); margin: 0 clamp(-48px, -3.4 * var(--u), -20px) 0 -56px; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; }
+  @media (min-width: 1340px) {
+    /* The page has room beside it here, so the screens on the right run on instead of being cut off */
+    .show { overflow: visible; clip-path: inset(-40px -50vw -60px 0); }
+  }
   .scr { position: absolute; left: 50%; top: 50%; display: block; transition: transform .45s var(--spring); -webkit-user-drag: none; }
   .mob { border-radius: 12% / 5.7%; box-shadow: 0 0 0 8px #000, 0 24px 50px rgba(8, 14, 24, .2); }
   .web { border-radius: 18px; box-shadow: 0 14px 34px rgba(8, 14, 24, .14); }

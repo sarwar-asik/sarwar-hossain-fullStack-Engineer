@@ -10,13 +10,13 @@
   .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 32px 24px; -webkit-user-select: text; user-select: text; }
   .log:focus-visible { outline-offset: -6px; }
   .empty { padding: 28px 0 32px; }
-  .empty h2 { margin: 26px 0; font: 600 clamp(38px, 4.4vw, 60px)/1.04 var(--narrow); font-stretch: 75%; letter-spacing: -.03em; text-wrap: balance; }
+  .empty h2 { margin: 26px 0; font: 600 clamp(38px, 4.4 * var(--u), 60px)/1.04 var(--narrow); font-stretch: 75%; letter-spacing: -.03em; text-wrap: balance; }
   .starters { display: flex; flex-wrap: wrap; gap: 10px; }
   .starter { font-size: 17px; padding: 0 20px; }
   .turn { padding: 14px 0 22px; }
   .asked { display: flex; justify-content: flex-end; }
   .asked p { margin: 0; max-width: 80%; padding: 12px 20px; border-radius: 24px 24px 6px 24px; background: var(--fill); font-size: 19px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
-  .verdict { margin-top: 10px; font-size: clamp(68px, 7vw, 96px); }
+  .verdict { margin-top: 10px; font-size: clamp(68px, 7 * var(--u), 96px); }
   .say-more { margin: 6px 0 0; font-size: 21px; line-height: 1.4; font-weight: 500; max-width: 27em; min-height: 2.8em; overflow-wrap: anywhere; }
   .composer { margin: 0; padding: 0 16px 14px; }
   .composer-box { display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 24px; border: 2px solid var(--ink); border-radius: 36px; }

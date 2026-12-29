@@ -21,7 +21,7 @@ export default function Picture({ name, alt = '', sizes, eager = false, ...rest 
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager ? 'high' : undefined}
-        decoding="async"
+        decoding={eager ? 'sync' : 'async'}
         draggable={false}
       />
     </picture>

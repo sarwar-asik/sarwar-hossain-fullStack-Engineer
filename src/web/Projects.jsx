@@ -31,7 +31,7 @@ export default function Projects({ onOpen, onNear, onPocketVisible }) {
           <Picture name="starconnect-earnings" className="fan f2" sizes="178px" />
         </Card>
         <Card project={doob} onOpen={() => onOpen(1)} onNear={onNear}>
-          <Picture name="doob-dashboard" className="dash" sizes="(max-width: 719.98px) 280px, 42vw" alt="The Doob shop dashboard" />
+          <Picture name="doob-dashboard" className="dash" sizes="(max-width: 719.98px) 280px, min(42vw, 640px)" alt="The Doob shop dashboard" />
           <Picture name="doob-item" className="item" sizes="136px" />
         </Card>
         <Pocket onOpen={onOpen} />
