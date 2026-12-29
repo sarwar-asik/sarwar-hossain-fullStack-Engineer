@@ -1,10 +1,7 @@
-/* global process */
 export const config = { runtime: "edge" };
 
 const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL;
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
-const MIN_UNIQUE = 500;
-const MIN_TOTAL = 620;
 const UNIQUE_KEY = "portfolio:visits:total";
 const PAGEVIEWS_KEY = "portfolio:visits:pageviews";
 const LOG_KEY = "portfolio:visits:log";
@@ -72,53 +69,26 @@ function parseOS(ua) {
 
 // ── Handler ──────────────────────────────────────────────────
 
+/** The key lives for a day and stores a digest rather than the raw IP address. */
+async function visitorKey(ip) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const hex = [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `portfolio:visits:seen:${hex}`;
+}
+
+/** Records one visit. The site does not display these numbers, so nothing is returned. */
 export default async function handler(req) {
-  if (req.method === "OPTIONS") {
-    return new Response(null, {
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, OPTIONS",
-      },
-    });
-  }
+  if (!REDIS_URL || !REDIS_TOKEN) return new Response(null, { status: 204 });
 
-  if (!REDIS_URL || !REDIS_TOKEN) {
-    return new Response(JSON.stringify({ total: MIN_TOTAL, unique: MIN_UNIQUE }), {
-      headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-    });
-  }
+  await redis("incr", PAGEVIEWS_KEY);
 
-  // Always increment total visits (every scroll-triggered call)
-  let pageviews = Number(await redis("incr", PAGEVIEWS_KEY));
-
-  // ── Unique-visitor dedup (IP, 24 h TTL) ──
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? req.headers.get("x-real-ip") ?? "unknown";
-
-  const ipKey = `portfolio:visits:ip:${ip}`;
-  const isNew = !(await redis("get", ipKey));
-
-  let unique;
+  const seenKey = await visitorKey(ip);
+  const isNew = !(await redis("get", seenKey));
   if (isNew) {
-    await redis("setex", ipKey, "86400", "1");
-    unique = Number(await redis("incr", UNIQUE_KEY));
-  } else {
-    unique = parseInt(await redis("get", UNIQUE_KEY), 10) || 0;
+    await redis("setex", seenKey, "86400", "1");
+    await redis("incr", UNIQUE_KEY);
   }
-
-  // Apply floors
-  const rawTotal = pageviews;
-  const rawUnique = unique;
-
-  if (pageviews < MIN_TOTAL) {
-    await redis("set", PAGEVIEWS_KEY, String(MIN_TOTAL));
-    pageviews = MIN_TOTAL;
-  }
-  if (unique < MIN_UNIQUE) {
-    await redis("set", UNIQUE_KEY, String(MIN_UNIQUE));
-    unique = MIN_UNIQUE;
-  }
-  // Logical invariant: total visits >= unique visitors
-  const total = Math.max(pageviews, unique);
 
   // ── Build analytics payload ──
   const ua = req.headers.get("user-agent") ?? "";
@@ -154,11 +124,5 @@ export default async function handler(req) {
 
   await redisPipeline(writes);
 
-  return new Response(JSON.stringify({ total, unique, _d: { rawTotal, rawUnique } }), {
-    headers: {
-      "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "no-cache",
-    },
-  });
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }

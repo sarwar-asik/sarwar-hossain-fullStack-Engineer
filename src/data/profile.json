@@ -1,23 +1,26 @@
 {
-  "photo": "/profile.png",
   "name": "Sarwar Hossain",
-  "initials": "Sarwar",
-  "role": "Software Engineer [Backend]",
-  "tagline": "Building distributed systems that scale.",
-  "bio": "Backend engineer specializing in Node.js microservices, real-time systems, and high-traffic APIs. I design for failure modes, reach ~80% test coverage, and ship code the next engineer can reason about.",
+  "alternateName": "Sarwar Asik",
+  "role": "Senior backend engineer",
+  "company": "StarConnect",
+  "companyUrl": "https://www.starconnect.com",
   "location": "Dhaka, Bangladesh",
+  "timeZone": "Asia/Dhaka",
+  "photo": "/portrait.webp",
+  "statement": "I look after what happens after you tap Pay.",
+  "bio": "Bookings, payments, reminders and refunds for StarConnect, where people pay to talk with experts. Four years of professional backend work, mostly in Node.js and TypeScript.",
   "email": "sarwarasik@gmail.com",
+  "whatsapp": {
+    "display": "+880 1602 819933",
+    "url": "https://wa.me/8801602819933?text=Hi%20Sarwar%2C%20I%20came%20across%20your%20portfolio%20and%20wanted%20to%20connect."
+  },
   "resumeUrl": "https://drive.google.com/file/d/1NSpEFxwPQkg-SRZw83MtwBPvA29rfAG_/view",
   "available": true,
+  "education": "M.Sc. in Computer Science (PMSCS), Jahangirnagar University, 2025 to 2026",
+  "languages": ["Bangla (native)", "English (professional)"],
   "social": [
-    { "name": "GitHub", "url": "https://github.com/sarwar-asik", "icon": "github" },
-    { "name": "LinkedIn", "url": "https://linkedin.com/in/sarwar-asik", "icon": "linkedin" },
-    { "name": "Twitter", "url": "https://x.com/sarwar_asik", "icon": "twitter" }
-  ],
-  "stats": [
-    { "label": "Microservices Built", "value": "10+" },
-    { "label": "Test Coverage", "value": "~80%" },
-    { "label": "Production Apps", "value": "10+" },
-    { "label": "Payment Gateways", "value": "5+" }
+    { "name": "LinkedIn", "handle": "in/sarwar-asik", "url": "https://linkedin.com/in/sarwar-asik" },
+    { "name": "GitHub", "handle": "sarwar-asik", "url": "https://github.com/sarwar-asik" },
+    { "name": "X", "handle": "sarwar_asik", "url": "https://x.com/sarwar_asik" }
   ]
 }

@@ -1,21 +1,16 @@
-{
-  "row1": [
-    { "id": 1, "src": "officeTeamMeat.JPG", "alt": "Team gathering at the office", "caption": "Office team meetup", "tag": "team", "colors": ["#0a2e1a", "#1f5c35"] },
-    { "id": 2, "src": "officeEftar.JPG", "alt": "Iftar at the office", "caption": "Office iftar, 2025", "tag": "community", "colors": ["#0d2b2b", "#1a5c5c"] },
-    { "id": 3, "src": "officeDesk.JPG", "alt": "Office desk setup", "caption": "The setup, 2025", "tag": "workspace", "colors": ["#1c1c1c", "#3a3a3a"] },
-    { "id": 4, "src": "officeLaptop.jpg", "alt": "Working on laptop at office", "caption": "Deep in the code", "tag": "code", "colors": ["#0a0a0f", "#18181f"] },
-    { "id": 5, "src": "officeBack.JPG", "alt": "Back of the office building", "caption": "StarConnect HQ", "tag": "workspace", "colors": ["#0a1929", "#1a3a5c"] },
-    { "id": 6, "src": "iftarCto.JPG", "alt": "Iftar with the CTO", "caption": "Iftar with the CTO", "tag": "team", "colors": ["#1a1832", "#2e3d6b"] },
-    { "id": 7, "src": "happyNewYear.jpg", "alt": "Happy New Year celebration", "caption": "New Year, 2025", "tag": "life", "colors": ["#2a1505", "#5c3010"] }
-  ],
-  "row2": [
-    { "id": 8, "src": "alumnselfie.jpg", "alt": "Alumni selfie", "caption": "Alumni reunion selfie", "tag": "community", "colors": ["#0d2b2b", "#1a5c5c"] },
-    { "id": 9, "src": "alumnEftar.jpg", "alt": "Alumni iftar gathering", "caption": "Alumni iftar night", "tag": "community", "colors": ["#0a2e1a", "#1f5c35"] },
-    { "id": 10, "src": "alumne.JPG", "alt": "Alumni event,PH", "caption": "Alumni event, PH", "tag": "community", "colors": ["#1a0929", "#3d1357"] },
-    { "id": 11, "src": "tanvirVaiMar.jpg", "alt": "Colleague Marriage Gift", "caption": "Colleague Marriage Gift", "tag": "life", "colors": ["#1a1f0a", "#3a4a1a"] },
-    { "id": 12, "src": "habibVai.jpg", "alt": "Time with mentor", "caption": "Time with mentor", "tag": "life", "colors": ["#1a1832", "#2e3d6b"] },
-    { "id": 13, "src": "mim.jpg", "alt": "With Celebrity", "caption": "Good times", "tag": "life", "colors": ["#2a1505", "#5c3010"] },
-    { "id": 14, "src": "teaAdda.jpg", "alt": "Tea adda session", "caption": "Tea & adda", "tag": "life", "colors": ["#2c1810", "#6b3a2a"] },
-    { "id": 15, "src": "idCard.png", "alt": "Office ID card", "caption": "Official, apparently", "tag": "work", "colors": ["#0a1929", "#1a3a5c"] }
-  ]
-}
+[
+  { "file": "at-desk.webp", "width": 950, "height": 1200, "alt": "Sarwar looking up from behind two monitors", "caption": "At my desk" },
+  { "file": "team-meeting.webp", "width": 1200, "height": 900, "alt": "The team seated around a long white meeting table", "caption": "Team meeting" },
+  { "file": "tea-break.webp", "width": 1200, "height": 995, "alt": "Sarwar and three colleagues drinking tea around a small table", "caption": "Tea and adda" },
+  { "file": "office-iftar.webp", "width": 1200, "height": 900, "alt": "Colleagues on stage with gift boxes at the office iftar", "caption": "Office iftar" },
+  { "file": "office-group.webp", "width": 1200, "height": 900, "alt": "A group selfie of about twenty colleagues in the office", "caption": "Most of the office" },
+  { "file": "laptop.webp", "width": 900, "height": 1200, "alt": "Sarwar working on a laptop with a cup of tea, balloons behind", "caption": "Working beside somebody's balloons" },
+  { "file": "alumni-iftar.webp", "width": 1200, "height": 800, "alt": "A large crowd photographed from above in a garden", "caption": "Alumni iftar" },
+  { "file": "office-iftar-gift.webp", "width": 1030, "height": 1200, "alt": "Sarwar receiving a gift box from the CTO", "caption": "With the CTO at iftar" },
+  { "file": "street-friends.webp", "width": 1200, "height": 900, "alt": "Sarwar taking a selfie with friends on a Dhaka street", "caption": "Out with friends" },
+  { "file": "alumni-event.webp", "width": 1200, "height": 800, "alt": "A group of about thirty alumni posing in a hall", "caption": "Alumni event" },
+  { "file": "course-event.webp", "width": 1200, "height": 900, "alt": "Four people in front of a web development course banner", "caption": "Course meet-up" },
+  { "file": "wedding-gift.webp", "width": 1029, "height": 960, "alt": "Colleagues presenting a wedding gift", "caption": "A wedding gift for a colleague" },
+  { "file": "new-year-card.webp", "width": 900, "height": 1200, "alt": "A New Year 2026 card held over a desk", "caption": "New Year card, 2026" },
+  { "file": "office-shelf.webp", "width": 1200, "height": 900, "alt": "Sarwar pointing at a StarConnect sign on an office shelf", "caption": "At StarConnect" }
+]

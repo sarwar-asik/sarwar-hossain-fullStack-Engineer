@@ -1,65 +1,65 @@
 [
   {
-    "id": 1,
+    "id": "starconnect",
     "company": "StarConnect",
-    "role": "Senior Software Engineer",
-    "period": "Nov 2025 – Present",
-    "location": "Dhaka, BD",
-    "url": "starconnect.com",
-    "logo": "https://logo.uplead.com/?domain=starconnect.com&size=200",
-    "color": "#3b82f6",
-    "monogram": "SC",
-    "current": true,
-    "concurrent": false,
-    "achievements": [
-      "Promoted to lead end-to-end feature delivery across release cycles — planned epics, broke down requirements, estimated effort, and drove predictable on-time releases through sprint tracking",
-      "Took full ownership of system health — set up centralized structured logging, distributed tracing, and dashboards across Elasticsearch and RabbitMQ to catch failure modes before they escalate",
-      "Owned the full Git workflow — PR templates, rebase policy, release tagging with changelogs, and CI/CD pipelines that gate deploys on passing tests",
-      "Mentored engineers on architecture patterns, pushed back on weak technical decisions, and participated in technical hiring"
+    "url": "https://www.starconnect.com",
+    "place": "Dhaka, on site",
+    "period": "March 2025 to now",
+    "roles": [
+      { "title": "Senior Software Engineer", "period": "November 2025 to now" },
+      { "title": "Backend Engineer", "period": "March to November 2025" }
     ],
-    "tech": ["NestJS", "Kubernetes", "Elasticsearch", "RabbitMQ", "CI/CD", "GitHub Actions"]
-  },
-
-  {
-    "id": 2,
-    "company": "StarConnect",
-    "role": "Backend Engineer",
-    "period": "Mar 2025 – Nov 2025",
-    "location": "Dhaka, BD",
-    "url": "starconnect.com",
-    "logo": "https://logo.uplead.com/?domain=starconnect.com&size=200",
-    "color": "#3b82f6",
-    "monogram": "SC",
-    "current": false,
-    "concurrent": false,
-    "duration": "10 months",
-    "achievements": [
-      "Designed the entire microservice architecture from a blank slate — defined 10+ service boundaries, chose AMQP over HTTP for internal messaging to guarantee durability",
-      "Layered Redis caching to cut hot-path latency and integrated OpenSearch for full-text search; planned horizontal (read replicas) and vertical scaling with explicit trade-off documentation",
-      "Drove TDD adoption team-wide, reaching ~80% coverage (unit/integration/e2e) using Jest and SuperTest; enforced SOLID, DRY, and consistent naming through structured code reviews",
-      "Built real-time chat, WebRTC video calls, schedule-based booking, APNs push notifications, Elasticsearch-powered search, and multi-gateway payments across 10+ independent services"
+    "summary": [
+      "StarConnect lets people book paid video calls, messages, personalised videos and webinars with experts. It runs on iOS, Android and the web.",
+      "I joined as a backend engineer and became senior that November. I am the most frequent contributor to the core service, and I work across the 10+ services around it."
     ],
-    "tech": ["NestJS", "RabbitMQ", "BullMQ", "MySQL", "Redis", "Elasticsearch", "WebRTC", "Socket.IO", "Jest"]
+    "operations": "Alongside features I look after the parts that keep a release calm: test suites in Jest and SuperTest, CI/CD in GitHub Actions, Docker and Kubernetes on AWS, and the logs, dashboards and alerts that say when something is wrong.",
+    "notes": [
+      {
+        "id": "assistant",
+        "title": "An assistant that cannot make up a price",
+        "problem": "The StarConnect assistant recommends real people with real prices. Language models are fluent enough to invent both.",
+        "decision": "I stopped letting the model write those details. It may only point at an expert by reference. Code then prints the card from the database record, and drops any expert the search did not return. Links go through the same kind of check.",
+        "outcome": "Names, prices and links come from records, not from the model. Questions in Bangla or other languages are turned into a short English search first, because the profiles are stored in English.",
+        "tech": ["AWS Bedrock", "Embeddings", "RAG", "NestJS"]
+      },
+      {
+        "id": "sync",
+        "title": "Keeping separate services in agreement",
+        "problem": "Profiles, the feed, reviews and search live in different services. Each needs a copy of some facts about a person, and any of them can be down when those facts change.",
+        "decision": "I built the sync for skills, languages, ratings and reputation on RabbitMQ. The service that owns a fact announces the change and moves on. A message that fails goes to a holding queue and is tried again after a pause.",
+        "outcome": "One slow service no longer blocks the others. It catches up when it returns. The handlers insert or update in one step, so receiving the same message twice does no harm.",
+        "tech": ["RabbitMQ", "Elasticsearch", "MySQL", "NestJS"]
+      },
+      {
+        "id": "refunds",
+        "title": "Giving money back properly",
+        "problem": "Taking a payment is the easy half. An expert can decline, a session can fall through, and a gateway can report late.",
+        "decision": "Refunds were my first work here: the refund API, the SSLCommerz calls behind it, and validation of the gateway's own payment notifications. Stripe refunds followed in November 2025.",
+        "outcome": "Every payment and refund keeps its own recorded state, and the tests were written alongside the code rather than after it.",
+        "tech": ["SSLCommerz", "Stripe", "TypeScript", "Jest"]
+      },
+      {
+        "id": "moderation",
+        "title": "Teaching moderation about context",
+        "problem": "A model that flags every violent or revealing image also flags films, paintings and news reports.",
+        "decision": "I rewrote the flagging rules over several rounds so that fiction, art and journalism are judged for what they are, and nudity is judged from what is visible in the picture or video frames.",
+        "outcome": "Flagged posts can be sent back through the check when the rules improve, so earlier decisions are not stuck with old rules.",
+        "tech": ["AWS Bedrock", "ffmpeg", "RabbitMQ"]
+      }
+    ]
   },
   {
-    "id": 3,
+    "id": "bright-future-soft",
     "company": "Bright Future Soft",
-    "role": "Full Stack Developer",
-    "period": "Dec 2022 – Feb 2025",
-    "location": "Dhaka, BD",
-    "url": "brightfuturesoft.com",
-    "logo": "https://logo.uplead.com/?domain=brightfuturesoft.com&size=200",
-    "color": "#10b981",
-    "monogram": "BF",
-    "current": false,
-    "concurrent": false,
-    "duration": "2 yrs 2 mos",
-    "achievements": [
-      "Built and maintained 6+ full-stack applications under real uptime expectations — including complex ERP systems and a high-traffic multi-vendor e-commerce platform",
-      "Designed a modular monolith that progressively decomposed into microservices as traffic grew — a deliberate migration that avoided the complexity tax of going distributed too early",
-      "Integrated bKash, Nagad, Amarpay, and logistics APIs (Pathao, Steadfast, Daraz) with ACID-compliant transaction flows and full rollback paths — zero inconsistent payment records on failure",
-      "Redesigned schemas, rewrote N+1 queries, introduced compound indexes, and built aggregation pipelines — cut p95 response times on the busiest endpoints by measurable margins"
+    "url": "https://www.brightfuturesoft.com",
+    "place": "Dhaka, remote",
+    "period": "December 2022 to February 2025",
+    "roles": [{ "title": "Full Stack Developer", "period": "December 2022 to February 2025" }],
+    "summary": [
+      "Business software for Bangladeshi companies: ERP systems and a multi-vendor shop. I connected them to the services local businesses run on, with bKash, Nagad and Amarpay for payments, and Pathao, Steadfast and Daraz for deliveries and orders.",
+      "I also added live chat and notifications, reworked slow database queries, and split a growing single application into services one piece at a time."
     ],
-    "tech": ["Node.js", "TypeScript", "Express.js", "PostgreSQL", "MongoDB", "Redis", "Socket.IO", "React"]
+    "notes": []
   }
 ]

@@ -1,50 +1,47 @@
 [
   {
-    "id": 1,
-    "title": "StarConnect",
-    "description": "Global professional consultant platform — a distributed system of 10+ independently deployable microservices with real-time chat, WebRTC video calls, schedule-based booking, and multi-gateway payments.",
-    "impact": "10+ services, ~75% test coverage, zero cross-service failure propagation in production",
-    "tech": ["NestJS", "RabbitMQ", "BullMQ", "Elasticsearch", "MySQL", "Redis", "Docker", "Kubernetes", "Jest"],
-    "gradientFrom": "#1d4ed8",
-    "gradientTo": "#1e40af",
-    "githubUrl": "",
-    "liveUrl": "https://www.starconnect.com",
-    "featured": true
-  },
-  {
-    "id": 2,
+    "id": "doob",
     "title": "Doob",
-    "description": "Multi-vendor marketplace and service platform — a unified API serving vendors, admins, and mobile clients with RBAC, real-time notifications, ACID-compliant payments, and zero-downtime AWS deploys.",
-    "impact": "Significantly reduced p95 response times; zero inconsistent payment records under sustained production traffic",
-    "tech": ["Node.js", "TypeScript", "Express.js", "MongoDB", "PostgreSQL", "Redis", "Socket.IO", "AWS", "Nginx"],
-    "gradientFrom": "#059669",
-    "gradientTo": "#047857",
-    "githubUrl": "",
-    "liveUrl": "https://doob.com.bd",
-    "featured": true
+    "kind": "Client product",
+    "description": "An e-commerce and reseller platform for Bangladesh. One backend serves shop owners, administrators and mobile apps.",
+    "role": "I worked on the shared API: who may do what, payments through Stripe and local gateways, and deployment on AWS.",
+    "tech": ["Node.js", "TypeScript", "MongoDB", "PostgreSQL", "Redis", "AWS"],
+    "link": {"label": "Visit doob.com.bd", "url": "https://doob.com.bd"}
   },
   {
-    "id": 3,
-    "title": "Multi-Vendor ERP System",
-    "description": "Complex ERP platform for real clients — inventory management, multi-warehouse logistics integration with Pathao, Steadfast, and Daraz, and full payment reconciliation with bKash, Nagad, and Amarpay.",
-    "impact": "Live in production with real clients and real uptime expectations",
-    "tech": ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker", "Stripe", "bKash API"],
-    "gradientFrom": "#7c3aed",
-    "gradientTo": "#6d28d9",
-    "githubUrl": "",
-    "liveUrl": "",
-    "featured": true
+    "id": "erp",
+    "title": "Multi-vendor ERP",
+    "kind": "Client product, private",
+    "description": "Stock, warehouses, couriers and payment reconciliation in one place, for businesses that sell through several channels.",
+    "role": "I built courier and marketplace integrations, and the payment records that have to match the gateway's.",
+    "tech": ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker"],
+    "link": null
   },
   {
-    "id": 4,
-    "title": "Real-Time Chat & Video Infrastructure",
-    "description": "Chat and video call layer built across StarConnect's microservices — Socket.IO rooms, WebRTC signalling, APNs push notifications, and RabbitMQ-backed message delivery guarantees.",
-    "impact": "Supports concurrent video sessions and real-time messaging with isolated failure domains",
-    "tech": ["Socket.IO", "WebRTC", "Agora SDK", "RabbitMQ", "Redis pub/sub", "APNs", "NestJS"],
-    "gradientFrom": "#0891b2",
-    "gradientTo": "#0e7490",
-    "githubUrl": "",
-    "liveUrl": "",
-    "featured": false
+    "id": "study-live",
+    "title": "Study Live",
+    "kind": "Personal project",
+    "description": "A server for study groups: text chat, audio and video calls, file sharing and who is online.",
+    "role": "Calls are set up over WebRTC, and room and call events travel through Kafka.",
+    "tech": ["WebRTC", "Socket.IO", "Kafka", "PostgreSQL"],
+    "link": {"label": "Read the code", "url": "https://github.com/sarwar-asik/study-live-server"}
+  },
+  {
+    "id": "grpc-poc",
+    "title": "gRPC order flow",
+    "kind": "Experiment",
+    "description": "Two small services that talk over gRPC. An order is confirmed only after the user service vouches for the customer.",
+    "role": null,
+    "tech": ["gRPC", "Protocol Buffers", "TypeScript"],
+    "link": {"label": "Read the code", "url": "https://github.com/sarwar-asik/grpc-poc"}
+  },
+  {
+    "id": "starter",
+    "title": "Modular server starter",
+    "kind": "Open source",
+    "description": "A ready starting point for Express and MongoDB servers: sign-in, roles, validation, rate limits and logging, each in its own module.",
+    "role": null,
+    "tech": ["Express.js", "TypeScript", "MongoDB", "Zod"],
+    "link": {"label": "Read the code", "url": "https://github.com/sarwar-asik/moduler-server-starter"}
   }
 ]

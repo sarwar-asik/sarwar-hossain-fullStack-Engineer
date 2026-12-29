@@ -1,37 +1,52 @@
-import { lazy, Suspense, useState, useCallback } from "react";
-import Hero from "../components/sections/Hero";
-import AIChatOrb from "../components/chatbot/AIChatOrb";
-import AIChatModal from "../components/chatbot/AIChatModal";
-
-// Below-fold sections loaded only when needed — reduces initial JS parse/eval
-const Challenges = lazy(() => import("../components/sections/Challenges"));
-const Experience = lazy(() => import("../components/sections/Experience"));
-const Projects = lazy(() => import("../components/sections/Projects"));
-const Skills = lazy(() => import("../components/sections/Skills"));
-const Articles = lazy(() => import("../components/sections/Articles"));
-const Gallery = lazy(() => import("../components/sections/Gallery"));
-const Contact = lazy(() => import("../components/sections/Contact"));
+import { useCallback, useEffect, useState } from 'react'
+import AskDialog from '../components/assistant/AskDialog'
+import SiteNav from '../components/layout/SiteNav'
+import About from '../components/sections/About'
+import Contact from '../components/sections/Contact'
+import Cover from '../components/sections/Cover'
+import Projects from '../components/sections/Projects'
+import SeatLedger from '../components/sections/SeatLedger'
+import Tools from '../components/sections/Tools'
+import Work from '../components/sections/Work'
+import { useTheme } from '../hooks/useTheme'
+import { useVisitPing } from '../hooks/useVisitPing'
 
 export default function Home() {
-  const [chatOpen, setChatOpen] = useState(false);
-  const openChat = useCallback(() => setChatOpen(true), []);
-  const closeChat = useCallback(() => setChatOpen(false), []);
+  const { theme, toggle } = useTheme()
+  const [isAsking, setIsAsking] = useState(false)
+  const openAsk = useCallback(() => setIsAsking(true), [])
+  const closeAsk = useCallback(() => setIsAsking(false), [])
+  useVisitPing()
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setIsAsking(true)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   return (
-    <main id="main-content">
-      <Hero />
-      <Suspense fallback={null}>
-        <Challenges />
-        <Experience />
-        <Projects />
-        <Skills />
-        {/* <Articles /> */}
-        <Gallery />
-        <Contact />
-      </Suspense>
-
-      <AIChatOrb isOpen={chatOpen} onOpen={openChat} />
-      <AIChatModal isOpen={chatOpen} onClose={closeChat} />
-    </main>
-  );
+    <>
+      <a href="#ledger" className="btn btn-paper sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50">
+        Skip to content
+      </a>
+      <SiteNav theme={theme} onToggleTheme={toggle} onAsk={openAsk} />
+      <main>
+        <Cover theme={theme} onToggleTheme={toggle} />
+        <div className="on-page">
+          <SeatLedger />
+          <Work />
+          <Projects />
+          <Tools />
+          <About />
+        </div>
+        <Contact onAsk={openAsk} />
+      </main>
+      <AskDialog isOpen={isAsking} onClose={closeAsk} />
+    </>
+  )
 }

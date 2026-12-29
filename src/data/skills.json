@@ -1,30 +1,12 @@
 [
-  {
-    "category": "Backend",
-    "items": ["Node.js", "TypeScript", "NestJS", "Express.js", "REST API", "Microservices"]
-  },
-  {
-    "category": "Real-Time & Async",
-    "items": ["Socket.IO", "WebRTC", "RabbitMQ (AMQP)", "BullMQ", "Pusher", "Redis pub/sub"]
-  },
-  {
-    "category": "Databases",
-    "items": ["PostgreSQL", "MySQL", "MongoDB", "Elasticsearch", "OpenSearch", "Redis"]
-  },
-  {
-    "category": "Cloud & DevOps",
-    "items": ["Docker", "Kubernetes", "AWS (EC2, S3, Route 53)", "DigitalOcean", "Nginx", "GitHub Actions"]
-  },
-  {
-    "category": "Testing",
-    "items": ["Jest", "SuperTest", "TDD", "Unit / Integration / E2E", "SOLID", "DRY", "Clean Architecture"]
-  },
-  {
-    "category": "Frontend",
-    "items": ["React.js", "Next.js", "Redux", "Ant Design", "Agora (video/whiteboard SDK)", "HTML5", "CSS3"]
-  },
-  {
-    "category": "AI Dev Tools",
-    "items": ["Claude (Anthropic)", "GitHub Copilot", "OpenAI Codex"]
-  }
+  { "category": "Write the service", "items": ["Node.js", "TypeScript", "NestJS", "Express.js", "REST"] },
+  { "category": "Keep the records", "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis"] },
+  { "category": "Move work out of the request", "items": ["RabbitMQ", "BullMQ", "Kafka"] },
+  { "category": "Find things quickly", "items": ["Elasticsearch", "OpenSearch"] },
+  { "category": "Take payments", "items": ["Stripe", "SSLCommerz", "bKash", "Nagad", "Amarpay"] },
+  { "category": "Talk in real time", "items": ["WebRTC", "Socket.IO", "Pusher", "Agora"] },
+  { "category": "Use language models", "items": ["AWS Bedrock", "Claude API", "Embeddings", "RAG"] },
+  { "category": "Ship it and watch it", "items": ["Docker", "Kubernetes", "AWS", "GitHub Actions", "Grafana", "Prometheus"] },
+  { "category": "Prove it works", "items": ["Jest", "SuperTest"] },
+  { "category": "Put it on a screen", "items": ["React", "Next.js"] }
 ]

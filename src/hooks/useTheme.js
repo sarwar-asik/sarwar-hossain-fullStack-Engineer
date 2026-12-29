@@ -1,24 +1,28 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+
+// Kept in step with the inline script in index.html, which sets the class before first paint
+const STORAGE_KEY = 'sh-theme'
+const THEME_COLOR = { light: '#b3121d', dark: '#a9111b' }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'dark'
-    const saved = localStorage.getItem('theme')
-    // Default to dark when no preference is stored
-    return saved === 'light' ? 'light' : 'dark'
-  })
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+  )
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') {
-      root.classList.add('dark')
-    } else {
-      root.classList.remove('dark')
-    }
-    localStorage.setItem('theme', theme)
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
   }, [theme])
 
-  const toggle = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'))
+  const toggle = useCallback(() => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    try {
+      localStorage.setItem(STORAGE_KEY, next)
+    } catch {
+      // Private browsing: the choice lasts for this visit only
+    }
+  }, [theme])
 
   return { theme, toggle }
 }

@@ -3,11 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <!-- PWA -->
-    <meta name="theme-color" content="#f59e0b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f59e0b" />
+    <meta name="theme-color" content="#b3121d" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,9 +14,8 @@
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 
     <!-- SEO -->
-    <title>Sarwar Hossain | Sarwar Asik – Software Engineer & Backend Engineer</title>
-    <meta name="description" content="Sarwar Hossain, known as Sarwar Asik (sarwar-asik), is a Software Engineer and Backend Engineer at StarConnect, Dhaka, Bangladesh. Specializes in Node.js, NestJS, TypeScript, microservices, RabbitMQ, Redis, Socket.IO, and distributed systems." />
-    <meta name="keywords" content="Sarwar Hossain, sarwar asik, sarwar hossain backend engineer, sarwar-asik github, sarwar hossain dhaka, backend engineer bangladesh, Node.js engineer, TypeScript, NestJS, microservices, RabbitMQ, Redis, Socket.IO, distributed systems, software engineer Dhaka" />
+    <title>Sarwar Hossain, senior backend engineer in Dhaka</title>
+    <meta name="description" content="Sarwar Hossain (Sarwar Asik) is a senior backend engineer at StarConnect in Dhaka, Bangladesh. Bookings, payments, messaging and AI features in Node.js, TypeScript and NestJS." />
     <meta name="author" content="Sarwar Hossain" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://sarwar.vercel.app/" />
@@ -26,22 +24,22 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sarwar.vercel.app/" />
     <meta property="og:site_name" content="Sarwar Hossain | Sarwar Asik" />
-    <meta property="og:title" content="Sarwar Hossain | Sarwar Asik – Software Engineer & Backend Engineer" />
-    <meta property="og:description" content="Sarwar Hossain (Sarwar Asik) — Software Engineer & Backend Engineer at StarConnect, Dhaka. Building Node.js microservices, real-time systems, and distributed architecture." />
+    <meta property="og:title" content="Sarwar Hossain, senior backend engineer in Dhaka" />
+    <meta property="og:description" content="I look after what happens after you tap Pay. Try the working seat ledger, and read how the systems behind bookings, payments and refunds were built." />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="https://sarwar.vercel.app/profile.png" />
-    <meta property="og:image:alt" content="Sarwar Hossain (Sarwar Asik) – Software Engineer & Backend Engineer" />
-    <meta property="og:image:width" content="256" />
-    <meta property="og:image:height" content="256" />
+    <meta property="og:image" content="https://sarwar.vercel.app/og.png" />
+    <meta property="og:image:alt" content="A red cloth ledger cover with a paper label reading Sarwar Hossain, senior backend engineer" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@sarwar_asik" />
     <meta name="twitter:creator" content="@sarwar_asik" />
-    <meta name="twitter:title" content="Sarwar Hossain | Sarwar Asik – Software Engineer & Backend Engineer" />
-    <meta name="twitter:description" content="Sarwar Hossain (Sarwar Asik) · Software Engineer & Backend Engineer · Node.js · TypeScript · NestJS · RabbitMQ · Redis · Dhaka, Bangladesh" />
-    <meta name="twitter:image" content="https://sarwar.vercel.app/profile.png" />
-    <meta name="twitter:image:alt" content="Sarwar Hossain (Sarwar Asik) – Software Engineer & Backend Engineer" />
+    <meta name="twitter:title" content="Sarwar Hossain, senior backend engineer in Dhaka" />
+    <meta name="twitter:description" content="I look after what happens after you tap Pay. Try the working seat ledger, and read how the systems behind bookings, payments and refunds were built." />
+    <meta name="twitter:image" content="https://sarwar.vercel.app/og.png" />
+    <meta name="twitter:image:alt" content="A red cloth ledger cover with a paper label reading Sarwar Hossain, senior backend engineer" />
 
     <!-- JSON-LD: Person structured data -->
     <script type="application/ld+json">
@@ -52,9 +50,8 @@
       "alternateName": ["Sarwar Asik", "sarwar-asik", "Sarwar"],
       "url": "https://sarwar.vercel.app",
       "image": "https://sarwar.vercel.app/profile.png",
-      "email": "sarwarasik@gmail.com",
-      "jobTitle": "Software Engineer",
-      "description": "Backend engineer specializing in Node.js microservices, real-time systems, and high-traffic APIs. Based in Dhaka, Bangladesh.",
+      "jobTitle": "Senior Backend Engineer",
+      "description": "Senior backend engineer working on bookings, payments and messaging at StarConnect. Based in Dhaka, Bangladesh.",
       "worksFor": {
         "@type": "Organization",
         "name": "StarConnect"
@@ -89,24 +86,28 @@
     }
     </script>
 
-    <!-- Preload above-fold profile image (LCP hint) -->
-    <link rel="preload" as="image" href="/profile.png" />
+    <!-- Preload above-fold profile image (shown on the cover) -->
+    <link rel="preload" as="image" href="/portrait.webp" type="image/webp" />
 
-    <!-- Theme: apply before first paint to prevent flash -->
+    <!-- Theme: a saved choice, otherwise the system setting. Runs before first paint. -->
     <script>
       (function () {
-        var saved = localStorage.getItem('theme');
-        // Default to dark when no preference is stored
-        if (saved !== 'light') {
-          document.documentElement.classList.add('dark');
-        }
+        var saved = null;
+        try { saved = localStorage.getItem('sh-theme'); } catch (e) { /* storage blocked */ }
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
       })();
     </script>
-
-    <!-- Fonts are self-hosted via @fontsource — no external CDN request -->
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Sarwar Hossain</h1>
+      <p>Senior backend engineer at StarConnect in Dhaka, Bangladesh. This site needs JavaScript, but you can still
+        <a href="mailto:sarwarasik@gmail.com">email Sarwar</a>, or visit
+        <a href="https://linkedin.com/in/sarwar-asik">LinkedIn</a> and
+        <a href="https://github.com/sarwar-asik">GitHub</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
