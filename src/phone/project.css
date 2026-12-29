@@ -1,0 +1,30 @@
+#phone .project {
+  .show { --mob: 186px; --mobgap: 196px; container-type: inline-size; position: relative; height: 430px; margin: -6px -16px 8px; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; }
+  .show.flat { height: 262px; }
+  .scr { position: absolute; left: 50%; top: 50%; display: block; transition: transform .45s var(--spring); -webkit-user-drag: none; }
+  .web { border-radius: 18px; box-shadow: 0 14px 34px rgba(8, 14, 24, .14); }
+  .step-row { padding: 4px 16px; margin: 0 -16px; justify-content: safe center; }
+  .step-row button { min-height: 46px; padding: 0 16px; border-radius: 23px; background: #fff; }
+  .step-row button[aria-pressed='true'] { background: #000; color: #fff; }
+  .step-say { margin: 10px 6px 14px; font-size: 17px; line-height: 1.4; font-weight: 500; min-height: 2.8em; text-align: center; text-wrap: balance; }
+  .stairs { --st: 24%; display: grid; gap: 10px; padding: 0 0 18px; }
+  .stair { display: block; box-sizing: border-box; width: 76%; padding: 14px 18px; border-radius: 22px; text-align: left; background: #fff; transition: background-color .25s, color .25s; }
+  .stair b { display: block; font-size: 21px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+  .stair i { display: grid; grid-template-rows: 0fr; font-style: normal; transition: grid-template-rows .35s var(--spring); }
+  .stair i > span { overflow: hidden; font-size: 16px; line-height: 1.35; font-weight: 500; }
+  .stair[aria-pressed='true'] { background: #000; color: #fff; }
+  .stair[aria-pressed='true'] i { grid-template-rows: 1fr; }
+  .links { display: flex; gap: 10px; margin-bottom: 14px; }
+  .links .cta + .cta { flex: none; padding: 0 20px; }
+  .story { padding: 22px 20px; }
+  .story p { margin: 0; font-size: 17px; line-height: 1.42; color: var(--quiet-ink); }
+  .story .why { font-size: 21px; line-height: 1.32; font-weight: 600; letter-spacing: -.012em; text-wrap: pretty; color: #000; }
+  .story h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 600; }
+  .story .why + h3 { margin-top: 18px; }
+  .story .private { margin-top: 16px; }
+  .next-project { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; margin-top: 14px; min-height: 64px; padding: 0 18px 0 20px; border-radius: 26px; background: #fff; font-size: 19px; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scr, .stair, .stair i { transition: none; }
+  }
+}
