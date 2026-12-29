@@ -5,6 +5,7 @@ import Orb from '../shared/Orb'
 import { holdPage } from '../shared/holdPage'
 import { closeLayer, openLayer, useFocusReturn } from '../shared/layers'
 import { useLazyPart } from '../shared/lazyPart'
+import { takeShortcut } from '../shared/shortcut'
 import { mailLink } from '../shared/useContact'
 import Challenges from './Challenges'
 import Contact from './Contact'
@@ -67,6 +68,13 @@ export default function App() {
     }),
     [ensureChat],
   )
+
+  const askRef = useRef(ask)
+  useEffect(() => {
+    const go = takeShortcut()
+    if (go === 'ask') askRef.current.onClick({ currentTarget: null })
+    else if (go) rootRef.current.querySelector(go === 'work' ? '#challenges' : '#contact')?.scrollIntoView()
+  }, [])
 
   const openProject = useCallback(
     (index) => {

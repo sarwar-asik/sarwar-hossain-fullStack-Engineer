@@ -21,7 +21,7 @@ export default function Contact({ onAsk, onAskVisible }) {
   }, [draft])
 
   return (
-    <section className="end">
+    <section className="end" id="contact">
       <div className="hello">
         <div>
           <h2 className="big">{contact.title}</h2>

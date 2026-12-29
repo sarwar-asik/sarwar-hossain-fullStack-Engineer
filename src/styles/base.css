@@ -40,7 +40,8 @@ button { touch-action: manipulation; }
 /* Which layout shows. The .js class is set in the head, before anything is painted. */
 #phone { display: none; }
 @media (max-width: 719.98px) {
-  .js, .js body { background: #000; overscroll-behavior: none; }
+  .js body { overscroll-behavior: none; }
+  .js { overscroll-behavior: none; background: var(--bg); } /* Android paints the strip under the page in this colour */
   .js #web { display: none; }
   .js #phone { display: block; }
 }

@@ -1,7 +1,8 @@
 @import '../styles/base.css';
 
 #phone {
-  position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  /* Pinned to the screen. In an installed app Chrome keeps the old value of 100dvh when the window shrinks, which cut off the tab bar. */
+  position: fixed; inset: 0; overflow: hidden; background: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 
   a { color: inherit; }
   button { appearance: none; border: 0; background: none; margin: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -32,6 +33,7 @@
   .name { position: relative; padding: calc(env(safe-area-inset-top) + 20px) 20px 0; }
   .name h1 { margin: 0; font-size: 34px; }
   .name p { margin: 3px 0 0; font-size: 16px; font-weight: 500; color: var(--quiet-ink); }
+  .get { position: absolute; right: 16px; top: calc(env(safe-area-inset-top) + 16px); min-height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; font-size: 15px; font-weight: 600; }
   .hire { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 34px 34px 0 0; padding: 20px 16px calc(env(safe-area-inset-bottom) + 114px); text-align: center; }
   .next { font-size: 17px; font-weight: 500; color: var(--soft); }
   .reel-frame { position: relative; }
@@ -49,6 +51,17 @@
   /* Too short for a face under the name, so it goes beside it */
   @media (max-height: 630px) {
     .me { height: 290px; top: 4px; left: 78%; }
+    .get { position: static; margin-top: 10px; }
+  }
+  /* A phone on its side: the two halves stand next to each other */
+  @media (orientation: landscape) and (max-height: 480px) {
+    .home-fit { min-height: 356px; }
+    .get { display: none; } /* Contact has one too */
+    .me { height: 300px; top: auto; bottom: -20px; left: 24%; }
+    .hire { left: 46%; top: 0; border-radius: 34px 0 0 34px; padding: 12px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 92px) 16px; display: flex; flex-direction: column; justify-content: center; }
+    .hire .cta { min-height: 48px; }
+    .proof { margin: 2px auto 10px; font-size: 16px; }
+    .wheel { height: 106px; }
   }
 
   /* ---------- Work ---------- */
@@ -185,6 +198,7 @@
   .profiles > * { flex: 1 0 auto; }
   .profiles a, .copy { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-left: 16px; padding-right: 14px; text-decoration: none; color: #7c8591; }
   .profiles > * + * { border-top: 1px solid var(--line); }
+  .row-button { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 0 0 16px; padding-right: 14px; text-align: left; }
   .profiles b { flex: 1; font-size: 16px; font-weight: 600; color: #000; }
   .profiles span { font-size: 15px; font-weight: 500; color: var(--soft); }
   .copy { width: calc(100% - 16px); }

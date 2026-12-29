@@ -5,11 +5,13 @@ import BrandIcon from '../shared/BrandIcon'
 import CopyAddress from '../shared/CopyAddress'
 import Icon from '../shared/Icon'
 import { SETTLED, animateIn } from '../shared/env'
+import { useInstall } from '../shared/install'
 import { useContact } from '../shared/useContact'
 
 /** The last section of the page. */
 export default function Contact() {
   const { draft, clocks, mailTo, whatsappTo, topics } = useContact()
+  const { canInstall, isByHand, install } = useInstall()
   const draftRef = useRef(null)
   const shown = useRef(draft)
   useEffect(() => {
@@ -67,12 +69,24 @@ export default function Contact() {
           </a>
         ))}
       </div>
-      <div className="group profiles" style={{ '--rows': 2 }}>
+      <div className="group profiles" style={{ '--rows': canInstall || isByHand ? 3 : 2 }}>
         <CopyAddress />
         <a href={profile.resumeUrl} target="_blank" rel="noopener">
           <b>Résumé</b>
           <Icon name="right" size={16} />
         </a>
+        {canInstall && (
+          <button type="button" className="row-button" onClick={install}>
+            <b>Get the app</b>
+            <span>Full screen, works offline</span>
+          </button>
+        )}
+        {!canInstall && isByHand && (
+          <p className="row-button">
+            <b>Get the app</b>
+            <span>Share, then Add to Home Screen</span>
+          </p>
+        )}
       </div>
       <p className="how">{clocks?.text}</p>
     </>

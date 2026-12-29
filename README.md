@@ -75,6 +75,7 @@ src/photos/     The photo cloud, for both layouts
 src/shared/     Behaviour and small parts that both layouts use
 src/data/       All content
 src/boot.js     Picks the layout before the first paint. Its hash is in vercel.json; the build checks it
+src/shared/install.js  "Get the app". Full screen settings, shortcuts and install pictures are in public/manifest.webmanifest
 src/sw.js       Offline support. Pages come from the network first. Open pages look for a new deploy and offer it (src/shared/update.js)
 tests/          npm test
 ```

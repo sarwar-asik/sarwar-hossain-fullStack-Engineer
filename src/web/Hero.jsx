@@ -4,6 +4,7 @@ import roles from '../data/roles.json'
 import Icon from '../shared/Icon'
 import Orb from '../shared/Orb'
 import Picture from '../shared/Picture'
+import { useInstall } from '../shared/install'
 import { PORTRAIT, PORTRAIT_SIZES } from '../shared/portrait'
 import { restingPose, useWheel } from '../shared/useWheel'
 
@@ -12,6 +13,7 @@ const RESTING = roles.map((_, i) => restingPose(GEOMETRY, i, roles.length))
 
 export default function Hero({ onAsk, onAskVisible }) {
   const { chosen, wheelProps, rowProps } = useWheel({ count: roles.length, geometry: GEOMETRY })
+  const { canInstall, install } = useInstall()
   const askRef = useRef(null)
   useEffect(() => onAskVisible(askRef.current), [onAskVisible])
 
@@ -26,6 +28,11 @@ export default function Hero({ onAsk, onAskVisible }) {
           <a href={profile.resumeUrl} target="_blank" rel="noopener">
             Résumé
           </a>
+          {canInstall && (
+            <button type="button" onClick={install}>
+              Get the app
+            </button>
+          )}
         </nav>
       </header>
       <div className="panel">

@@ -2,6 +2,7 @@ import profile from '../data/profile.json'
 import roles from '../data/roles.json'
 import Picture from '../shared/Picture'
 import { buzz } from '../shared/env'
+import { useInstall } from '../shared/install'
 import { PORTRAIT, PORTRAIT_SIZES } from '../shared/portrait'
 import { restingPose, useWheel } from '../shared/useWheel'
 
@@ -10,12 +11,18 @@ const RESTING = roles.map((_, i) => restingPose(GEOMETRY, i, roles.length))
 
 export default function Home({ onHello }) {
   const { chosen, wheelProps, rowProps } = useWheel({ count: roles.length, geometry: GEOMETRY, onTick: buzz })
+  const { canInstall, install } = useInstall()
   return (
     <div className="home-fit">
       <Picture name={PORTRAIT} alt="Sarwar Hossain, arms crossed" className="me" sizes={PORTRAIT_SIZES} eager />
       <div className="name">
         <h1 className="title">{profile.name}</h1>
         {profile.available && <p>Open to new roles</p>}
+        {canInstall && (
+          <button type="button" className="get press" onClick={install}>
+            Get the app
+          </button>
+        )}
       </div>
       <div className="hire">
         <div className="next">Your next</div>

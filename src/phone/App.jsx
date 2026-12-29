@@ -4,6 +4,7 @@ import projects from '../data/projects.json'
 import { buzz, whenIdle } from '../shared/env'
 import { closeLayer, openLayer, useFocusReturn } from '../shared/layers'
 import { useLazyPart } from '../shared/lazyPart'
+import { takeShortcut } from '../shared/shortcut'
 import { mailLink } from '../shared/useContact'
 import About from './About'
 import Contact from './Contact'
@@ -15,6 +16,7 @@ import Work from './Work'
 import { chatPart, projectPart } from './parts'
 import { useSections } from './useSections'
 
+const WORK = 1
 const CONTACT = 4
 
 export default function App() {
@@ -67,6 +69,12 @@ export default function App() {
     }),
     [ensureChat, openerRef],
   )
+
+  const openShortcut = useRef(null)
+  useEffect(() => {
+    openShortcut.current = { ask: () => ask.onClick({ currentTarget: null }), work: () => goTab(WORK), contact: () => goTab(CONTACT) }
+  })
+  useEffect(() => openShortcut.current[takeShortcut()]?.(), [])
 
   const screens = [
     ['Home', 'screen home', <Home key="home" onHello={() => goTab(CONTACT)} />],
