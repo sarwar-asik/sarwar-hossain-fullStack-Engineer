@@ -26,8 +26,10 @@ export async function visitorId(request) {
   return Buffer.from(signature).toString('hex').slice(0, 32)
 }
 
-/** Runs several Redis commands in one round trip and returns their results. */
-export async function redis(commands) {
+// Redis answers within 0.4 s, but now and then a connection hangs. Asking again beats waiting for it.
+const REDIS_TRIES_MS = [1500, 4000]
+
+async function send(commands, timeout) {
   const url = process.env.UPSTASH_REDIS_REST_URL
   const token = process.env.UPSTASH_REDIS_REST_TOKEN
   if (!url || !token) throw new Error('Redis is not set up')
@@ -35,10 +37,16 @@ export async function redis(commands) {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(commands),
-    signal: AbortSignal.timeout(3000),
+    signal: AbortSignal.timeout(timeout),
   })
   if (!response.ok) throw new Error(`Redis answered ${response.status}`)
-  const results = await response.json()
+  return response.json()
+}
+
+/** Runs several Redis commands in one round trip and returns their results. A second try may count a question twice, never too few. */
+export async function redis(commands) {
+  const [first, second] = REDIS_TRIES_MS
+  const results = await send(commands, first).catch(() => send(commands, second))
   const failed = results.find((item) => item.error)
   if (failed) throw new Error(`Redis: ${failed.error}`)
   return results.map((item) => item.result)
