@@ -61,7 +61,9 @@ RULES
 function toMessages(history) {
   const questions = history.filter((m) => m.role === 'user').map((m) => m.content)
   const notes = lines(findNotes(questions.at(-1), questions.at(-2)), (note) => note.text)
-  return [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'system', content: `NOTES\n${notes}` }, ...history]
+  // Said once more next to the question, because the model otherwise copies English phrases from the rules
+  const language = /\p{Script=Bengali}/u.test(questions.at(-1)) ? '\n\nThe last question is in Bangla. Write every sentence in Bangla, such as "[email]-এ লিখুন।". The headline for other topics is "এই বিষয়ে নয়।".' : ''
+  return [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'system', content: `NOTES\n${notes}${language}` }, ...history]
 }
 
 /** Reads the body, but gives up as soon as it is larger than any real conversation. */
