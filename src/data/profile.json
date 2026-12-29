@@ -7,8 +7,8 @@
   "location": "Dhaka, Bangladesh",
   "timeZone": "Asia/Dhaka",
   "photo": "/portrait.webp",
-  "statement": "I look after what happens after you tap Pay.",
-  "bio": "Bookings, payments, reminders and refunds for StarConnect, where people pay to talk with experts. Four years of professional backend work, mostly in Node.js and TypeScript.",
+  "statement": "I build the part of an app you don’t see, and keep it working.",
+  "bio": "Payments, bookings, messaging and AI features, mostly in Node.js and TypeScript. I have four years of professional experience, and in my own time I build an app for the people of Hatiya island.",
   "email": "sarwarasik@gmail.com",
   "whatsapp": {
     "display": "+880 1602 819933",
@@ -16,11 +16,30 @@
   },
   "resumeUrl": "https://drive.google.com/file/d/1NSpEFxwPQkg-SRZw83MtwBPvA29rfAG_/view",
   "available": true,
-  "education": "M.Sc. in Computer Science (PMSCS), Jahangirnagar University, 2025 to 2026",
-  "languages": ["Bangla (native)", "English (professional)"],
+  "education": {
+    "degree": "M.Sc. in Computer Science (PMSCS)",
+    "school": "Jahangirnagar University",
+    "period": "2025 to 2026"
+  },
+  "languages": [
+    "Bangla (native)",
+    "English (professional)"
+  ],
   "social": [
-    { "name": "LinkedIn", "handle": "in/sarwar-asik", "url": "https://linkedin.com/in/sarwar-asik" },
-    { "name": "GitHub", "handle": "sarwar-asik", "url": "https://github.com/sarwar-asik" },
-    { "name": "X", "handle": "sarwar_asik", "url": "https://x.com/sarwar_asik" }
+    {
+      "name": "LinkedIn",
+      "handle": "in/sarwar-asik",
+      "url": "https://linkedin.com/in/sarwar-asik"
+    },
+    {
+      "name": "GitHub",
+      "handle": "sarwar-asik",
+      "url": "https://github.com/sarwar-asik"
+    },
+    {
+      "name": "X",
+      "handle": "sarwar_asik",
+      "url": "https://x.com/sarwar_asik"
+    }
   ]
 }

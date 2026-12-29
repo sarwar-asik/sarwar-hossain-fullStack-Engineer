@@ -1,0 +1,66 @@
+[
+  {
+    "id": "offline",
+    "title": "A ferry timetable that opens without internet",
+    "where": "My own project, Amader Hatiya",
+    "problem": "Hatiya is an island in Bangladesh that you can only reach by water. Launch times were not published anywhere reliable, bad weather leaves people stuck at the jetty, and mobile data on the island is weak.",
+    "action": "I built an app with the day’s launches, the weather and the emergency numbers. It keeps a copy of its pages on the phone. If the connection is too slow, it opens the last saved copy instead of a blank screen.",
+    "result": "The timetable and the emergency numbers open even with the internet switched off.",
+    "tech": ["Next.js", "TypeScript", "MongoDB", "Service workers"],
+    "link": { "label": "Open amaderhatiya.com", "url": "https://www.amaderhatiya.com" }
+  },
+  {
+    "id": "fake-links",
+    "title": "Fake links that could have swamped the database",
+    "where": "My own project, Amader Hatiya",
+    "problem": "While testing the same app under heavy load I found a weak spot. A link to a notice that did not exist still made the database search for it. Enough fake links could have kept it too busy for real visitors.",
+    "action": "The server now keeps a short list of the notices that do exist and checks that first. I also limited how many requests one visitor can send in a few seconds.",
+    "result": "In the same test, 200 fake links went from 200 database searches to none.",
+    "tech": ["Node.js", "MongoDB", "Caching", "k6"]
+  },
+  {
+    "id": "assistant",
+    "title": "An AI assistant that can’t make up a price",
+    "where": "At work",
+    "problem": "I work on an assistant that recommends real experts with real prices. AI can invent a person or a price and sound just as sure about it.",
+    "action": "The AI no longer writes those details. It may only point to an expert by number. Ordinary code then looks that person up and fills in the name, price and link. If the person does not exist, they are left out.",
+    "result": "Names, prices and links come from the database, never from the AI. People can also ask in Bangla.",
+    "tech": ["AWS Bedrock", "RAG", "Embeddings", "NestJS"]
+  },
+  {
+    "id": "sync",
+    "title": "When one part breaks, the rest keep working",
+    "where": "At work",
+    "problem": "A large app is really many small programs. When someone updates their profile, the feed, search and reviews all need to know, and any of them could be down at that moment.",
+    "action": "I built the messages that pass between them. A change is announced once. If one part misses it, the message waits and is tried again after a pause.",
+    "result": "A broken part no longer holds up the others, and it catches up when it comes back.",
+    "tech": ["RabbitMQ", "Elasticsearch", "MySQL", "NestJS"]
+  },
+  {
+    "id": "refunds",
+    "title": "Giving money back without losing track of it",
+    "where": "At work",
+    "problem": "Taking a payment is the easy half. Bookings get declined, calls fall through, and a payment company can confirm late.",
+    "action": "I built refunds for SSLCommerz and later Stripe, and the check that a payment confirmation is genuine before the system trusts it.",
+    "result": "Every payment and refund has its own recorded status, covered by automated tests.",
+    "tech": ["SSLCommerz", "Stripe", "TypeScript", "Jest"]
+  },
+  {
+    "id": "seats",
+    "title": "Keeping the seat count right",
+    "where": "At work",
+    "problem": "An online event has a limited number of seats. People start paying and then walk away, and a simple counter slowly goes wrong.",
+    "action": "Seats are counted from the bookings themselves each time. Starting a payment holds a seat for a few minutes, then the hold ends by itself.",
+    "result": "There are no abandoned seats to release and no counter to repair.",
+    "tech": ["NestJS", "MySQL"]
+  },
+  {
+    "id": "moderation",
+    "title": "Teaching a content filter about context",
+    "where": "At work",
+    "problem": "An automatic filter that blocks every violent or revealing image also blocks films, paintings and news reports.",
+    "action": "I rewrote its rules over several rounds, so that art, fiction and journalism are judged for what they are.",
+    "result": "When the rules improve, flagged posts can be checked again, so an early mistake is not permanent.",
+    "tech": ["AWS Bedrock", "ffmpeg", "RabbitMQ"]
+  }
+]

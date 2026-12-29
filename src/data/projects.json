@@ -1,5 +1,14 @@
 [
   {
+    "id": "amader-hatiya",
+    "title": "Amader Hatiya",
+    "kind": "Personal project",
+    "description": "A Bangla app for the people of Hatiya island: launch times, weather, emergency numbers, notices and places to visit.",
+    "role": "I design, build and run it, including the Android version.",
+    "tech": ["Next.js", "TypeScript", "MongoDB", "Capacitor"],
+    "link": {"label": "Open the app", "url": "https://www.amaderhatiya.com"}
+  },
+  {
     "id": "doob",
     "title": "Doob",
     "kind": "Client product",

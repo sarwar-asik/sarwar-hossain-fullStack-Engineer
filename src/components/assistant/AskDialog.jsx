@@ -3,7 +3,7 @@ import { CHAT_ERRORS, useChatbot } from '../../hooks/useChatbot'
 import { closeOnBackdrop, useModalDialog } from '../../hooks/useModalDialog'
 
 const SUGGESTIONS = [
-  'What has Sarwar built with payments?',
+  'What hard problems has Sarwar solved with payments?',
   'How is AI used in Sarwar’s work?',
   'Is Sarwar open to a new role?',
 ]
@@ -11,7 +11,7 @@ const SUGGESTIONS = [
 function Message({ role, content }) {
   const isUser = role === 'user'
   return (
-    <li className={isUser ? 'ml-10 bg-ink px-4 py-3 text-page' : 'mr-6 border-l-2 border-dashed border-mark pl-4'}>
+    <li className={isUser ? 'ml-10 rounded-xl bg-brand px-4 py-3 text-white' : 'mr-6'}>
       <span className="sr-only">{isUser ? 'You asked: ' : 'Answer: '}</span>
       <span className="whitespace-pre-wrap">{content}</span>
     </li>
@@ -37,10 +37,10 @@ export default function AskDialog({ isOpen, onClose }) {
   }
 
   return (
-    <dialog ref={dialogRef} onClose={onClose} onClick={closeOnBackdrop(onClose)} aria-labelledby="ask-heading" className="sheet-dialog on-page">
+    <dialog ref={dialogRef} onClose={onClose} onClick={closeOnBackdrop(onClose)} aria-labelledby="ask-heading" className="sheet-dialog">
       <div className="flex h-full flex-col">
-        <header className="cloth flex items-center justify-between gap-4 py-2 pl-5 pr-2">
-          <h2 id="ask-heading" className="text-xl font-bold">Ask about Sarwar</h2>
+        <header className="flex items-center justify-between gap-4 border-b border-line bg-sheet py-2 pl-5 pr-2">
+          <h2 id="ask-heading" className="text-xl font-semibold">Ask about Sarwar</h2>
           <div className="flex">
             {messages.length > 0 && (
               <button type="button" className="min-h-12 px-3 font-semibold" onClick={clear}>Clear</button>
@@ -68,11 +68,11 @@ export default function AskDialog({ isOpen, onClose }) {
           <ul className="mt-6 space-y-5" aria-live="polite" aria-busy={isAnswering}>
             {messages.map((message, i) => <Message key={i} {...message} />)}
           </ul>
-          {isWaiting && <p className="mt-5 text-ink-soft">Looking through the records…</p>}
-          {error && <p role="alert" className="mt-5 border-2 border-mark p-4 font-medium">{CHAT_ERRORS[error]}</p>}
+          {isWaiting && <p className="mt-5 text-ink-soft">Looking that up…</p>}
+          {error && <p role="alert" className="mt-5 rounded-lg border-2 border-accent p-4 font-medium">{CHAT_ERRORS[error]}</p>}
         </div>
 
-        <form onSubmit={submit} className="flex gap-3 border-t-2 border-ruling bg-sheet p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <form onSubmit={submit} className="flex gap-3 border-t border-line bg-sheet p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <label htmlFor="ask-input" className="sr-only">Your question</label>
           <input
             id="ask-input"
@@ -82,9 +82,9 @@ export default function AskDialog({ isOpen, onClose }) {
             autoComplete="off"
             enterKeyHint="send"
             placeholder="Your question"
-            className="min-h-12 min-w-0 flex-1 rounded-[3px] border-2 border-ink-soft bg-page px-3 placeholder:text-ink-soft"
+            className="min-h-12 min-w-0 flex-1 rounded-lg border-2 border-ink-soft bg-page px-3 placeholder:text-ink-soft"
           />
-          <button type="submit" className="btn btn-cloth" disabled={isAnswering || !draft.trim()}>Ask</button>
+          <button type="submit" className="btn btn-brand" disabled={isAnswering || !draft.trim()}>Ask</button>
         </form>
       </div>
     </dialog>

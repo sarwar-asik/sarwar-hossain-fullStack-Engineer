@@ -1,5 +1,6 @@
 import profile from "../src/data/profile.json";
 import experience from "../src/data/experience.json";
+import problems from "../src/data/problems.json";
 import projects from "../src/data/projects.json";
 import skills from "../src/data/skills.json";
 
@@ -10,9 +11,11 @@ const MAX_HISTORY = 8;
 const MAX_MESSAGE_LENGTH = 1000;
 
 function describeJob(job) {
-  const roles = job.roles.map((r) => `${r.title} (${r.period})`).join(", then ");
-  const notes = job.notes.map((n) => `- ${n.title}: ${n.problem} ${n.decision} ${n.outcome}`).join("\n");
-  return [`${job.company}, ${job.place}. ${roles}.`, ...job.summary, job.operations, notes].filter(Boolean).join("\n");
+  return `- ${job.title} at ${job.company}, ${job.place}, ${job.period}. ${job.note ? `${job.note}. ` : ""}${job.points.join(" ")}`;
+}
+
+function describeProblem(p) {
+  return `- ${p.title} (${p.where}): ${p.problem} ${p.action} ${p.result} Tools: ${p.tech.join(", ")}.`;
 }
 
 function describeProject(p) {
@@ -23,14 +26,17 @@ function describeProject(p) {
 const SYSTEM_PROMPT = `You are the assistant on ${profile.name}'s portfolio website. You are an AI, not ${profile.name}. Talk about Sarwar by name.
 
 PROFILE
-${profile.name}, ${profile.role} at ${profile.company}, ${profile.location}. ${profile.bio}
-Education: ${profile.education}. Languages: ${profile.languages.join(", ")}.
+${profile.name}, ${profile.role}, ${profile.location}. ${profile.bio}
+Education: ${profile.education.degree}, ${profile.education.school}, ${profile.education.period}. Languages: ${profile.languages.join(", ")}.
 ${profile.available ? "Open to new roles." : "Not looking for a new role at the moment."}
 Email: ${profile.email}. Resume: ${profile.resumeUrl}
 ${profile.social.map((s) => `${s.name}: ${s.url}`).join(". ")}
 
 EXPERIENCE
-${experience.map(describeJob).join("\n\n")}
+${experience.map(describeJob).join("\n")}
+
+PROBLEMS SOLVED
+${problems.map(describeProblem).join("\n")}
 
 PROJECTS
 ${projects.map(describeProject).join("\n")}

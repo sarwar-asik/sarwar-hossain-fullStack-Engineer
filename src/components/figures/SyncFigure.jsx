@@ -1,47 +1,44 @@
 import { useState } from 'react'
 
-const SEARCH = { working: 'Updated', down: 'Down. Message waiting', recovered: 'Caught up' }
+const SEARCH = { working: 'Updated', down: 'Down, message waiting', recovered: 'Caught up' }
 const ACTIONS = {
-  working: { label: 'Take search down', next: 'down' },
-  down: { label: 'Bring search back', next: 'recovered' },
-  recovered: { label: 'Take search down', next: 'down' },
+  working: { label: 'Break search', next: 'down' },
+  down: { label: 'Repair search', next: 'recovered' },
+  recovered: { label: 'Break search', next: 'down' },
 }
 const EXPLANATION = {
-  working: 'The profile service announces the change once. Each service updates its own copy.',
-  down: 'Search is down, but the profile, feed and reviews carry on. The message waits in a holding queue.',
-  recovered: 'The waiting message was tried again and search now agrees with the others. Nobody had to step in.',
+  working: 'The change is announced once, and each part updates itself.',
+  down: 'Search is broken, but the feed and reviews carry on. The message for search waits.',
+  recovered: 'The waiting message was tried again. Nobody had to step in.',
 }
 
 function Receiver({ name, status, isDown }) {
   return (
-    <li className="relative flex min-h-14 items-center justify-between gap-4 pl-8 leading-tight">
-      <span
-        aria-hidden="true"
-        className={`absolute left-0 top-1/2 w-5 border-t-2 border-dashed ${isDown ? 'border-ruling' : 'border-mark'}`}
-      />
-      <span className={`font-semibold ${isDown ? 'text-ink-soft line-through' : ''}`}>{name}</span>
-      <span className={`type-small text-right ${isDown ? 'font-semibold text-mark' : 'text-ink-soft'}`}>{status}</span>
+    <li className="flex min-h-13 items-center justify-between gap-4 border-b border-line leading-tight">
+      <span className="flex items-center gap-3 font-semibold">
+        <span aria-hidden="true" className={`size-3 rounded-full border-2 border-accent ${isDown ? '' : 'bg-accent'}`} />
+        {name}
+      </span>
+      <span className={`type-small text-right ${isDown ? 'font-semibold' : 'text-ink-soft'}`}>{status}</span>
     </li>
   )
 }
 
-/** One change, three services that need to know, and a switch to break one of them. */
+/** One change, three parts that need to know, and a button to break one of them. */
 export default function SyncFigure() {
   const [state, setState] = useState('working')
   const action = ACTIONS[state]
 
   return (
-    <figure className="bg-sheet p-5 lg:p-7">
-      <p className="bg-ink px-4 py-3 font-semibold leading-tight text-page">An expert adds a new skill</p>
-      <ul className="ml-4 border-l-2 border-dashed border-mark pb-1">
+    <figure className="panel">
+      <p className="rounded-lg bg-brand px-4 py-3 font-semibold leading-tight text-white">Someone updates their profile</p>
+      <ul className="mt-2">
         <Receiver name="Feed" status="Updated" />
         <Receiver name="Search" status={SEARCH[state]} isDown={state === 'down'} />
         <Receiver name="Reviews" status="Updated" />
       </ul>
       <p role="status" className="type-small mt-4 min-h-[4.5rem]">{EXPLANATION[state]}</p>
-      <button type="button" className="btn btn-ink mt-2 w-full" onClick={() => setState(action.next)}>
-        {action.label}
-      </button>
+      <button type="button" className="btn btn-ink w-full" onClick={() => setState(action.next)}>{action.label}</button>
     </figure>
   )
 }

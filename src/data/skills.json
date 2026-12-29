@@ -1,12 +1,12 @@
 [
-  { "category": "Write the service", "items": ["Node.js", "TypeScript", "NestJS", "Express.js", "REST"] },
-  { "category": "Keep the records", "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis"] },
-  { "category": "Move work out of the request", "items": ["RabbitMQ", "BullMQ", "Kafka"] },
-  { "category": "Find things quickly", "items": ["Elasticsearch", "OpenSearch"] },
-  { "category": "Take payments", "items": ["Stripe", "SSLCommerz", "bKash", "Nagad", "Amarpay"] },
-  { "category": "Talk in real time", "items": ["WebRTC", "Socket.IO", "Pusher", "Agora"] },
-  { "category": "Use language models", "items": ["AWS Bedrock", "Claude API", "Embeddings", "RAG"] },
-  { "category": "Ship it and watch it", "items": ["Docker", "Kubernetes", "AWS", "GitHub Actions", "Grafana", "Prometheus"] },
-  { "category": "Prove it works", "items": ["Jest", "SuperTest"] },
-  { "category": "Put it on a screen", "items": ["React", "Next.js"] }
+  { "category": "Languages and frameworks", "items": ["TypeScript", "Node.js", "NestJS", "Express.js"] },
+  { "category": "Databases", "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis"] },
+  { "category": "Queues and background jobs", "items": ["RabbitMQ", "BullMQ", "Kafka"] },
+  { "category": "Search", "items": ["Elasticsearch", "OpenSearch"] },
+  { "category": "Payments", "items": ["Stripe", "SSLCommerz", "bKash", "Nagad", "Amarpay"] },
+  { "category": "Chat and video calls", "items": ["WebRTC", "Socket.IO", "Pusher", "Agora"] },
+  { "category": "AI", "items": ["AWS Bedrock", "Claude API", "Embeddings", "RAG"] },
+  { "category": "Cloud and monitoring", "items": ["Docker", "Kubernetes", "AWS", "GitHub Actions", "Grafana", "Prometheus"] },
+  { "category": "Testing", "items": ["Jest", "SuperTest"] },
+  { "category": "Frontend", "items": ["React", "Next.js"] }
 ]

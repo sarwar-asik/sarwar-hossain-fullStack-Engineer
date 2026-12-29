@@ -32,7 +32,7 @@ function CopyEmail() {
 
   return (
     <>
-      <button type="button" className="btn btn-seam" onClick={copy}>Copy address</button>
+      <button type="button" className="btn btn-ink" onClick={copy}>Copy address</button>
       <span role="status" className="self-center font-medium">{result}</span>
     </>
   )
@@ -45,47 +45,47 @@ const LINKS = [
 
 export default function Contact({ onAsk }) {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="cloth binding">
-      <div className="bound pb-32 pt-20 lg:pb-20 lg:pt-28">
+    <section id="contact" aria-labelledby="contact-heading" className="bg-wall">
+      <div className="wrap pb-32 pt-20 lg:pb-20 lg:pt-28">
         <div className="lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <h2 id="contact-heading" className="type-statement max-w-[9ch]">Write to me.</h2>
+            <h2 id="contact-heading" className="type-heading">Get in touch</h2>
             <p className="mt-5 max-w-[46ch] lg:text-xl">
-              {profile.available && 'I’m open to senior backend and backend AI roles, and always happy to talk through a hard problem. '}
+              {profile.available && 'I’m open to senior backend and backend AI roles, and happy to talk through a hard problem. '}
               It’s <DhakaTime /> in Dhaka right now.
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="link mt-8 inline-block py-2 text-[clamp(1.5rem,6.6vw,2.5rem)] font-bold leading-tight [font-stretch:85%]"
+              className="link mt-8 inline-block py-2 text-[clamp(1.5rem,6.6vw,2.5rem)] font-semibold leading-tight text-accent"
             >
               {profile.email}
             </a>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-paper">Résumé (PDF)</a>
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-brand">Résumé (PDF)</a>
               <CopyEmail />
             </div>
           </div>
 
           <div className="mt-12 lg:mt-3">
-            <ul className="border-t-2 border-white/60">
+            <ul className="border-t border-ink/25">
               {LINKS.map(({ name, handle, url }) => (
-                <li key={name} className="border-b border-white/35">
+                <li key={name} className="border-b border-ink/25">
                   <a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-between gap-4">
-                    <span className="font-bold">{name}</span>
+                    <span className="font-semibold">{name}</span>
                     <span className="link">{handle}</span>
                   </a>
                 </li>
               ))}
             </ul>
             <div className="mt-6 hidden items-center gap-4 lg:flex">
-              <img src="/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Sarwar" width="112" height="112" loading="lazy" className="bg-white" />
+              <img src="/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Sarwar" width="112" height="112" loading="lazy" className="rounded-lg bg-white" />
               <p className="type-small max-w-[22ch]">Scan with your phone to start a WhatsApp chat.</p>
             </div>
           </div>
         </div>
 
         <footer className="type-small mt-20 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-          <p>© {new Date().getFullYear()} {profile.name}. Set in Anek Latin, by the Indian foundry Ek Type.</p>
+          <p>© {new Date().getFullYear()} {profile.name}</p>
           <button type="button" className="link min-h-11 font-semibold" onClick={onAsk} aria-haspopup="dialog">
             Ask the site a question
           </button>

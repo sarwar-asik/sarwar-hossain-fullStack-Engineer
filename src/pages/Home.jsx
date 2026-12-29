@@ -4,10 +4,10 @@ import SiteNav from '../components/layout/SiteNav'
 import About from '../components/sections/About'
 import Contact from '../components/sections/Contact'
 import Cover from '../components/sections/Cover'
+import Experience from '../components/sections/Experience'
+import Problems from '../components/sections/Problems'
 import Projects from '../components/sections/Projects'
-import SeatLedger from '../components/sections/SeatLedger'
 import Tools from '../components/sections/Tools'
-import Work from '../components/sections/Work'
 import { useTheme } from '../hooks/useTheme'
 import { useVisitPing } from '../hooks/useVisitPing'
 
@@ -31,19 +31,17 @@ export default function Home() {
 
   return (
     <>
-      <a href="#ledger" className="btn btn-paper sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50">
+      <a href="#problems" className="btn btn-brand sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50">
         Skip to content
       </a>
       <SiteNav theme={theme} onToggleTheme={toggle} onAsk={openAsk} />
       <main>
         <Cover theme={theme} onToggleTheme={toggle} />
-        <div className="on-page">
-          <SeatLedger />
-          <Work />
-          <Projects />
-          <Tools />
-          <About />
-        </div>
+        <Problems />
+        <Experience />
+        <Projects />
+        <Tools />
+        <About />
         <Contact onAsk={openAsk} />
       </main>
       <AskDialog isOpen={isAsking} onClose={closeAsk} />

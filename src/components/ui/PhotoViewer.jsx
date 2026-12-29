@@ -21,7 +21,7 @@ export default function PhotoViewer({ photos, index, onChange, onClose }) {
       onKeyDown={onKeyDown}
       onClick={closeOnBackdrop(onClose)}
       aria-label="Photo viewer"
-      className="m-auto w-[calc(100vw-1.5rem)] max-w-4xl bg-sheet text-ink"
+      className="m-auto w-[calc(100vw-1.5rem)] max-w-4xl rounded-xl bg-sheet text-ink"
     >
       {photo && (
         <div className="p-3">
@@ -33,7 +33,7 @@ export default function PhotoViewer({ photos, index, onChange, onClose }) {
           <div className="mt-3 grid grid-cols-3 gap-2">
             <button type="button" className="btn btn-ink" onClick={() => step(-1)}>Previous</button>
             <button type="button" className="btn btn-ink" onClick={() => step(1)}>Next</button>
-            <button type="button" className="btn btn-cloth" onClick={onClose}>Close</button>
+            <button type="button" className="btn btn-brand" onClick={onClose}>Close</button>
           </div>
         </div>
       )}

@@ -17,7 +17,7 @@ export default function PhotoRow({ photos, label, direction, isPlaying, imageCla
                 height={photo.height}
                 loading="lazy"
                 decoding="async"
-                className={`w-auto max-w-none bg-ruling ${imageClass}`}
+                className={`w-auto max-w-none rounded-lg bg-line ${imageClass}`}
               />
               <span className="type-small mt-2 block">{photo.caption}</span>
             </button>

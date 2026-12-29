@@ -16,22 +16,18 @@ export default function About() {
   const close = useCallback(() => setOpenIndex(null), [])
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="binding">
-      <div className="bound pt-20 lg:pt-28">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
-          <h2 id="about-heading" className="type-heading max-w-[10ch]">Why the red cover?</h2>
-          <div className="mt-6 max-w-[62ch] space-y-4 lg:mt-2 lg:text-xl">
+    <section id="about" aria-labelledby="about-heading">
+      <div className="wrap pt-20 lg:pt-28">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+          <h2 id="about-heading" className="type-heading">About me</h2>
+          <div className="mt-6 max-w-[60ch] space-y-4 lg:mt-2 lg:text-xl">
             <p>
-              Shops in Bangladesh keep a <em>hal khata</em> (<span lang="bn">হালখাতা</span>): a ledger bound in red cloth,
-              opened fresh each Bengali new year. Debts are settled, sweets are shared, and everyone agrees on what the book says.
+              I’m a backend engineer. When you pay for something, book a call or get a reminder, there is a part you never
+              see that has to get it right. That is the part I work on.
             </p>
             <p>
-              Most of my work is a version of that book. Somebody paid, somebody was promised a call, and the record has to be
-              right even when the network, the gateway or a server was not.
-            </p>
-            <p>
-              I live in Dhaka and speak {profile.languages.join(' and ')}. Alongside work I’m on the {profile.education}.
-              Lately I have been learning Go and the maths behind machine learning.
+              I live in Dhaka and speak {profile.languages.join(' and ')}. Alongside work I’m studying for a master’s in
+              computer science. Lately I have been learning Go and the maths behind machine learning.
             </p>
           </div>
         </div>

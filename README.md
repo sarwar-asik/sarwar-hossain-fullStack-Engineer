@@ -7,11 +7,8 @@ React 19, Vite 8, Tailwind CSS 4, React Router 7 and a small Workbox service wor
 
 ## The idea
 
-The design is a *hal khata*, the red cloth-bound ledger that Bangladeshi shops open each new year. The cover and the
-contact section are the cloth, everything between is the pages, and one stitched thread binds them down the left edge.
-
-The centrepiece is a working model of seat booking. `src/hooks/useSeatLedger.js` stores booking records only: the
-number of seats left is counted from them every time, and an unpaid hold stops counting once it is old enough.
+The page is about the person first and the problems they have solved second, written so a recruiter without a technical
+background can follow it. The colours come from the portrait: a navy shirt against a pale grey-green wall.
 
 ## Running it
 
@@ -37,9 +34,10 @@ All content lives in `src/data`. The assistant answers from the same files, so t
 | File | Shown in |
 | --- | --- |
 | `profile.json` | Cover, contact, assistant |
-| `experience.json` | Work. A note whose `id` is in `FIGURES` (`Work.jsx`) also gets an interactive figure |
-| `projects.json` | Other things I've built |
-| `skills.json` | What I reach for |
+| `problems.json` | Problems I've solved. An entry whose `id` is in `FIGURES` (`Problems.jsx`) also gets a figure |
+| `experience.json` | Experience |
+| `projects.json` | Projects |
+| `skills.json` | Skills |
 | `gallery.json` | Photos, from `src/assets/photos` |
 
 `challenges.json`, `articles.json` and `src/assets/gallery` belong to the previous version and are not used by the site.
@@ -51,10 +49,10 @@ Check that any claim in them is accurate before bringing it back.
 api/                  Vercel edge functions
 src/components/
   sections/           One file per page section
-  figures/            Interactive illustrations used by the case notes
+  figures/            Illustrations used by the problems
   assistant/          The "Ask" dialog
   layout/, ui/        Navigation and shared pieces
-src/hooks/            Behaviour: seat ledger, assistant, theme, dialogs
+src/hooks/            Behaviour: assistant, photo rows, theme, dialogs
 src/index.css         Design tokens and component styles
 src/sw.js             Offline support. Pages come from the network first, so a deploy shows up straight away
 ```

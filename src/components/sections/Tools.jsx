@@ -1,17 +1,15 @@
 import skills from '../../data/skills.json'
 
-const listFormat = new Intl.ListFormat('en-GB', { type: 'conjunction' })
-
 export default function Tools() {
   return (
-    <section id="tools" aria-labelledby="tools-heading" className="binding bg-sheet">
-      <div className="bound py-20 lg:py-28">
-        <h2 id="tools-heading" className="type-heading">What I reach for</h2>
-        <dl className="mt-10 lg:columns-2 lg:gap-20">
+    <section id="tools" aria-labelledby="tools-heading" className="bg-sheet">
+      <div className="wrap py-20 lg:py-28">
+        <h2 id="tools-heading" className="type-heading">Skills</h2>
+        <dl className="mt-10 grid gap-x-16 lg:mt-14 lg:grid-cols-2">
           {skills.map(({ category, items }) => (
-            <div key={category} className="mb-6 break-inside-avoid lg:mb-8">
+            <div key={category} className="border-t border-line py-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] sm:gap-6">
               <dt className="text-ink-soft">{category}</dt>
-              <dd className="text-2xl font-semibold leading-tight [font-stretch:88%] lg:text-3xl">{listFormat.format(items)}</dd>
+              <dd className="font-semibold">{items.join(', ')}</dd>
             </div>
           ))}
         </dl>
