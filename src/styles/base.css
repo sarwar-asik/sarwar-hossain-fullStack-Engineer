@@ -1,0 +1,62 @@
+/* Shared by both layouts. The layouts themselves are scoped to #web and #phone. */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-weight: 400 600;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-sans.woff2') format('woff2');
+}
+
+/* System fonts resized to the same widths, so lines break in the same places before the real font arrives */
+@font-face {
+  font-family: 'Text Fallback';
+  src: local('Roboto'), local('Arial'), local('Liberation Sans');
+  size-adjust: 102%;
+}
+@font-face {
+  font-family: 'Narrow Fallback';
+  src: local('Roboto'), local('Arial'), local('Liberation Sans');
+  size-adjust: 80%;
+}
+
+:root {
+  --bg: #fff;
+  --ink: #000;
+  --soft: #59626e;
+  --line: #dde2e8;
+  --fill: #eef1f5;
+  --back: #e9edf2;
+  --quiet-ink: #4a535f;
+  --text: 'Instrument Sans', 'Text Fallback', sans-serif;
+  --narrow: 'Instrument Sans', 'Narrow Fallback', sans-serif;
+  --spring: cubic-bezier(.22, 1, .3, 1);
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); }
+img { height: auto; }
+button { touch-action: manipulation; }
+
+/* Which layout shows. The .js class is set in the head, before anything is painted. */
+#phone { display: none; }
+@media (max-width: 719.98px) {
+  .js, .js body { background: #000; overscroll-behavior: none; }
+  .js #web { display: none; }
+  .js #phone { display: block; }
+}
+
+.vh { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.brand { flex: none; display: block; }
+.brand-square { border-radius: 24%; }
+
+.orb { position: relative; display: block; flex: none; width: 1em; height: 1em; border-radius: 50%; background: #1c569e; }
+.eye { position: absolute; top: 32%; width: 13%; height: 30%; border-radius: 1em; background: #fff; animation: blink 4.8s infinite; }
+.el { left: 29%; }
+.er { right: 29%; }
+.think .eye { animation: think .9s ease-in-out infinite alternate; }
+.lite .eye { animation: none; }
+@keyframes blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
+@keyframes think { from { translate: -90% -20%; } to { translate: 90% -20%; } }
+@media (prefers-reduced-motion: reduce) {
+  .eye, .think .eye { animation: none; }
+}
