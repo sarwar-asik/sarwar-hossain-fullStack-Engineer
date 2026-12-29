@@ -1,0 +1,8 @@
+# Not needed to build or serve the site
+design-handoff
+media
+tests
+dist
+.env
+.env.*
+*.local

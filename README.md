@@ -3,12 +3,15 @@
 Personal site of Sarwar Hossain, a senior backend engineer in Dhaka, Bangladesh.
 Live at [sarwar.vercel.app](https://sarwar.vercel.app).
 
-React 19, Vite 8, Tailwind CSS 4, React Router 7 and a small Workbox service worker, deployed on Vercel.
+Vite 8 and code written for React that runs on Preact. Plain CSS, a small Workbox service worker, and two Vercel functions.
 
 ## The idea
 
 The page is about the person first and the problems they have solved second, written so a recruiter without a technical
-background can follow it. The colours come from the portrait: a navy shirt against a pale grey-green wall.
+background can follow it. It has to open at once on a cheap phone with a weak connection.
+
+`npm run build` writes the whole page as HTML. Below 720 px a visitor gets the phone layout, above it the web layout, and
+only that layout's code and pictures are downloaded.
 
 ## Running it
 
@@ -16,34 +19,35 @@ Requires Node 24.
 
 ```bash
 npm install
-npm run dev      # also serves api/chat.js, using GROQ_API_KEY from .env
+npm run dev      # also serves api/, using the variables from .env
 npm run lint
 npm test         # which notes a question finds, and the links in answers
 npm run build
-npm run preview  # serves the build, without the API
+npm run preview  # serves the build with api/ and the headers from vercel.json
+npm run images   # after changing a picture in media/
 ```
 
 | Variable | Used by | Needed for |
 | --- | --- | --- |
 | `GROQ_API_KEY` | `api/chat.js` | The "Ask" assistant |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | `api/visitors.js` | Private visit statistics |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | `api/chat.js`, `api/visitors.js` | Question limits and private visit statistics. The chat does not answer without them |
+| `IP_HASH_SECRET` (optional) | both | Hashing visitor addresses. Without it, the Redis token is used |
 
 ## Editing content
 
 All content lives in `src/data`. The assistant answers from the same files, so the page and its answers stay in step.
 
-| File | Shown in |
+| File | Used for |
 | --- | --- |
-| `knowledge.json` | The assistant only |
-| `profile.json` | Cover, contact, assistant |
-| `problems.json` | Problems I've solved. An entry whose `id` is in `FIGURES` (`Problems.jsx`) also gets a figure |
+| `profile.json`, `roles.json` | First screen, links, assistant |
+| `problems.json` | Challenges, assistant |
 | `experience.json` | Experience |
-| `projects.json` | Projects |
-| `skills.json` | Skills |
-| `gallery.json` | Photos, from `src/assets/photos` |
-
-`challenges.json`, `articles.json` and `src/assets/gallery` belong to the previous version and are not used by the site.
-Check that any claim in them is accurate before bringing it back.
+| `projects.json` | Projects and their pages, links in the assistant |
+| `skills.json` | Skills, assistant |
+| `gallery.json` | Photos and photo search |
+| `contact.json` | Contact |
+| `assistant.json` | The questions the chat suggests |
+| `knowledge.json` | The assistant only |
 
 ## The assistant
 
@@ -61,15 +65,18 @@ fit each question and sends only those.
 ## Structure
 
 ```
-api/                  Vercel edge functions
-src/components/
-  sections/           One file per page section
-  figures/            Illustrations used by the problems
-  assistant/          The "Ask" dialog
-  layout/, ui/        Navigation and shared pieces
-src/hooks/            Behaviour: assistant, photo rows, theme, dialogs
-src/index.css         Design tokens and component styles
-src/sw.js             Offline support. Pages come from the network first, so a deploy shows up straight away
+api/            Vercel functions. Files that start with _ are helpers
+media/          Original pictures. public/img holds what ships
+scripts/        build.mjs (page, 404 page, service worker) and images.mjs
+src/web/        Layout from 720 px, also for search engines and without JavaScript
+src/phone/      Layout below 720 px
+src/chat/       The assistant's window parts, for both layouts
+src/photos/     The photo cloud, for both layouts
+src/shared/     Behaviour and small parts that both layouts use
+src/data/       All content
+src/boot.js     Picks the layout before the first paint. Its hash is in vercel.json; the build checks it
+src/sw.js       Offline support. Pages come from the network first, so a deploy shows up straight away
+tests/          npm test
 ```
 
 ## Licence
