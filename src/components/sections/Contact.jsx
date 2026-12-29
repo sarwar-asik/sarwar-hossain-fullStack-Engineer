@@ -43,7 +43,7 @@ const LINKS = [
   ...profile.social,
 ]
 
-export default function Contact({ onAsk }) {
+export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="bg-wall">
       <div className="wrap pb-32 pt-20 lg:pb-20 lg:pt-28">
@@ -86,9 +86,6 @@ export default function Contact({ onAsk }) {
 
         <footer className="type-small mt-20 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <p>© {new Date().getFullYear()} {profile.name}</p>
-          <button type="button" className="link min-h-11 font-semibold" onClick={onAsk} aria-haspopup="dialog">
-            Ask the site a question
-          </button>
         </footer>
       </div>
     </section>

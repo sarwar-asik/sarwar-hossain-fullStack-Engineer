@@ -14,7 +14,7 @@ const LINKS = [
 const ITEM =
   'relative flex min-h-14 min-w-11 w-full items-center justify-center px-1 text-[0.9375rem] font-semibold leading-none text-ink max-[22rem]:text-sm lg:min-h-16 lg:px-4 lg:text-base'
 
-export default function SiteNav({ theme, onToggleTheme, onAsk }) {
+export default function SiteNav({ theme, onToggleTheme }) {
   const active = useActiveSection(SECTION_IDS)
 
   return (
@@ -38,11 +38,6 @@ export default function SiteNav({ theme, onToggleTheme, onAsk }) {
               </li>
             )
           })}
-          <li className="flex-auto">
-            <button type="button" onClick={onAsk} aria-haspopup="dialog" className={`${ITEM} text-accent`}>
-              Ask
-            </button>
-          </li>
         </ul>
         <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-brand ml-3 hidden lg:inline-flex">
           Résumé

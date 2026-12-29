@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import AskButton from '../components/assistant/AskButton'
 import AskDialog from '../components/assistant/AskDialog'
 import SiteNav from '../components/layout/SiteNav'
 import About from '../components/sections/About'
@@ -34,7 +35,7 @@ export default function Home() {
       <a href="#problems" className="btn btn-brand sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50">
         Skip to content
       </a>
-      <SiteNav theme={theme} onToggleTheme={toggle} onAsk={openAsk} />
+      <SiteNav theme={theme} onToggleTheme={toggle} />
       <main>
         <Cover theme={theme} onToggleTheme={toggle} />
         <Problems />
@@ -42,7 +43,8 @@ export default function Home() {
         <Projects />
         <Tools />
         <About />
-        <Contact onAsk={openAsk} />
+        <Contact />
+        <AskButton onClick={openAsk} />
       </main>
       <AskDialog isOpen={isAsking} onClose={closeAsk} />
     </>
