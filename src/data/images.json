@@ -1,0 +1,266 @@
+{
+  "portrait": {
+    "width": 864,
+    "height": 1184,
+    "widths": [
+      480,
+      720,
+      864
+    ],
+    "hash": "f41b9f75"
+  },
+  "alumni-event": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "902f883a"
+  },
+  "alumni-iftar": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "8f1e78d2"
+  },
+  "at-desk": {
+    "width": 950,
+    "height": 1200,
+    "widths": [
+      320,
+      640,
+      950
+    ],
+    "hash": "fc5d34ee"
+  },
+  "course-event": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "15e41356"
+  },
+  "id-card": {
+    "width": 759,
+    "height": 1000,
+    "widths": [
+      320,
+      640,
+      759
+    ],
+    "hash": "0c2291f8"
+  },
+  "laptop": {
+    "width": 900,
+    "height": 1200,
+    "widths": [
+      320,
+      640,
+      900
+    ],
+    "hash": "7cf2ab77"
+  },
+  "new-year-card": {
+    "width": 900,
+    "height": 1200,
+    "widths": [
+      320,
+      640,
+      900
+    ],
+    "hash": "6ac5a14e"
+  },
+  "office-group": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "fe1644e2"
+  },
+  "office-iftar-gift": {
+    "width": 1030,
+    "height": 1200,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "ba012232"
+  },
+  "office-iftar": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "d3f1faa6"
+  },
+  "office-shelf": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "7e628679"
+  },
+  "street-friends": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "1acfab4d"
+  },
+  "tea-break": {
+    "width": 1200,
+    "height": 995,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "7a4e2ee3"
+  },
+  "team-meeting": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "84eadaca"
+  },
+  "wedding-gift": {
+    "width": 1029,
+    "height": 960,
+    "widths": [
+      320,
+      640,
+      1000
+    ],
+    "hash": "143629c4"
+  },
+  "doob-dashboard": {
+    "width": 902,
+    "height": 883,
+    "widths": [
+      288,
+      580,
+      902
+    ],
+    "hash": "40cb2de1"
+  },
+  "doob-home": {
+    "width": 1579,
+    "height": 845,
+    "widths": [
+      288,
+      580,
+      900,
+      1400
+    ],
+    "hash": "04e891f0"
+  },
+  "doob-item": {
+    "width": 573,
+    "height": 653,
+    "widths": [
+      288,
+      573
+    ],
+    "hash": "6b564d1e"
+  },
+  "doob-resell": {
+    "width": 1368,
+    "height": 702,
+    "widths": [
+      288,
+      580,
+      900,
+      1368
+    ],
+    "hash": "0cb30419"
+  },
+  "hatiya-home": {
+    "width": 640,
+    "height": 1385,
+    "widths": [
+      288,
+      640
+    ],
+    "hash": "0cc059f3"
+  },
+  "hatiya-times": {
+    "width": 585,
+    "height": 1263,
+    "widths": [
+      288,
+      585
+    ],
+    "hash": "9a1ed180"
+  },
+  "hatiya-weather": {
+    "width": 585,
+    "height": 1263,
+    "widths": [
+      288,
+      585
+    ],
+    "hash": "714b1d35"
+  },
+  "starconnect-earnings": {
+    "width": 570,
+    "height": 1210,
+    "widths": [
+      288,
+      570
+    ],
+    "hash": "f4d4428c"
+  },
+  "starconnect-find": {
+    "width": 578,
+    "height": 1228,
+    "widths": [
+      288,
+      578
+    ],
+    "hash": "71c17d99"
+  },
+  "starconnect-meet": {
+    "width": 578,
+    "height": 1228,
+    "widths": [
+      288,
+      578
+    ],
+    "hash": "1a49281f"
+  },
+  "starconnect-message": {
+    "width": 578,
+    "height": 1228,
+    "widths": [
+      288,
+      578
+    ],
+    "hash": "fdadcaf3"
+  }
+}
