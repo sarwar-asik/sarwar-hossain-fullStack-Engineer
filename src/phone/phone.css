@@ -121,7 +121,7 @@
   .say { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 500 18px var(--text); color: #000; height: 48px; padding: 0; }
   .say::placeholder { color: var(--soft); opacity: 1; }
   .say:focus-visible { outline: 0; }
-  .chips { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; touch-action: pan-x; }
+  .chips { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 10px; scrollbar-width: none; touch-action: manipulation; }
   .chips button { flex: none; white-space: nowrap; }
   .photos .chips { padding: 12px 16px 6px; }
   .photos .chips button { background: #fff; }
