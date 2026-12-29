@@ -9,6 +9,7 @@ const PROBLEMS = {
   offline: ['Offline.', `This chat needs the internet. ${EMAIL_INSTEAD}`],
   minute: ['Slow down.', 'That was a lot of questions in one minute. Wait a moment, then ask again.'],
   day: ['Enough.', `You’ve reached today’s limit. ${EMAIL_INSTEAD}`],
+  busy: ['One moment.', 'The AI is answering other questions. Wait a minute, then ask again.'],
   site: ['Busy.', `The AI has answered all it can today. ${EMAIL_INSTEAD}`],
   failed: ['Sorry.', `The answer didn’t arrive. ${EMAIL_INSTEAD}`],
 }
@@ -18,7 +19,7 @@ let kept = []
 
 /** An answer opens with a short verdict, such as "Yes." or "Not yet.", which is shown large. */
 export function splitAnswer(text) {
-  const match = /^\s*([^.!?\n]{1,16}[.!?])(?:\s+([\s\S]*))?$/.exec(text)
+  const match = /^\s*([^.!?।\n]{1,24}[.!?।])(?:\s+([\s\S]*))?$/.exec(text)
   return match ? { verdict: match[1], say: match[2] ?? '' } : { verdict: '', say: text.trim() }
 }
 

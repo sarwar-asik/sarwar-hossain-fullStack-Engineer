@@ -7,13 +7,14 @@ import vercel from './vercel.json' with { type: 'json' }
 
 /** Runs the real functions from api/ during `npm run dev` and `npm run preview`, so there is one copy of their logic. */
 function localApi(env) {
+  const visitor = `local-${Date.now()}` // each start gets its own question limit
   function use(server) {
     for (const [path, { fetch: handle }] of Object.entries({ '/api/chat': chat, '/api/visitors': visitors })) {
       server.middlewares.use(path, async (req, res) => {
         const hasBody = req.method !== 'GET' && req.method !== 'HEAD'
         const request = new Request(`http://${req.headers.host}${path}`, {
           method: req.method,
-          headers: { ...req.headers, 'x-real-ip': req.socket.remoteAddress ?? '' },
+          headers: { ...req.headers, 'x-real-ip': visitor },
           body: hasBody ? Readable.toWeb(req) : undefined,
           duplex: 'half',
         })
@@ -27,6 +28,8 @@ function localApi(env) {
   return {
     name: 'local-api',
     config() {
+      // A name server that drops a question costs 5 seconds on Linux, which looks like a broken chat. Ask again after one.
+      process.env.RES_OPTIONS ??= 'timeout:1 attempts:3'
       for (const name of ['GROQ_API_KEY', 'GROQ_MODEL', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'IP_HASH_SECRET']) {
         if (env[name]) process.env[name] ??= env[name]
       }
