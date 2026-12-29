@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import projects from '../data/projects.json'
 import Orb from '../shared/Orb'
 import { holdPage } from '../shared/holdPage'
-import { closeLayer, openLayer } from '../shared/layers'
+import { closeLayer, openLayer, useFocusReturn } from '../shared/layers'
 import { useLazyPart } from '../shared/lazyPart'
 import { mailLink } from '../shared/useContact'
 import Challenges from './Challenges'
@@ -34,7 +34,6 @@ function useAnyVisible() {
 
 export default function App() {
   const rootRef = useRef(null)
-  const opener = useRef(null)
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [open, setOpen] = useState({ index: -1, isMorphing: false })
   const [isDockHidden, watch] = useAnyVisible()
@@ -42,46 +41,41 @@ export default function App() {
   const [ProjectPage, ensureProject] = useLazyPart(projectPart)
   const morph = useCardMorph(rootRef)
   const isCovered = isChatOpen || open.index >= 0
+  const openerRef = useFocusReturn(isCovered)
 
   useEffect(() => holdPage(isCovered), [isCovered])
-
-  const returnFocus = () => requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }))
 
   const ask = useMemo(
     () => ({
       onPointerEnter: chatPart.warm,
       onFocus: chatPart.warm,
       onClick(event) {
-        opener.current = event.currentTarget
+        openerRef.current = event.currentTarget
         ensureChat().then(
           () => {
             setIsChatOpen(true)
-            openLayer(() => {
-              setIsChatOpen(false)
-              returnFocus()
-            })
+            openLayer(() => setIsChatOpen(false))
           },
           () => location.assign(mailLink('A question from your website', 'Hi Sarwar, ')),
         )
       },
     }),
-    [ensureChat],
+    [ensureChat, openerRef],
   )
 
   const openProject = useCallback(
     (index) => {
-      opener.current = document.activeElement
+      openerRef.current = document.activeElement
       const { id } = projects[index]
       ensureProject().then(() => {
         morph(id, true, (isMorphing) => setOpen({ index, isMorphing }))
         openLayer(() => {
           const shown = document.querySelector('#web .pp')?.dataset.shows ?? id
           morph(shown, false, () => setOpen({ index: -1, isMorphing: false }))
-          returnFocus()
         })
       }, () => {})
     },
-    [ensureProject, morph],
+    [ensureProject, morph, openerRef],
   )
 
   return (

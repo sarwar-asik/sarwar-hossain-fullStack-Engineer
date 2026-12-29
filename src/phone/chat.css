@@ -2,7 +2,7 @@
 #phone .sheet {
   position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top) + 44px); border-radius: 34px 34px 0 0; background: #fff; display: flex; flex-direction: column; overflow: hidden;
 
-  .grab { touch-action: none; cursor: grab; padding: 9px 18px 10px; }
+  .grab { touch-action: pinch-zoom; cursor: grab; padding: 9px 18px 10px; }
   .handle { width: 40px; height: 5px; border-radius: 3px; background: #c5cdd6; margin: 0 auto 10px; }
   .sheet-head { display: flex; align-items: center; gap: 12px; }
   .who { flex: 1; line-height: 1.25; }

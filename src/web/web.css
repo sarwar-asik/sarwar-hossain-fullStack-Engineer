@@ -37,9 +37,9 @@
   .panel { position: absolute; left: 0; top: 64px; bottom: 0; width: 57%; box-sizing: border-box; padding: 0 28px 12px clamp(20px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
   .panel h1 { margin: 0; font-family: var(--narrow); font-weight: 600; font-stretch: 75%; letter-spacing: -.03em; line-height: 1; }
   .next { display: block; font-size: clamp(26px, 2.8vw, 46px); font-weight: 500; letter-spacing: -.02em; color: var(--soft); }
-  .wheel { display: block; position: relative; overflow: hidden; height: 4.2em; font-size: clamp(50px, 6.6vw, 112px); cursor: grab; touch-action: none; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+  .wheel { display: block; position: relative; overflow: hidden; height: 4.2em; font-size: clamp(50px, 6.6vw, 112px); cursor: grab; touch-action: pinch-zoom; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
   .wheel:active { cursor: grabbing; }
-  .wheel button { appearance: none; border: 0; background: none; padding: 0; margin: -.6em 0 0; position: absolute; left: 0; top: 50%; height: 1.2em; font: inherit; font-stretch: inherit; line-height: 1.2; letter-spacing: inherit; white-space: nowrap; cursor: inherit; color: var(--ink); transform-origin: left center; touch-action: none; }
+  .wheel button { appearance: none; border: 0; background: none; padding: 0; margin: -.6em 0 0; position: absolute; left: 0; top: 50%; height: 1.2em; font: inherit; font-stretch: inherit; line-height: 1.2; letter-spacing: inherit; white-space: nowrap; cursor: inherit; color: var(--ink); transform-origin: left center; touch-action: pinch-zoom; }
   .wheel button:focus-visible { outline-offset: -4px; }
   .proof { margin: 14px 0 24px; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.3; font-weight: 500; min-height: 2.6em; max-width: 22em; }
   .box { appearance: none; cursor: pointer; display: flex; align-items: center; gap: 14px; width: min(100%, 480px); min-height: 72px; box-sizing: border-box; padding: 9px 10px; border: 2px solid var(--ink); border-radius: 36px; background: var(--bg); color: var(--ink); font: 600 20px var(--text); text-align: left; transition: transform .15s; }
@@ -108,7 +108,7 @@
     .fcard:hover .item { transform: translateY(-22px) rotate(-3deg); }
   }
 
-  .hand { --gap: 53px; --lift: 46px; --drop: 112px; position: relative; height: 460px; overflow: hidden; overflow: clip; touch-action: pan-y; }
+  .hand { --gap: 53px; --lift: 46px; --drop: 112px; position: relative; height: 460px; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
   .pull { appearance: none; position: absolute; top: 58px; width: 166px; height: 280px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; text-align: left; color: #000; cursor: pointer; font-family: inherit; transition: transform .42s cubic-bezier(.3, 1.5, .5, 1); box-shadow: 0 0 0 2px #fff; -webkit-tap-highlight-color: transparent; }
   .cname { position: absolute; left: 12px; top: 16px; writing-mode: vertical-rl; font: 600 21px/1.05 var(--narrow); font-stretch: 75%; letter-spacing: -.02em; }
   .pull img { position: absolute; left: 50px; top: 16px; width: 112px; border-radius: 14px; box-shadow: 0 0 0 4px #000; pointer-events: none; }
@@ -140,7 +140,7 @@
   .finder > .btn[aria-pressed='true'] { background: #000; color: #fff; }
   .found { margin: 18px 0 14px; font-size: 19px; line-height: 1.35; font-weight: 500; color: var(--quiet-ink); }
   .stagebox { height: 660px; }
-  .space { position: relative; height: 100%; isolation: isolate; overflow: hidden; touch-action: pan-y; cursor: grab; }
+  .space { position: relative; height: 100%; isolation: isolate; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; }
   .space:active { cursor: grabbing; }
   .ph { position: absolute; left: 50%; top: 50%; padding: 0; margin: 0; border: 0; border-radius: 14px; overflow: hidden; background: #c9d1db; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
   .ph img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

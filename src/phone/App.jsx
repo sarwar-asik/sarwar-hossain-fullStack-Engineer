@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import projects from '../data/projects.json'
 import { buzz, whenIdle } from '../shared/env'
-import { closeLayer, openLayer } from '../shared/layers'
+import { closeLayer, openLayer, useFocusReturn } from '../shared/layers'
 import { useLazyPart } from '../shared/lazyPart'
 import { mailLink } from '../shared/useContact'
 import About from './About'
@@ -27,7 +27,7 @@ export default function App() {
   const stageRef = useRef(null)
   const baseRef = useRef(null)
   const tabsRef = useRef(null)
-  const opener = useRef(null)
+  const openerRef = useFocusReturn(isDetailOpen || chat.isOpen)
 
   // Only Home is in the page the server sends. The other tabs join once the phone has a free moment.
   useEffect(() => whenIdle(() => setIsStarted(true)), [])
@@ -61,18 +61,13 @@ export default function App() {
     },
   })
 
-  const returnFocus = () => requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }))
-
   const openDetail = useCallback((next) => {
     buzz()
-    opener.current = document.activeElement
+    openerRef.current = document.activeElement
     setDetail(next)
     setIsDetailOpen(true)
-    openLayer(() => {
-      setIsDetailOpen(false)
-      returnFocus()
-    })
-  }, [])
+    openLayer(() => setIsDetailOpen(false))
+  }, [openerRef])
 
   const openProject = useCallback((index) => ensureProject().then(() => openDetail({ kind: 'project', index }), () => {}), [ensureProject, openDetail])
 
@@ -81,20 +76,17 @@ export default function App() {
       onPointerDown: chatPart.warm,
       onClick(event) {
         buzz()
-        opener.current = event.currentTarget
+        openerRef.current = event.currentTarget
         ensureChat().then(
           () => {
             setChat({ isMounted: true, isOpen: true })
-            openLayer(() => {
-              setChat({ isMounted: true, isOpen: false })
-              returnFocus()
-            })
+            openLayer(() => setChat({ isMounted: true, isOpen: false }))
           },
           () => location.assign(mailLink('A question from your website', 'Hi Sarwar, ')),
         )
       },
     }),
-    [ensureChat],
+    [ensureChat, openerRef],
   )
 
   const screens = [

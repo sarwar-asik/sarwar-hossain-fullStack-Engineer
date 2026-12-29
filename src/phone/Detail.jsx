@@ -58,7 +58,7 @@ export default function Detail({ detail, isOpen, baseRef, backTo, onBack, onNext
       aria-label={project?.name ?? 'Details'}
       inert={!isOpen}
       style={{ background: project?.tint }}
-      onKeyDown={(event) => event.key === 'Escape' && onBack()}
+      tabIndex={-1}
       {...pan}
     >
       <button type="button" className="back" ref={backRef} onClick={onBack}>

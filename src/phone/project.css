@@ -1,5 +1,5 @@
 #phone .project {
-  .show { --mob: 186px; --mobgap: 196px; container-type: inline-size; position: relative; height: 430px; margin: -6px -16px 8px; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; }
+  .show { --mob: 186px; --mobgap: 196px; container-type: inline-size; position: relative; height: 430px; margin: -6px -16px 8px; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; }
   .show.flat { height: 262px; }
   .scr { position: absolute; left: 50%; top: 50%; display: block; transition: transform .45s var(--spring); -webkit-user-drag: none; }
   .web { border-radius: 18px; box-shadow: 0 14px 34px rgba(8, 14, 24, .14); }

@@ -16,7 +16,7 @@
   .pplinks { display: flex; flex-wrap: wrap; gap: 10px; }
   .pplinks p { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 500; color: #3e4752; }
   .ppshow { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-  .show { container-type: inline-size; position: relative; height: clamp(440px, 66dvh, 620px); margin: 0 clamp(-48px, -3.4vw, -20px) 0 -56px; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; }
+  .show { container-type: inline-size; position: relative; height: clamp(440px, 66dvh, 620px); margin: 0 clamp(-48px, -3.4vw, -20px) 0 -56px; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; }
   .scr { position: absolute; left: 50%; top: 50%; display: block; transition: transform .45s var(--spring); -webkit-user-drag: none; }
   .mob { border-radius: 12% / 5.7%; box-shadow: 0 0 0 8px #000, 0 24px 50px rgba(8, 14, 24, .2); }
   .web { border-radius: 18px; box-shadow: 0 14px 34px rgba(8, 14, 24, .14); }

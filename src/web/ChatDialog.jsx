@@ -13,7 +13,7 @@ export default function ChatDialog({ onClose }) {
   return (
     <>
       <div className="over" onClick={onClose} />
-      <div className="sheet" role="dialog" aria-modal="true" aria-label="Chat with Sarwar’s AI" onKeyDown={(event) => event.key === 'Escape' && onClose()}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label="Chat with Sarwar’s AI">
         <div className="sheet-head">
           <Orb size="46px" className={chat.isBusy ? 'think' : ''} />
           <div className="who">

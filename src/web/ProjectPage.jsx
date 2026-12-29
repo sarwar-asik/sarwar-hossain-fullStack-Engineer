@@ -27,13 +27,12 @@ export default function ProjectPage({ index, isMorphing, onClose, onNext }) {
   }, [index])
 
   function onKeyDown(event) {
-    if (event.key === 'Escape') onClose()
     if (event.key === 'ArrowRight') goTo(at + 1)
     if (event.key === 'ArrowLeft') goTo(at - 1)
   }
 
   return (
-    <section data-shows={project.id} className={isMorphing ? 'pp vt' : 'pp'} role="dialog" aria-modal="true" aria-label={project.name} style={{ background: project.tint }} ref={pageRef} onKeyDown={onKeyDown}>
+    <section data-shows={project.id} className={isMorphing ? 'pp vt' : 'pp'} role="dialog" aria-modal="true" aria-label={project.name} style={{ background: project.tint }} ref={pageRef} tabIndex={-1} onKeyDown={onKeyDown}>
       <div className="ppin">
         <div className="ppbar">
           <button type="button" className="btn" ref={closeRef} onClick={onClose}>

@@ -29,7 +29,7 @@ export function usePan({ axis, onMove, onEnd, ignore }) {
 
     return {
       onPointerDown(event) {
-        if (ignore && event.target.closest(ignore)) return
+        if (!event.isPrimary || (ignore && event.target.closest(ignore))) return
         pan.current = { from: along(event), side: across(event), distance: 0, speed: 0, at: performance.now(), isLocked: false }
       },
       onPointerMove(event) {

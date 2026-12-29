@@ -50,7 +50,7 @@ export default function ChatSheet({ isOpen, stageRef, onClose, onGone }) {
   return (
     <>
       <div className="scrim" ref={scrimRef} onClick={onClose} />
-      <div className="sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label="Chat with Sarwar’s AI" inert={!isOpen} onKeyDown={(event) => event.key === 'Escape' && onClose()}>
+      <div className="sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label="Chat with Sarwar’s AI" inert={!isOpen}>
         <div className="grab" {...pan}>
           <div className="handle" aria-hidden="true" />
           <div className="sheet-head">

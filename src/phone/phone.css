@@ -10,7 +10,8 @@
   /* ---------- Frame: tabs side by side, a page that slides over them, a sheet on top ---------- */
   .stage { position: absolute; inset: 0; overflow: hidden; background: #f2f4f7; transform-origin: 50% 0; }
   .base, .pager { position: absolute; inset: 0; }
-  .pager { touch-action: pan-y; }
+  /* Must also sit on each scrolling screen: a scroller does not look further up for it */
+  .pager, .screen { touch-action: pan-y pinch-zoom; }
   .tabs { display: flex; height: 100%; width: 400%; will-change: transform; }
   .screen { position: relative; width: 25%; height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 112px); display: flex; flex-direction: column; }
   .screen::-webkit-scrollbar, .chips::-webkit-scrollbar, .log::-webkit-scrollbar, .detail::-webkit-scrollbar { display: none; }
@@ -37,8 +38,8 @@
   .next { font-size: 17px; font-weight: 500; color: var(--soft); }
   .reel-frame { position: relative; }
   .reel-frame::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin-top: -25px; border-radius: 16px; background: #eef1f5; }
-  .wheel { position: relative; height: 196px; overflow: hidden; touch-action: none; cursor: grab; font: 600 35px/normal var(--narrow); font-stretch: 75%; letter-spacing: -.02em; -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); }
-  .wheel button { position: absolute; left: 50%; top: 50%; height: 44px; margin-top: -22px; line-height: 44px; white-space: nowrap; font-stretch: inherit; letter-spacing: inherit; touch-action: none; }
+  .wheel { position: relative; height: 196px; overflow: hidden; touch-action: pinch-zoom; cursor: grab; font: 600 35px/normal var(--narrow); font-stretch: 75%; letter-spacing: -.02em; -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); }
+  .wheel button { position: absolute; left: 50%; top: 50%; height: 44px; margin-top: -22px; line-height: 44px; white-space: nowrap; font-stretch: inherit; letter-spacing: inherit; touch-action: pinch-zoom; }
   .wheel button:focus-visible { outline-offset: -3px; }
   .proof { margin: 6px auto 14px; font-size: 18px; line-height: 1.32; font-weight: 500; min-height: 2.64em; max-width: 17.5em; text-wrap: balance; }
   .buttons { display: flex; gap: 10px; }
@@ -68,7 +69,7 @@
   .tile .dash { position: absolute; left: 16px; top: 108px; width: 290px; border-radius: 14px; }
   .tile .item { position: absolute; right: 12px; bottom: 14px; width: 98px; border-radius: 11px; transform: rotate(5deg); box-shadow: 0 10px 24px rgba(8, 14, 24, .28); }
 
-  .hand { --gap: 47px; --lift: 36px; --drop: 72px; position: relative; flex: none; height: 276px; margin: 0 -4px; overflow: hidden; overflow: clip; touch-action: pan-y; }
+  .hand { --gap: 47px; --lift: 36px; --drop: 72px; position: relative; flex: none; height: 276px; margin: 0 -4px; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
   .pull { position: absolute; top: 44px; width: 158px; height: 212px; border-radius: 22px; overflow: hidden; text-align: left; color: #000; transition: transform .42s cubic-bezier(.3, 1.5, .5, 1); box-shadow: 0 0 0 2px #fff; }
   .cname { position: absolute; left: 11px; top: 14px; writing-mode: vertical-rl; font: 600 20px/1.05 var(--narrow); font-stretch: 75%; letter-spacing: -.02em; }
   .pull img { position: absolute; left: 46px; top: 14px; width: 106px; border-radius: 13px; box-shadow: 0 0 0 4px #000; pointer-events: none; }
@@ -86,7 +87,7 @@
   .where { margin: 10px 0 0; font-size: 16px; line-height: 1.4; color: var(--soft); }
   .career .cta { flex: none; margin-top: 18px; }
   .slider { flex: none; padding: 12px 20px 8px; }
-  .scrub { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 52px; margin: 0; background: none; touch-action: none; }
+  .scrub { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 52px; margin: 0; background: none; touch-action: pinch-zoom; }
   .scrub::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #000 var(--p, 0%), #dde2e8 var(--p, 0%)); }
   .scrub::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, #000 var(--p, 0%), #dde2e8 var(--p, 0%)); }
   .scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 30px; margin-top: -11px; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px rgba(8, 14, 24, .08), 0 3px 12px rgba(8, 14, 24, .26); }
@@ -122,7 +123,7 @@
   .photos .chips button[aria-pressed='true'] { background: #000; color: #fff; }
   .found { flex: none; margin: 6px 20px 8px; font-size: 16px; font-weight: 500; color: var(--quiet-ink); }
   .cloud { flex: 1; min-height: 0; }
-  .space { position: relative; height: 100%; isolation: isolate; overflow: hidden; touch-action: pan-y; cursor: grab; }
+  .space { position: relative; height: 100%; isolation: isolate; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; }
   .ph { position: absolute; left: 50%; top: 50%; border-radius: 14px; overflow: hidden; background: #c9d1db; will-change: transform; }
   .ph img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   .ph:focus-visible { outline-width: 6px; }
@@ -141,7 +142,7 @@
   .halo { display: block; margin-bottom: 2px; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 8px 20px rgba(8, 14, 24, .25); }
 
   /* ---------- A page over the tabs ---------- */
-  .detail { position: absolute; inset: 0; z-index: 6; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px); background: #f2f4f7; display: flex; flex-direction: column; touch-action: pan-y; overflow-y: auto; scrollbar-width: none; box-shadow: -20px 0 50px rgba(8, 14, 24, .12); }
+  .detail { position: absolute; inset: 0; z-index: 6; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px); background: #f2f4f7; display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; overflow-y: auto; scrollbar-width: none; box-shadow: -20px 0 50px rgba(8, 14, 24, .12); }
   .back { align-self: flex-start; display: flex; align-items: center; gap: 4px; min-height: 48px; padding-right: 14px; margin-left: -6px; font-size: 18px; font-weight: 600; }
   .detail .title { margin: 8px 4px 22px; font-size: 46px; line-height: 1; text-wrap: balance; }
   .how { margin: 20px 6px 0; font-size: 17px; line-height: 1.42; font-weight: 500; color: var(--quiet-ink); }
