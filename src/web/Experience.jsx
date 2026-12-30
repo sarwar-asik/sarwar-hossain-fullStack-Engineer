@@ -1,7 +1,7 @@
 import experience from '../data/experience.json'
 import profile from '../data/profile.json'
 import { useCareer } from '../shared/useCareer'
-import { useFirstView } from './useFirstView'
+import { useFirstView } from '../shared/useFirstView'
 
 const MOTION = { selector: '.year, .path > div:last-child > *', slide: 50, duration: 280 }
 

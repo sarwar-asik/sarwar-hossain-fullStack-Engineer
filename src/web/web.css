@@ -192,9 +192,16 @@
   .stats b { display: block; font: 600 clamp(38px, 3.9 * var(--u), 62px)/1 var(--narrow); font-stretch: 75%; letter-spacing: -.03em; }
   .stats span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.3; font-weight: 500; color: var(--soft); }
   .desk { background: var(--fill); border-radius: 36px; padding: clamp(18px, 2 * var(--u), 28px); }
-  .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 28px; background: #dce2ea; }
-  .topic { appearance: none; border: 0; cursor: pointer; min-height: 48px; border-radius: 24px; padding: 0; color: #000; background: transparent; font: 600 17px var(--text); transition: color .15s, background-color .15s; }
+  .topics { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 28px; background: #dce2ea; }
+  .topic { position: relative; appearance: none; border: 0; cursor: pointer; min-height: 48px; border-radius: 24px; padding: 0; color: #000; background: transparent; font: 600 17px var(--text); transition: color .15s, background-color .15s; }
   .topic[aria-pressed='true'] { background: #fff; }
+  /* The white pill slides to the choice. Browsers without :has() keep the plain white button above. */
+  @supports selector(:has(*)) {
+    .topic[aria-pressed='true'] { background: none; }
+    .topics::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 24px; background: #fff; transition: transform .35s var(--spring); }
+    .topics:has(> :nth-child(2)[aria-pressed='true'])::before { transform: translateX(100%); }
+    .topics:has(> :nth-child(3)[aria-pressed='true'])::before { transform: translateX(200%); }
+  }
   .draft { display: flex; justify-content: flex-end; margin: 20px 0; }
   .draft p { margin: 0; max-width: 88%; padding: 14px 20px; border-radius: 24px 24px 6px 24px; background: #000; color: #fff; font-size: 19px; line-height: 1.35; font-weight: 500; }
   .reaches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -334,12 +341,34 @@
       .pull:nth-of-type(5) { animation-range: entry 65% contain 5%; }
     }
   }
+  /* ---------- Small answers to the mouse ---------- */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* The AI hops and opens its eyes wide when it is about to be asked */
+    .box:hover .orb, .launcher:hover .orb { animation: hop .5s var(--spring); }
+    .box:hover .eye, .launcher:hover .eye { transform: translate(var(--lx, 0), var(--ly, 0)) scale(1.15, 1.3); transition: transform .2s; }
+    .ask-first:has(.btn:hover) .orb { animation: hop .5s var(--spring); }
+    .ask-first:has(.btn:hover) .eye { transform: translate(var(--lx, 0), var(--ly, 0)) scale(1.15, 1.3); transition: transform .2s; }
+
+    /* The blocks rise under the pointer like piano keys. ::after keeps a risen block under it. */
+    .fit-blocks i { position: relative; transition: translate .25s var(--spring); }
+    .fit-blocks i::after { content: ''; position: absolute; inset: -2px -5px -16px; }
+    .fit-blocks i:hover { translate: 0 -12px; }
+    .fit-blocks i:hover + i { translate: 0 -6px; }
+    .fit-blocks i:has(+ i:hover) { translate: 0 -6px; }
+
+    .skill { transition: color .2s, translate .3s var(--spring); }
+    .skill[aria-pressed='false']:hover { color: var(--soft); translate: .14em 0; }
+
+    .reach .brand { transition: transform .3s var(--spring); }
+    .reach:hover .brand { transform: rotate(-8deg) scale(1.12); }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .topics::before { transition: none; }
     .btn, .box, .fcard, .knob, .launcher, .pull, .pocket, .fan, .dash, .item, .reach { transition: none; }
   }
 }
 
-@keyframes sink { to { translate: 0 11%; scale: .95; } }
+@keyframes hop { 35% { transform: translateY(-14%); } 70% { transform: translateY(3%); } }
 @keyframes fanl { from { translate: 80% -34px; rotate: 7deg; } }
 @keyframes fanr { from { translate: -80% -34px; rotate: -7deg; } }
 @keyframes slidein { from { translate: 18% 0; } }

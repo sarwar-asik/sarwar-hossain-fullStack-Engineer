@@ -3,6 +3,7 @@ import contact from '../data/contact.json'
 import profile from '../data/profile.json'
 import BrandIcon from '../shared/BrandIcon'
 import CopyAddress from '../shared/CopyAddress'
+import HeavyTitle from '../shared/HeavyTitle'
 import Orb from '../shared/Orb'
 import { SETTLED, animateIn } from '../shared/env'
 import { useContact } from '../shared/useContact'
@@ -24,7 +25,7 @@ export default function Contact({ onAsk, onAskVisible }) {
     <section className="end" id="contact">
       <div className="hello">
         <div>
-          <h2 className="big">{contact.title}</h2>
+          <HeavyTitle className="big" text={contact.title} />
           <div className="stats">
             {contact.stats.map(({ figure, label }) => (
               <div key={label}>

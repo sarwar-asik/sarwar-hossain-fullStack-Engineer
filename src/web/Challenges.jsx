@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import demos from '../data/demos.json'
-import { SETTLED, animateIn, isCalm } from '../shared/env'
+import { isCalm } from '../shared/env'
+import { useChangeMotion } from '../shared/useChangeMotion'
 import { useRace } from '../shared/useDemos'
-import { useFirstView } from './useFirstView'
+import { useFirstView } from '../shared/useFirstView'
 
 const { speed, offline, invented } = demos
-const RISE = [{ transform: 'translateY(9px)', opacity: 0 }, SETTLED]
 
 function Speed() {
   const { bars, race } = useRace()
@@ -33,18 +33,6 @@ function Speed() {
       </div>
     </div>
   )
-}
-
-/** Runs the entrance whenever `value` changes, but not on the first render. */
-function useChangeMotion(value, selector) {
-  const ref = useRef(null)
-  const shown = useRef(value)
-  useEffect(() => {
-    if (shown.current === value) return
-    shown.current = value
-    animateIn(ref.current.querySelectorAll(selector), RISE, { duration: 200 })
-  }, [value, selector])
-  return ref
 }
 
 function Offline() {

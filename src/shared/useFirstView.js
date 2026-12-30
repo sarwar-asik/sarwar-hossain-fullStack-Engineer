@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** Calls `run` once, the first time the element is well inside the screen. */
+/** Calls `run(element)` once, the first time the element is well inside the screen. */
 export function useFirstView(run) {
   const ref = useRef(null)
   const latest = useRef(run)
@@ -12,7 +12,7 @@ export function useFirstView(run) {
       ([entry]) => {
         if (!entry.isIntersecting) return
         observer.disconnect()
-        latest.current()
+        latest.current(entry.target)
       },
       { threshold: 0.45 },
     )

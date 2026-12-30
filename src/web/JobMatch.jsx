@@ -1,10 +1,16 @@
 import { useRef } from 'react'
 import example from '../data/example.json'
 import Icon from '../shared/Icon'
+import { SETTLED, animateIn } from '../shared/env'
+import { useFirstView } from '../shared/useFirstView'
+
+const UNREAD = { transform: 'scaleY(.3)', opacity: 0.25 }
 
 /** The invitation to paste a job, with the first example's result beside it. */
 export default function JobMatch({ onJob, onExample, onNear }) {
   const fieldRef = useRef(null)
+  // The blocks fill one after another, as if the job is being read line by line
+  const exampleRef = useFirstView((example) => animateIn(example.querySelectorAll('.fit-blocks i'), [UNREAD, SETTLED]))
 
   function paste(event) {
     const text = event.clipboardData.getData('text').trim()
@@ -35,7 +41,7 @@ export default function JobMatch({ onJob, onExample, onNear }) {
           </form>
           <p className="fit-note">The AI reads it through Groq. This site doesn’t keep it.</p>
         </div>
-        <button type="button" className="fit-example" aria-haspopup="dialog" onClick={onExample}>
+        <button type="button" className="fit-example" ref={exampleRef} aria-haspopup="dialog" onClick={onExample}>
           <span className="fit-number" aria-hidden="true">
             <span>{example.percent}</span>
             <span>%</span>

@@ -15,7 +15,9 @@
   .stage { position: absolute; inset: 0; overflow: hidden; background: #f2f4f7; transform-origin: 50% 0; }
   .base, .pager { position: absolute; inset: 0; }
   .pager { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: manipulation; }
-  .screen { position: relative; min-height: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 112px); display: flex; flex-direction: column; }
+  .screen { position: relative; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 24px) 16px 40px; display: flex; flex-direction: column; }
+  /* A section is as tall as what is in it. Only the last one leaves room for the tab bar, and fills the screen so that it can scroll to the top. */
+  .screen:last-child { min-height: 100%; padding-bottom: calc(env(safe-area-inset-bottom) + 112px); }
   /* Every other section is a shade darker, so it shows where one ends */
   .screen:nth-child(odd) { background: #e9edf2; }
   .pager::-webkit-scrollbar, .chips::-webkit-scrollbar, .log::-webkit-scrollbar, .detail::-webkit-scrollbar { display: none; }
@@ -28,20 +30,31 @@
   .cta { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; border-radius: 27px; font-size: 17px; font-weight: 600; text-decoration: none; background: #fff; color: #000; }
   .cta.dark { background: #000; color: #fff; }
   .column { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-  .pair { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 26px; background: #d9e0e8; }
-  .pair button { min-height: 44px; border-radius: 22px; font-size: 16px; font-weight: 600; }
+  .pair { position: relative; flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 26px; background: #d9e0e8; }
+  .pair button { position: relative; min-height: 44px; border-radius: 22px; font-size: 16px; font-weight: 600; }
   .pair button[aria-pressed='true'] { background: #fff; box-shadow: 0 1px 4px rgba(8, 14, 24, .14); }
+  /* The white pill slides to the choice. Browsers without :has() keep the plain white button above. */
+  @supports selector(:has(*)) {
+    .pair button[aria-pressed='true'] { background: none; box-shadow: none; }
+    .pair::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 2); border-radius: 25px; background: #fff; box-shadow: 0 1px 4px rgba(8, 14, 24, .14); transition: transform .35s var(--spring); }
+    .topics::before { width: calc((100% - 8px) / 3); }
+    .pair:has(> :nth-child(2)[aria-pressed='true'])::before { transform: translateX(100%); }
+    .pair:has(> :nth-child(3)[aria-pressed='true'])::before { transform: translateX(200%); }
+    .pair:not(:has(> [aria-pressed='true']))::before { opacity: 0; }
+  }
   .screen > .pair { margin-bottom: 16px; }
 
   /* ---------- Home ---------- */
-  .home { padding: 0; }
-  .home-fit { position: relative; flex: 1 0 auto; min-height: 560px; overflow: hidden; }
-  .me { position: absolute; left: 50%; top: 72px; height: 500px; width: auto; transform: translateX(-51%); filter: contrast(1.04) saturate(1.12); }
-  .name { position: relative; padding: calc(env(safe-area-inset-top) + 20px) 20px 0; }
-  .name h1 { margin: 0; }
-  .name p { margin: 4px 0 0; font-size: 17px; line-height: 24px; font-weight: 500; color: var(--quiet-ink); }
-  .get { position: absolute; right: 16px; top: calc(env(safe-area-inset-top) + 16px); min-height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; font-size: 15px; font-weight: 600; box-shadow: var(--lifted); }
-  .hire { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 34px 34px 0 0; padding: 20px 16px calc(env(safe-area-inset-bottom) + 120px); text-align: center; box-shadow: 0 -8px 32px rgba(8, 14, 24, .1); }
+  .home { min-height: 100%; padding: 0; }
+  .home-fit { position: relative; flex: 1 0 auto; display: grid; grid-template: minmax(calc(env(safe-area-inset-top) + 180px), 1fr) auto / minmax(0, 1fr); min-height: 560px; overflow: hidden; }
+  /* The photo stands beside the name. It measures the room above the white panel and fits itself in: hair just under the status bar, folded arms at the panel. --cut is where the panel crosses portrait.webp; the hair starts at 10% of its height. */
+  .home-fit > picture { grid-area: 1 / 1; position: relative; container-type: size; }
+  .me { --cut: .93; --tall: min((100cqh - env(safe-area-inset-top) - 16px) / (var(--cut) - .103), 108cqw); position: absolute; right: -1.5%; top: calc(100cqh - var(--cut) * var(--tall)); height: var(--tall); width: auto; max-width: none; filter: contrast(1.04) saturate(1.12); }
+  .name { grid-area: 1 / 1; position: relative; align-self: start; padding: calc(env(safe-area-inset-top) + 20px) 20px 0; }
+  .name h1 { width: min-content; margin: 0; font-size: 48px; line-height: 45px; }
+  .name p { max-width: 112px; margin: 10px 0 0; font-size: 17px; line-height: 22px; text-wrap: balance; font-weight: 500; color: var(--quiet-ink); }
+  .get { margin-top: 14px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: #fff; font-size: 15px; font-weight: 600; box-shadow: var(--lifted); }
+  .hire { grid-area: 2 / 1; position: relative; background: #fff; border-radius: 34px 34px 0 0; padding: 20px 16px calc(env(safe-area-inset-bottom) + 120px); text-align: center; box-shadow: 0 -8px 32px rgba(8, 14, 24, .1); }
   .next { font-size: 17px; font-weight: 500; color: var(--soft); }
   .reel-frame { position: relative; }
   .reel-frame::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin-top: -25px; border-radius: 16px; background: #eef1f5; }
@@ -52,25 +65,25 @@
   .buttons { display: flex; gap: 8px; }
   .hire > .cta { width: 100%; margin-bottom: 8px; }
   .buttons .cta { min-height: 48px; background: #eef1f5; }
-  @media (max-height: 790px) {
-    .wheel { height: 124px; }
-    .me { height: 400px; top: 58px; }
-    .hire { padding-top: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 112px); }
+  @media (max-height: 860px) {
+    .wheel { height: 132px; }
+    .hire { padding-top: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 107px); }
     .proof { margin: 4px auto 12px; }
     .buttons .cta { min-height: 44px; }
   }
-  /* Too short for a face under the name, so it goes beside it */
-  @media (max-height: 690px) {
-    .home-fit { min-height: 600px; }
-    .me { height: 290px; top: 4px; left: 78%; }
-    .get { position: static; margin-top: 10px; }
+  /* A short phone has room for head and shoulders only */
+  @media (max-height: 710px) {
+    .me { --cut: .7; right: -8%; }
+    .name h1 { font-size: 38px; line-height: 36px; }
+    .name p { max-width: none; margin-top: 4px; }
+    .get { margin-top: 10px; }
   }
   /* A phone on its side: the two halves stand next to each other */
   @media (orientation: landscape) and (max-height: 480px) {
-    .home-fit { min-height: 404px; }
+    .home-fit { grid-template: 1fr / 46% minmax(0, 1fr); min-height: 404px; }
     .get { display: none; } /* Contact has one too */
-    .me { height: 300px; top: auto; bottom: -20px; left: 24%; }
-    .hire { left: 46%; top: 0; border-radius: 34px 0 0 34px; padding: 12px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 92px) 16px; display: flex; flex-direction: column; justify-content: center; }
+    .me { --cut: .93; right: 0; }
+    .hire { grid-area: 1 / 2; border-radius: 34px 0 0 34px; padding: 12px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 92px) 16px; display: flex; flex-direction: column; justify-content: center; }
     .hire > .cta { flex: none; min-height: 48px; }
     .proof { margin: 2px auto 10px; }
     .wheel { height: 106px; }
@@ -86,7 +99,7 @@
   .challenge small { display: block; margin-top: 4px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--soft); text-wrap: pretty; }
   .challenge.dark small { color: #c3cad3; }
   .mini-bars { display: block; flex: 1; }
-  .mini-bars i { display: block; height: 16px; border-radius: 8px; background: #59626e; }
+  .mini-bars i { display: block; transform-origin: left; height: 16px; border-radius: 8px; background: #59626e; }
   .mini-bars i + i { width: 25%; margin-top: 8px; background: #fff; }
   .mini-switch { display: block; box-sizing: border-box; width: 66px; height: 40px; border-radius: 20px; padding: 4px; background: #aeb7c2; }
   .mini-switch i { display: block; width: 32px; height: 32px; border-radius: 16px; background: #fff; }
@@ -137,7 +150,7 @@
   .fold p + p { padding-bottom: 20px; font-size: 15px; line-height: 22px; color: var(--soft); }
 
   /* ---------- Photos ---------- */
-  .photos { height: max(100%, 584px); padding: calc(env(safe-area-inset-top) + 24px) 0 calc(env(safe-area-inset-bottom) + 108px); }
+  .photos { height: calc(max(100%, 584px) - env(safe-area-inset-bottom) - 84px); padding: calc(env(safe-area-inset-top) + 24px) 0 24px; }
   .photos .title { margin: 0 20px 16px; }
   .search { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 3px 5px 3px 20px; border-radius: 27px; background: #fff; box-shadow: var(--lifted); }
   .search:focus-within, .composer-box:focus-within { box-shadow: 0 0 0 3px #1c569e; }
@@ -169,6 +182,8 @@
   .tab:active > * { transform: scale(.88); }
   .tab.ask { justify-content: flex-end; padding-bottom: 8px; }
   .halo { display: block; margin-bottom: 2px; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 8px 20px rgba(8, 14, 24, .25); }
+
+  .halo .eye { transform: translate(var(--lx, 0), var(--ly, 0)); transition: transform .45s var(--spring); }
 
   /* ---------- A page over the tabs ---------- */
   .detail { position: absolute; inset: 0; z-index: 6; box-sizing: border-box; padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px); background: #f2f4f7; display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; overflow-y: auto; scrollbar-width: none; box-shadow: -20px 0 50px rgba(8, 14, 24, .12); }
@@ -224,21 +239,25 @@
     .rows span { font-size: 13px; }
   }
   @media (max-width: 340px) {
-    .name h1 { font-size: 32px; }
     .tt small { font-size: 13px; }
     .profiles .brand { width: 18px; height: 18px; }
     .profiles a { gap: 5px; font-size: 13px; }
   }
   @media (min-height: 880px) {
-    .career { min-height: 392px; }
-    .year { padding-bottom: 24px; font-size: 104px; }
     .stats { margin-bottom: 32px; }
     .profiles { margin-top: 32px; }
     .rows > * { min-height: 64px; }
   }
 
+  /* The section's own timeline, because .home-fit hides its overflow and view() would measure against that */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .home { view-timeline: --home; }
+      .me { animation: sink linear both; animation-timeline: --home; animation-range: exit 0% exit 100%; }
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .pill, .press, .tab, .tab > *, .fold, .fold.is-open, .pull, .pocket, .track, .knob, .turn-icon { transition: none; }
+    .pill, .pair::before, .halo .eye, .press, .tab, .tab > *, .fold, .fold.is-open, .pull, .pocket, .track, .knob, .turn-icon { transition: none; }
   }
 }
 #phone .mob { border-radius: 12% / 5.7%; box-shadow: 0 0 0 8px #000, 0 24px 50px rgba(8, 14, 24, .2); }

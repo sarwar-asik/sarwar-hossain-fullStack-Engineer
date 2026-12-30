@@ -3,6 +3,7 @@ import contact from '../data/contact.json'
 import profile from '../data/profile.json'
 import BrandIcon from '../shared/BrandIcon'
 import CopyAddress from '../shared/CopyAddress'
+import HeavyTitle from '../shared/HeavyTitle'
 import Icon from '../shared/Icon'
 import { SETTLED, animateIn } from '../shared/env'
 import { useInstall } from '../shared/install'
@@ -22,7 +23,7 @@ export default function Contact() {
 
   return (
     <>
-      <h2 className="title">{contact.title}</h2>
+      <HeavyTitle className="title" text={contact.title} />
       <div className="stats">
         {contact.stats.map(({ figure, label }) => (
           <p key={label}>

@@ -5,6 +5,7 @@ import Orb from '../shared/Orb'
 import Picture from '../shared/Picture'
 import Pocket from '../shared/Pocket'
 import { SETTLED, animateIn } from '../shared/env'
+import { useFirstView } from '../shared/useFirstView'
 import Pair from './Pair'
 
 const SIDES = [
@@ -14,9 +15,27 @@ const SIDES = [
 const LEADS = { challenges: 'Challenges I solved. Try one.', projects: 'Things I built. Open one.' }
 const [starconnect, doob] = projects
 
-function Challenge({ demo, isDark, onOpen, children }) {
+/** Each challenge card acts out its own demo: the two real speeds, the internet dropping, the AI saying no. */
+const ACTS = {
+  speed(card) {
+    card.querySelectorAll('.mini-bars i').forEach((bar, i) => {
+      animateIn([bar], [{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: demos.speed.bars[i].ms, easing: 'linear' })
+    })
+  },
+  offline(card) {
+    const on = { transform: 'translateX(26px)' }
+    animateIn(card.querySelectorAll('.mini-switch i'), [{ transform: 'none' }, { ...on, offset: 0.25 }, { ...on, offset: 0.7 }, { transform: 'none' }], { duration: 1100, delay: 400 })
+  },
+  invented(card) {
+    const shake = [0, -5, 5, -4, 3, 0].map((x) => ({ transform: `translateX(${x}px)` }))
+    animateIn(card.querySelectorAll('.orb'), shake, { duration: 620, easing: 'ease-in-out', delay: 900 })
+  },
+}
+
+function Challenge({ demo, act, isDark, onOpen, children }) {
+  const ref = useFirstView(act)
   return (
-    <button type="button" className={`group press challenge ${isDark ? 'dark' : ''}`} onClick={onOpen}>
+    <button ref={ref} type="button" className={`group press challenge ${isDark ? 'dark' : ''}`} onClick={onOpen}>
       <span className="challenge-top">
         {children}
         <em>Try</em>
@@ -53,7 +72,9 @@ export default function Work({ isShown, onChallenge, onProject }) {
     }
   }, [isShown, isProjects])
   useEffect(() => {
-    if (isProjects) animateIn(ref.current.querySelectorAll('.tile'), [{ transform: 'scale(.94)', opacity: 0 }, SETTLED], { duration: 240 })
+    if (!isProjects) return
+    animateIn(ref.current.querySelectorAll('.tile'), [{ transform: 'scale(.94)', opacity: 0 }, SETTLED], { duration: 240 })
+    animateIn(ref.current.querySelectorAll('.item'), [{ translate: '70% 90px', rotate: '22deg' }, { translate: '0 0', rotate: '0deg' }], { duration: 450, delay: 120 })
   }, [isProjects])
 
   return (
@@ -77,18 +98,18 @@ export default function Work({ isShown, onChallenge, onProject }) {
           </>
         ) : (
           <>
-            <Challenge demo={demos.speed} isDark onOpen={() => onChallenge('speed')}>
+            <Challenge demo={demos.speed} act={ACTS.speed} isDark onOpen={() => onChallenge('speed')}>
               <span className="mini-bars" aria-hidden="true">
                 <i />
                 <i />
               </span>
             </Challenge>
-            <Challenge demo={demos.offline} onOpen={() => onChallenge('offline')}>
+            <Challenge demo={demos.offline} act={ACTS.offline} onOpen={() => onChallenge('offline')}>
               <span className="mini-switch" aria-hidden="true">
                 <i />
               </span>
             </Challenge>
-            <Challenge demo={demos.invented} onOpen={() => onChallenge('invented')}>
+            <Challenge demo={demos.invented} act={ACTS.invented} onOpen={() => onChallenge('invented')}>
               <Orb size="48px" />
             </Challenge>
           </>

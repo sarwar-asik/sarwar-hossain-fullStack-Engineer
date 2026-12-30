@@ -39,13 +39,15 @@ export default function TabBar({ tab, onTab, onAsk }) {
   // The chat button sits in the middle, so the last two tabs are one place further along
   const place = tab < 2 ? tab : tab + 1
   const isElsewhere = tab >= TABS.length // Contact has no tab of its own
+  // The AI looks at the open tab, or up at the page when that has none
+  const gaze = isElsewhere ? { '--ly': '-30%' } : { '--lx': `${(place - 2) * 45}%` }
   return (
     <nav className="bar" aria-label="Main">
       <div className="pill" style={isElsewhere ? { opacity: 0 } : { transform: `translateX(${place * 100}%)` }} aria-hidden="true" />
       {button(0)}
       {button(1)}
       <button type="button" className="tab ask" aria-haspopup="dialog" {...onAsk}>
-        <span className="halo">
+        <span className="halo" style={gaze}>
           <Orb size="56px" />
         </span>
         <span>Ask AI</span>
