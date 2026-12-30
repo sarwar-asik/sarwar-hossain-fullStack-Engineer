@@ -1,49 +1,56 @@
 import { useEffect, useState } from 'react'
-import experience from '../data/experience.json'
 import profile from '../data/profile.json'
 import skills from '../data/skills.json'
+import Company from '../shared/Company'
 import Icon from '../shared/Icon'
+import { Climber, Promoted, RoleText } from '../shared/Role'
 import { buzz } from '../shared/env'
-import { useCareer } from '../shared/useCareer'
+import { firms, useCareer } from '../shared/useCareer'
 import Pair from './Pair'
 
 const SIDES = [
   { value: 'experience', label: 'Experience' },
   { value: 'skills', label: 'Skills' },
 ]
-const LEADS = { experience: 'Where I have worked, year by year.', skills: 'What I work with. Open one.' }
-const MOTION = { selector: '.career > *', slide: 44, duration: 240 }
+const LEADS = { experience: 'Where I have worked, newest first.', skills: 'What I work with. Open one.' }
+const { degree, school, period } = profile.education
+const NEWEST_FIRST = [...firms].reverse().map((firm) => ({ ...firm, roles: [...firm.roles].reverse() }))
 
 function Career({ isShown }) {
-  const { rootRef, stop, when, title, did, where, isNext, choose, play, sliderProps } = useCareer(MOTION)
+  const { rootRef, step, stepProps, play } = useCareer()
   useEffect(() => {
     if (isShown) play()
   }, [isShown, play])
 
   return (
     <div className="column" ref={rootRef}>
-      <div className="group career">
-        <div className="year">{when}</div>
-        <h3>{title}</h3>
-        <p className="did">{did}</p>
-        {where && <p className="where">{where}</p>}
-        {isNext && (
-          <a className="cta press dark" href={`mailto:${profile.email}`}>
-            Email me
-          </a>
-        )}
-      </div>
-      <div className="group slider" data-own-gesture>
-        <input className="scrub" {...sliderProps} />
-        <div className="stops">
-          {experience.map((entry, i) => (
-            <button key={entry.when} type="button" aria-pressed={i === stop} onClick={() => choose(i)}>
-              {entry.when}
+      <a className="yours press" href={`mailto:${profile.email}`}>
+        <span>
+          <b>Your team</b>
+          <small>Next. Email me.</small>
+        </span>
+        <Icon name="out" />
+      </a>
+      {NEWEST_FIRST.map((firm) => (
+        <article key={firm.company} className="group firm">
+          <Company firm={firm} />
+          {firm.roles.map((role) => (
+            <button key={role.step} type="button" className="tread" aria-pressed={role.step === step} {...stepProps(role.step)}>
+              <span className="when">
+                {role.when}
+                {role.isPromotion && <Promoted size={15} />}
+              </span>
+              <RoleText role={role} />
+              <span className="climber" aria-hidden="true">
+                <Climber />
+              </span>
             </button>
           ))}
-        </div>
-      </div>
-      <p className="vh" aria-live="polite">{`${when}: ${title}`}</p>
+        </article>
+      ))}
+      <p className="study">
+        {degree}, {school}, {period}
+      </p>
     </div>
   )
 }

@@ -18,6 +18,11 @@
   src: local('Roboto'), local('Arial'), local('Liberation Sans');
   size-adjust: 80%;
 }
+@font-face {
+  font-family: 'Medium Fallback';
+  src: local('Roboto'), local('Arial'), local('Liberation Sans');
+  size-adjust: 89%;
+}
 
 :root {
   --bg: #fff;
@@ -28,7 +33,10 @@
   --back: #e9edf2;
   --quiet-ink: #4a535f;
   --text: 'Instrument Sans', 'Text Fallback', sans-serif;
+  /* At 75% of the full width, and at 85% */
   --narrow: 'Instrument Sans', 'Narrow Fallback', sans-serif;
+  --medium: 'Instrument Sans', 'Medium Fallback', sans-serif;
+  --hop: cubic-bezier(.3, 1.5, .5, 1);
   --spring: cubic-bezier(.22, 1, .3, 1);
 }
 

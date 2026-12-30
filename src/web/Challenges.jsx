@@ -87,8 +87,9 @@ function Invented() {
 
 export default function Challenges() {
   return (
-    <section className="sec" id="challenges">
+    <section className="sec band" id="challenges">
       <h2 className="big">Challenges I solved</h2>
+      <p className="lead">Problems from real products. Try each one.</p>
       <div className="tri">
         <Speed />
         <Offline />

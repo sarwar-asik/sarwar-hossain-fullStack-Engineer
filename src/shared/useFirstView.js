@@ -14,7 +14,7 @@ export function useFirstView(run) {
         observer.disconnect()
         latest.current(entry.target)
       },
-      { threshold: 0.45 },
+      { threshold: 0.45, rootMargin: '0px 0px -15% 0px' }, // the tab bar covers the bottom of a phone
     )
     observer.observe(ref.current)
     return () => observer.disconnect()

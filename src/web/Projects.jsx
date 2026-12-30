@@ -19,8 +19,9 @@ function Card({ project, onOpen, onNear, children }) {
 
 export default function Projects({ onOpen, onNear }) {
   return (
-    <section className="sec">
+    <section className="sec band">
       <h2 className="big">Projects</h2>
+      <p className="lead">Products I worked on. Open one to look inside.</p>
       <div className="duo">
         <Card project={starconnect} onOpen={() => onOpen(0)} onNear={onNear}>
           <Picture name="starconnect-find" className="fan f0" sizes="178px" />

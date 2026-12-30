@@ -22,10 +22,11 @@ export default function Contact({ onAsk, onAskVisible }) {
   }, [draft])
 
   return (
-    <section className="end" id="contact">
+    <section className="end band" id="contact">
       <div className="hello">
         <div>
           <HeavyTitle className="big" text={contact.title} />
+          <p className="lead">Contact me about a role, a project or a question.</p>
           <div className="stats">
             {contact.stats.map(({ figure, label }) => (
               <div key={label}>

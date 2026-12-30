@@ -31,6 +31,7 @@ export default function Photos() {
     <section className="life">
       <div className="life-head">
         <h2 className="big">Search my life</h2>
+        <p className="lead">Photos of my work, my team and my friends.</p>
         <div className="finder">
           <div className="finder-box">
             <label className="vh" htmlFor="word">

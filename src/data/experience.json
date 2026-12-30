@@ -1,26 +1,33 @@
 [
   {
-    "when": "2022",
-    "title": "Full-stack developer",
-    "did": "Built 6+ business apps, from ERP systems to a multi-vendor shop.",
-    "where": "Bright Future Soft, remote"
+    "company": "Bright Future Soft",
+    "url": "https://www.brightfuturesoft.com",
+    "joined": "Jul 2022",
+    "place": "Remote",
+    "roles": [
+      {
+        "title": "Full-stack developer",
+        "when": "Jul 2022 to Feb 2025",
+        "did": ["6+ business apps", "ERP and a multi-vendor shop", "Busiest APIs, 4x faster"]
+      }
+    ]
   },
   {
-    "when": "2025",
-    "title": "Backend engineer",
-    "did": "Designed a system of 10+ services from scratch.",
-    "where": "StarConnect, Dhaka"
-  },
-  {
-    "when": "Now",
-    "title": "Senior software engineer",
-    "did": "I own features from plan to release, review code, and fix what breaks in production.",
-    "where": "StarConnect, Dhaka. M.Sc. in Computer Science, 2025 to 2026"
-  },
-  {
-    "when": "Next",
-    "title": "Your team",
-    "did": "I’m open to new roles in AI, backend and forward deployed engineering.",
-    "where": ""
+    "company": "StarConnect",
+    "url": "https://www.starconnect.com",
+    "joined": "Mar 2025",
+    "place": "Dhaka, on site",
+    "roles": [
+      {
+        "title": "Backend engineer",
+        "when": "Mar 2025 to Nov 2025",
+        "did": ["10+ services from scratch", "Live chat and video calls", "Bookings and payments"]
+      },
+      {
+        "title": "Senior software engineer",
+        "when": "Nov 2025 to now",
+        "did": ["Features, from plan to release", "Code reviews and hiring", "CI/CD, alerts and fixes"]
+      }
+    ]
   }
 ]

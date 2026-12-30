@@ -14,8 +14,9 @@ export default function Skills() {
   }, [chosen])
 
   return (
-    <section className="sec sec-skills">
+    <section className="sec band">
       <h2 className="big">Skills</h2>
+      <p className="lead">What I work with. Pick one to see the tools.</p>
       <div className="skills">
         <div>
           {skills.map((skill, i) => (

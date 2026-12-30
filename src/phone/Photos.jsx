@@ -15,6 +15,7 @@ export default function Photos({ isNear }) {
   return (
     <>
       <h2 className="title">Search my life</h2>
+      <p className="lead">Photos of my work, my team and my friends.</p>
       <div className="search" data-own-gesture>
         <label className="vh" htmlFor="phone-word">
           Search my photos

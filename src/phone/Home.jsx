@@ -17,15 +17,17 @@ export default function Home({ onHello, onMatch }) {
   const { canInstall, install } = useInstall()
   return (
     <div className="home-fit">
-      <Picture name={PORTRAIT} alt="Sarwar Hossain, arms crossed" className="me" sizes={PORTRAIT_SIZES} eager />
-      <div className="name">
-        <h1 className="title">{profile.name}</h1>
-        {profile.available && <p>Open to new roles</p>}
-        {canInstall && (
-          <button type="button" className="get press" onClick={install}>
-            Get the app
-          </button>
-        )}
+      <div className="stand">
+        <Picture name={PORTRAIT} alt="Sarwar Hossain, arms crossed" className="me" sizes={PORTRAIT_SIZES} eager />
+        <div className="name">
+          <h1 className="title">{profile.name}</h1>
+          {profile.available && <p>Open to new roles</p>}
+          {canInstall && (
+            <button type="button" className="get press" onClick={install}>
+              Get the app
+            </button>
+          )}
+        </div>
       </div>
       <div className="hire">
         <div className="next">Your next</div>

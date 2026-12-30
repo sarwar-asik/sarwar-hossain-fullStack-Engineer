@@ -13,7 +13,7 @@ const DROP = [
 const JOLT = [{ transform: 'none' }, { transform: 'translateY(-6px)', offset: 0.35 }, { transform: 'none' }]
 
 /**
- * A title whose last word is heavy: it tips up, falls back, and what stands under the title jumps.
+ * A title whose last word is heavy: it tips up, falls back, and the figures under the title jump.
  * Once when first seen, and again each time a pointer comes to it.
  */
 export default function HeavyTitle({ text, className }) {
@@ -24,7 +24,7 @@ export default function HeavyTitle({ text, className }) {
     const word = wordRef.current
     if (word.getAnimations?.().length) return // still falling
     animateIn([word], DROP, { duration: 1000, easing: 'linear' })
-    Array.from(word.parentElement.nextElementSibling?.children ?? []).forEach((neighbour, i) => {
+    Array.from(word.closest('section').querySelectorAll('.stats > *')).forEach((neighbour, i) => {
       animateIn([neighbour], JOLT, { duration: 260, easing: 'ease-out', delay: LANDS_AT_MS + i * 35 })
     })
   }
