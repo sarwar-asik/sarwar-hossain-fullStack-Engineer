@@ -1,0 +1,550 @@
+[
+  {
+    "id": "llm",
+    "name": "AI in real products",
+    "fit": 1,
+    "say": "Built an AI assistant that can’t make up a price.",
+    "top": true,
+    "covers": "LLMs, AI features, assistants, generative AI, prompts, Claude or OpenAI API"
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "fit": 1,
+    "say": "Made the busiest parts of an app 4 times faster, from 800 to 200 ms.",
+    "top": true,
+    "covers": "caching"
+  },
+  {
+    "id": "microservices",
+    "name": "Microservices",
+    "fit": 1,
+    "say": "Designed a system of 10+ services. When one breaks, the others keep working.",
+    "top": true,
+    "covers": "distributed or event-driven systems, system design, architecture"
+  },
+  {
+    "id": "payments",
+    "name": "Payments",
+    "fit": 1,
+    "say": "Connected Stripe, SSLCommerz, bKash and Nagad, refunds included.",
+    "top": true,
+    "covers": "payment gateways, billing, checkout, fintech"
+  },
+  {
+    "id": "rag",
+    "name": "RAG",
+    "fit": 1,
+    "say": "Built an AI that looks up real records first, then answers.",
+    "top": true,
+    "covers": "embeddings, vector search"
+  },
+  {
+    "id": "webrtc",
+    "name": "WebRTC",
+    "fit": 1,
+    "say": "Built StarConnect’s one-to-one video calls.",
+    "top": true,
+    "covers": "video or voice calls"
+  },
+  {
+    "id": "search",
+    "name": "Search",
+    "fit": 1,
+    "say": "Built the search that finds experts on StarConnect.",
+    "top": true,
+    "covers": "Elasticsearch, OpenSearch"
+  },
+  {
+    "id": "websockets",
+    "name": "WebSockets",
+    "fit": 1,
+    "say": "Built live chat twice. Messages arrive without a refresh.",
+    "top": true,
+    "covers": "Socket.IO, real-time features"
+  },
+  {
+    "id": "tool-calling",
+    "name": "Tool calling",
+    "fit": 1,
+    "say": "Built an AI that turns Slack messages into checked Jira tickets.",
+    "top": true,
+    "covers": "function calling, structured output"
+  },
+  {
+    "id": "ci-cd",
+    "name": "CI/CD",
+    "fit": 1,
+    "say": "New versions go live only after every test passes.",
+    "top": true,
+    "covers": "GitHub Actions, release pipelines"
+  },
+  {
+    "id": "tests",
+    "name": "Automated tests",
+    "fit": 1,
+    "say": "Writes tests that run by themselves, on payments and refunds too.",
+    "top": true,
+    "covers": "unit, integration, end-to-end tests, TDD, Jest"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "fit": 1,
+    "say": "Keeps 10+ services in sync. A missed message is tried again.",
+    "top": true,
+    "covers": "message queues, BullMQ, background jobs"
+  },
+  {
+    "id": "nestjs",
+    "name": "NestJS",
+    "fit": 1,
+    "say": "Builds StarConnect’s 10+ services with it.",
+    "top": true
+  },
+  {
+    "id": "years",
+    "name": "Years of experience",
+    "fit": 1,
+    "say": "",
+    "covers": "a number of years in web, backend or general software work, never in another trade or field"
+  },
+  {
+    "id": "backend",
+    "name": "Backend development",
+    "fit": 1,
+    "say": "Has built what runs behind the screen since 2022: bookings, payments and messages.",
+    "covers": "server-side work in general, no named tool"
+  },
+  {
+    "id": "full-stack",
+    "name": "Full-stack work",
+    "fit": 1,
+    "say": "Builds complete products, from the screen to the server.",
+    "covers": "full-stack in general, no named tool"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "fit": 1,
+    "say": "His main language, at StarConnect and in his own app."
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "fit": 1,
+    "say": "Four years of it, in the browser and on the server."
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "fit": 1,
+    "say": "Has built servers with it since 2022."
+  },
+  {
+    "id": "express",
+    "name": "Express",
+    "fit": 1,
+    "say": "Used in his open-source server starter."
+  },
+  {
+    "id": "rest",
+    "name": "REST APIs",
+    "fit": 1,
+    "say": "Designs and documents the APIs that websites and mobile apps use.",
+    "covers": "API design, OpenAPI"
+  },
+  {
+    "id": "grpc",
+    "name": "gRPC",
+    "fit": 0.5,
+    "say": "Built a small order system with it, in two services."
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "fit": 1,
+    "say": "Builds websites and web apps with it, at work and for himself.",
+    "covers": "front-end work in general"
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "fit": 1,
+    "say": "His own app, Amader Hatiya, runs on it. It’s live at amaderhatiya.com."
+  },
+  {
+    "id": "tailwind",
+    "name": "Tailwind CSS",
+    "fit": 1,
+    "say": "Styles his React and Next.js pages with it.",
+    "covers": "CSS, HTML"
+  },
+  {
+    "id": "react-native",
+    "name": "React Native",
+    "fit": 0.5,
+    "say": "Building a savings app with it, and he runs an Android app of his own.",
+    "covers": "Expo, cross-platform mobile apps"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "fit": 1,
+    "say": "Used in Study Live, the ERP and his savings app."
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "fit": 1,
+    "say": "The database he uses most at StarConnect."
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "fit": 1,
+    "say": "The database behind his own app, Amader Hatiya.",
+    "covers": "NoSQL, document databases"
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "fit": 1,
+    "say": "Found slow database queries and made them fast.",
+    "covers": "relational databases, query tuning, schema design, data modelling"
+  },
+  {
+    "id": "kafka",
+    "name": "Kafka",
+    "fit": 0.5,
+    "say": "Used it in his Study Live project. At work he uses RabbitMQ for the same thing.",
+    "covers": "event streaming"
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "fit": 1,
+    "say": "Packages his apps with it, so they run the same everywhere.",
+    "covers": "containers"
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "fit": 0.5,
+    "say": "Releases apps on it and finds problems. A DevOps team looks after the system itself.",
+    "covers": "container orchestration, Helm"
+  },
+  {
+    "id": "bedrock",
+    "name": "AWS Bedrock",
+    "fit": 1,
+    "say": "StarConnect’s assistant and content filter use it."
+  },
+  {
+    "id": "aws",
+    "name": "AWS",
+    "fit": 1,
+    "say": "Puts apps live on Amazon’s servers.",
+    "covers": "cloud in general, EC2, S3"
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "fit": 1,
+    "say": "Uses it on servers and on his own computer.",
+    "covers": "shell, Bash"
+  },
+  {
+    "id": "monitoring",
+    "name": "Monitoring",
+    "fit": 1,
+    "say": "Set up the dashboards and alerts that show when something goes wrong at StarConnect.",
+    "covers": "Grafana, Prometheus, observability, logging"
+  },
+  {
+    "id": "incidents",
+    "name": "On-call and incidents",
+    "fit": 1,
+    "say": "Finds the real cause first, then fixes it and writes it up.",
+    "covers": "on-call, incident response, debugging, troubleshooting"
+  },
+  {
+    "id": "integrations",
+    "name": "Integrations",
+    "fit": 1,
+    "say": "Couriers, marketplaces, SMS and WhatsApp, connected and running.",
+    "covers": "third-party APIs, webhooks"
+  },
+  {
+    "id": "evals",
+    "name": "Testing AI",
+    "fit": 1,
+    "say": "Wrote tests that check how the AI answers.",
+    "covers": "evals, evaluations, testing AI features"
+  },
+  {
+    "id": "agents",
+    "name": "AI agents",
+    "fit": 0.5,
+    "say": "Built a small team of AI agents as a learning project. Customers don’t use it yet.",
+    "covers": "LangGraph, LangChain, MCP, multi-agent systems"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "fit": 0.5,
+    "say": "Uses it for scripts, automation and testing AI. TypeScript is his main language.",
+    "covers": "Django, FastAPI, Flask"
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "fit": 0.5,
+    "say": "Wrote the server of his savings app in it. Not used in a job yet.",
+    "covers": "Golang"
+  },
+  {
+    "id": "code-review",
+    "name": "Code review",
+    "fit": 1,
+    "say": "Reviews his team’s code as a senior engineer."
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "fit": 1,
+    "say": "Has looked after how his team uses Git.",
+    "covers": "version control, GitHub, GitLab"
+  },
+  {
+    "id": "ownership",
+    "name": "Ownership",
+    "fit": 1,
+    "say": "Takes a feature from the plan to the release, and fixes it afterwards.",
+    "covers": "end-to-end delivery, working independently, planning, agile, sprints, writing specs"
+  },
+  {
+    "id": "leading",
+    "name": "Leading a team",
+    "fit": 0.5,
+    "say": "Leads features and releases. He has not been a people manager.",
+    "covers": "tech lead, mentoring, people management"
+  },
+  {
+    "id": "customers",
+    "name": "Customer calls",
+    "fit": 1,
+    "say": "Joins customer calls to fix integrations.",
+    "covers": "customers, clients, stakeholders, explaining technical things"
+  },
+  {
+    "id": "security",
+    "name": "Security",
+    "fit": 1,
+    "say": "Built sign-in, user roles and limits against abuse.",
+    "covers": "authentication, authorisation, OAuth, RBAC"
+  },
+  {
+    "id": "english",
+    "name": "English",
+    "fit": 1,
+    "say": "Professional English, and native Bangla.",
+    "covers": "written or spoken communication in English"
+  },
+  {
+    "id": "bangla",
+    "name": "Bangla",
+    "fit": 1,
+    "say": "His native language."
+  },
+  {
+    "id": "degree",
+    "name": "Computer science degree",
+    "fit": 1,
+    "say": "M.Sc. in Computer Science at Jahangirnagar University, 2025 to 2026.",
+    "covers": "bachelor or master in a technical field"
+  },
+  {
+    "id": "remote",
+    "name": "Remote work",
+    "fit": 1,
+    "say": "Worked remotely for more than two years."
+  },
+  {
+    "id": "relocation",
+    "name": "Moving or on-site work",
+    "fit": 1,
+    "say": "Willing to move to another city or abroad.",
+    "covers": "on-site, hybrid, relocation. Never a visa or work permit"
+  },
+  {
+    "id": "published-apps",
+    "name": "Published apps",
+    "fit": 0.5,
+    "say": "Amader Hatiya has an Android version, which he runs himself.",
+    "covers": "Google Play, app stores"
+  },
+  {
+    "id": "responsive",
+    "name": "Responsive interfaces",
+    "fit": 1,
+    "say": "Builds for phones and large screens, at StarConnect and on this site.",
+    "covers": "responsive design, UI/UX development, user interfaces, dashboards, admin panels"
+  },
+  {
+    "id": "clean-code",
+    "name": "Clean, maintainable code",
+    "fit": 1,
+    "say": "Builds in small, separate parts, has code reviewed, and tests before every release.",
+    "covers": "readable or scalable code, best practices, coding standards, refactoring, documentation"
+  },
+  {
+    "id": "deployment",
+    "name": "Deployment and servers",
+    "fit": 1,
+    "say": "Runs Amader Hatiya’s servers himself, and deploys to AWS with Docker.",
+    "covers": "deploying, hosting, server management, no named tool"
+  },
+  {
+    "id": "performance",
+    "name": "Performance and scale",
+    "fit": 1,
+    "say": "Measures first, then fixes the slowest part.",
+    "covers": "speed, latency, optimisation, scalability, high traffic"
+  },
+  {
+    "id": "data-integrity",
+    "name": "Data integrity",
+    "fit": 1,
+    "say": "Every payment and refund has its own recorded status, covered by automated tests.",
+    "covers": "correct, consistent data, transactions"
+  },
+  {
+    "id": "business-apps",
+    "name": "Business systems",
+    "fit": 1,
+    "say": "Built 6+ business apps, from ERP systems to a multi-vendor shop.",
+    "covers": "ERP, inventory, CRM, e-commerce, admin systems"
+  },
+  {
+    "id": "laravel",
+    "name": "Laravel",
+    "fit": 0.5,
+    "say": "Built background jobs and data models with it at StarConnect. TypeScript is his main language.",
+    "covers": "PHP"
+  },
+  {
+    "id": "everyday",
+    "name": "Everyday engineering",
+    "fit": 1,
+    "say": "Part of his everyday work as a full-stack engineer.",
+    "covers": "working with a team, and ordinary web or backend work that no other id is about"
+  },
+  {
+    "id": "graphql",
+    "name": "GraphQL",
+    "fit": 0,
+    "say": "He designs REST APIs, another way to get data to an app.",
+    "instead": "REST APIs"
+  },
+  {
+    "id": "android",
+    "name": "Native Android",
+    "fit": 0,
+    "say": "Amader Hatiya runs on Android, built with Capacitor.",
+    "instead": "His own Android app"
+  },
+  {
+    "id": "kotlin",
+    "name": "Kotlin",
+    "fit": 0,
+    "say": "Also a typed language. He uses it every day.",
+    "instead": "TypeScript"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "fit": 0,
+    "say": "A similar way to build servers, in TypeScript.",
+    "instead": "NestJS",
+    "covers": "Spring, C#, .NET"
+  },
+  {
+    "id": "compose",
+    "name": "Jetpack Compose",
+    "fit": 0,
+    "say": "It also builds screens from small parts.",
+    "instead": "React"
+  },
+  {
+    "id": "ios",
+    "name": "iOS",
+    "fit": 0,
+    "say": "He has built for phones with both.",
+    "instead": "React Native and Capacitor",
+    "covers": "Swift, SwiftUI, Flutter"
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "fit": 0,
+    "say": "He made the busiest parts of an app 4 times faster.",
+    "instead": "Fast Node.js",
+    "covers": "C++"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby",
+    "fit": 0,
+    "say": "He builds servers with both.",
+    "instead": "NestJS and Express",
+    "covers": "Rails, Elixir, Scala"
+  },
+  {
+    "id": "vue",
+    "name": "Vue or Angular",
+    "fit": 0,
+    "say": "He builds websites with both.",
+    "instead": "React and Next.js",
+    "covers": "Svelte"
+  },
+  {
+    "id": "azure",
+    "name": "Azure or GCP",
+    "fit": 0,
+    "say": "He puts apps live on Amazon’s servers.",
+    "instead": "AWS"
+  },
+  {
+    "id": "terraform",
+    "name": "Terraform",
+    "fit": 0,
+    "say": "He uses them to release apps the same way every time.",
+    "instead": "Docker and GitHub Actions",
+    "covers": "infrastructure as code"
+  },
+  {
+    "id": "model-training",
+    "name": "Model training",
+    "fit": 0,
+    "say": "He puts existing AI models to work in products, and tests how they behave.",
+    "instead": "Ready-made AI models",
+    "covers": "PyTorch, TensorFlow, fine-tuning, machine learning research"
+  },
+  {
+    "id": "data-pipelines",
+    "name": "Data pipelines",
+    "fit": 0,
+    "say": "He uses RabbitMQ and BullMQ to do heavy work behind the scenes.",
+    "instead": "Background jobs",
+    "covers": "Spark, Airflow, dbt, Snowflake"
+  },
+  {
+    "id": "design-tools",
+    "name": "Design tools",
+    "fit": 0,
+    "say": "He builds the screens in React and Next.js.",
+    "instead": "React front ends",
+    "covers": "Figma, Photoshop"
+  }
+]

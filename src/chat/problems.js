@@ -3,7 +3,7 @@ import assistant from '../data/assistant.json' with { type: 'json' }
 const EMAIL_INSTEAD = 'Your question is ready to send by email instead.'
 
 /** "today at 6:00 PM" or "tomorrow at 6:00 AM", on the visitor's own clock. */
-function dayAndTime(date, now) {
+export function dayAndTime(date, now) {
   const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(date)
   return `${date.toDateString() === now.toDateString() ? 'today' : 'tomorrow'} at ${time}`
 }

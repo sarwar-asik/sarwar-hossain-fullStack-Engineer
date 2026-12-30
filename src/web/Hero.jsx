@@ -11,7 +11,7 @@ import { restingPose, useWheel } from '../shared/useWheel'
 const GEOMETRY = { shift: '0px', reach: 1.92, unit: 'em', row: 0.8, flick: 5, speed: 6, fade: 0.28, fadeFar: 0.17, inset: 0 }
 const RESTING = roles.map((_, i) => restingPose(GEOMETRY, i, roles.length))
 
-export default function Hero({ onAsk, onAskVisible }) {
+export default function Hero({ onAsk, onAskVisible, onMatch, onMatchNear }) {
   const { chosen, wheelProps, rowProps } = useWheel({ count: roles.length, geometry: GEOMETRY })
   const { canInstall, install } = useInstall()
   const askRef = useRef(null)
@@ -49,13 +49,18 @@ export default function Hero({ onAsk, onAskVisible }) {
         <p className="proof" aria-live="polite">
           {roles[chosen].say}
         </p>
-        <button type="button" className="box" ref={askRef} aria-haspopup="dialog" {...onAsk}>
-          <Orb size="50px" />
-          <span>Ask my AI anything</span>
-          <span className="go">
-            <Icon name="up" weight={2.6} />
-          </span>
-        </button>
+        <div className="asks">
+          <button type="button" className="box" ref={askRef} aria-haspopup="dialog" {...onAsk}>
+            <Orb size="50px" />
+            <span>Ask my AI anything</span>
+            <span className="go">
+              <Icon name="up" weight={2.6} />
+            </span>
+          </button>
+          <button type="button" className="btn quiet" aria-haspopup="dialog" onPointerEnter={onMatchNear} onFocus={onMatchNear} onClick={onMatch}>
+            Match your job
+          </button>
+        </div>
       </div>
     </section>
   )

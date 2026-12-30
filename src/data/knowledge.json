@@ -56,7 +56,7 @@
   },
   {
     "id": "testing",
-    "keys": "test tests testing tdd jest supertest unit integration e2e quality coverage qa bug bugs টেস্ট",
+    "keys": "test tests testing tdd jest supertest unit integration e2e quality clean maintainable coverage qa bug bugs টেস্ট",
     "text": "He writes unit, integration and end-to-end tests with Jest and SuperTest and has pushed his team towards writing tests first. His résumé puts coverage at about 80% across unit, integration and end-to-end tests, and about 75% on the critical service paths. Releases are blocked until the tests pass. For AI features he keeps a fixed set of questions and checks the answers after each change."
   },
   {
@@ -91,7 +91,7 @@
   },
   {
     "id": "frontend",
-    "keys": "frontend front-end react nextjs next css tailwind ui ux interface web website redux fullstack full-stack ফ্রন্টএন্ড",
+    "keys": "frontend front-end react nextjs next css tailwind ui ux interface responsive dashboard dashboards web website redux fullstack full-stack ফ্রন্টএন্ড",
     "text": "He is backend first, and builds complete products with React and Next.js: Amader Hatiya, admin tools and this website are examples. He has contributed to the StarConnect web app too."
   },
   {
@@ -115,8 +115,13 @@
     "text": "The headline is \"Not yet.\", followed by what he uses instead: Rust is not among his tools, TypeScript and Node.js are his strongest, and he is learning Go."
   },
   {
+    "id": "laravel",
+    "keys": "laravel php eloquent artisan লারাভেল",
+    "text": "He has worked in StarConnect's Laravel services since 2025, next to his main work in TypeScript: data models and seeders, scheduled commands and publishing messages to RabbitMQ. It is hands-on work, but Laravel is not his main stack."
+  },
+  {
     "id": "other-languages",
-    "keys": "java php laravel c# dotnet .net ruby rails scala elixir spring angular vue c c++ cpp জাভা",
+    "keys": "java c# dotnet .net ruby rails scala elixir spring angular vue c c++ cpp জাভা",
     "text": "No professional work with Java, C#, Ruby, Angular or Vue is on record. He has solved practice problems in C and C++. TypeScript is his main language."
   },
   {

@@ -7,11 +7,16 @@ import { partsOf, plainText } from './links'
 import { questionsLeft } from './problems'
 import { splitAnswer } from './useChat'
 
+const LONGEST_QUESTION = 500 // what is longer when pasted is a job post
+
 export const statusOf = (isBusy) => (isBusy ? 'Checking his work' : 'Knows his real work')
 
-export function Starters({ ask, className }) {
+export function Starters({ ask, onMatch, className }) {
   return (
     <div className={className}>
+      <button type="button" className="btn starter-match" aria-haspopup="dialog" onClick={() => onMatch()}>
+        Match your job
+      </button>
       {assistant.starters.map((text) => (
         <button key={text} type="button" className="btn quiet starter" onClick={() => ask(text)}>
           {text}
@@ -91,10 +96,16 @@ export function Log({ messages, isBusy, orbSize, children }) {
   )
 }
 
-export function Composer({ chat, inputRef }) {
+export function Composer({ chat, inputRef, onMatch }) {
   function send(event) {
     event.preventDefault()
     chat.ask(chat.draft)
+  }
+  function paste(event) {
+    const text = event.clipboardData.getData('text').trim()
+    if (text.length <= LONGEST_QUESTION) return
+    event.preventDefault()
+    onMatch(text)
   }
   return (
     <form className="composer" onSubmit={send}>
@@ -107,12 +118,13 @@ export function Composer({ chat, inputRef }) {
           ref={inputRef}
           className="say"
           type="text"
-          maxLength={500}
+          maxLength={LONGEST_QUESTION}
           autoComplete="off"
           enterKeyHint="send"
           placeholder="Can he…"
           value={chat.draft}
           onInput={(event) => chat.setDraft(event.currentTarget.value)}
+          onPaste={paste}
         />
         <button type="submit" className="go" aria-label="Send">
           <Icon name="up" weight={2.6} />

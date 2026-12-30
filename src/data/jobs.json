@@ -1,0 +1,213 @@
+[
+  {
+    "id": "backend",
+    "label": "Backend",
+    "text": "Senior Backend Engineer\n\nWe run a booking platform, and we need someone to own the services behind it.\n\nWhat you need\n4+ years building backend services\nStrong TypeScript and Node.js, ideally NestJS\nPostgreSQL or MySQL, and you know why a query is slow\nMicroservices that talk over RabbitMQ\nDocker and Kubernetes on AWS\nAutomated tests, and code review as a habit\n\nNice to have\nPayment integrations such as Stripe\nGraphQL\nTerraform",
+    "items": [
+      {
+        "quote": "4+ years",
+        "proof": "years",
+        "nice": false
+      },
+      {
+        "quote": "TypeScript",
+        "proof": "typescript",
+        "nice": false
+      },
+      {
+        "quote": "Node.js",
+        "proof": "nodejs",
+        "nice": false
+      },
+      {
+        "quote": "NestJS",
+        "proof": "nestjs",
+        "nice": false
+      },
+      {
+        "quote": "PostgreSQL",
+        "proof": "postgresql",
+        "nice": false
+      },
+      {
+        "quote": "MySQL",
+        "proof": "mysql",
+        "nice": false
+      },
+      {
+        "quote": "Microservices",
+        "proof": "microservices",
+        "nice": false
+      },
+      {
+        "quote": "RabbitMQ",
+        "proof": "rabbitmq",
+        "nice": false
+      },
+      {
+        "quote": "Docker",
+        "proof": "docker",
+        "nice": false
+      },
+      {
+        "quote": "Kubernetes",
+        "proof": "kubernetes",
+        "nice": false
+      },
+      {
+        "quote": "AWS",
+        "proof": "aws",
+        "nice": false
+      },
+      {
+        "quote": "Automated tests",
+        "proof": "tests",
+        "nice": false
+      },
+      {
+        "quote": "code review",
+        "proof": "code-review",
+        "nice": false
+      },
+      {
+        "quote": "Payment integrations",
+        "proof": "payments",
+        "nice": true
+      },
+      {
+        "quote": "GraphQL",
+        "proof": "graphql",
+        "nice": true
+      },
+      {
+        "quote": "Terraform",
+        "proof": "terraform",
+        "nice": true
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "AI engineer",
+    "text": "Forward Deployed AI Engineer\n\nYou will sit with our customers, find the problem, and ship the fix with an LLM behind it.\n\nWhat you need\n3+ years of software engineering\nLLM features that run in production\nRAG and embeddings, with evals to prove they work\nTool calling with checked output\nTypeScript and Python\nJoining customer calls without a script\nClear written English\n\nNice to have\nAWS Bedrock\nPyTorch\nReal-time apps with WebSockets",
+    "items": [
+      {
+        "quote": "3+ years",
+        "proof": "years",
+        "nice": false
+      },
+      {
+        "quote": "LLM features that run in production",
+        "proof": "llm",
+        "nice": false
+      },
+      {
+        "quote": "RAG and embeddings",
+        "proof": "rag",
+        "nice": false
+      },
+      {
+        "quote": "evals",
+        "proof": "evals",
+        "nice": false
+      },
+      {
+        "quote": "Tool calling",
+        "proof": "tool-calling",
+        "nice": false
+      },
+      {
+        "quote": "TypeScript",
+        "proof": "typescript",
+        "nice": false
+      },
+      {
+        "quote": "Python",
+        "proof": "python",
+        "nice": false
+      },
+      {
+        "quote": "customer calls",
+        "proof": "customers",
+        "nice": false
+      },
+      {
+        "quote": "written English",
+        "proof": "english",
+        "nice": false
+      },
+      {
+        "quote": "AWS Bedrock",
+        "proof": "bedrock",
+        "nice": true
+      },
+      {
+        "quote": "PyTorch",
+        "proof": "model-training",
+        "nice": true
+      },
+      {
+        "quote": "WebSockets",
+        "proof": "websockets",
+        "nice": true
+      }
+    ]
+  },
+  {
+    "id": "android",
+    "label": "Android",
+    "text": "Android Developer\n\nOur app has a million users. Help us make it faster.\n\nWhat you need\n5+ years of native Android development\nKotlin and Java\nJetpack Compose\nREST APIs\nPublished apps on Google Play\n\nNice to have\nReact Native\nCI/CD with GitHub Actions\nFigma",
+    "items": [
+      {
+        "quote": "5+ years",
+        "proof": "years",
+        "nice": false
+      },
+      {
+        "quote": "native Android development",
+        "proof": "android",
+        "nice": false
+      },
+      {
+        "quote": "Kotlin",
+        "proof": "kotlin",
+        "nice": false
+      },
+      {
+        "quote": "Java",
+        "proof": "java",
+        "nice": false
+      },
+      {
+        "quote": "Jetpack Compose",
+        "proof": "compose",
+        "nice": false
+      },
+      {
+        "quote": "REST APIs",
+        "proof": "rest",
+        "nice": false
+      },
+      {
+        "quote": "Published apps",
+        "proof": "published-apps",
+        "nice": false
+      },
+      {
+        "quote": "React Native",
+        "proof": "react-native",
+        "nice": true
+      },
+      {
+        "quote": "CI/CD",
+        "proof": "ci-cd",
+        "nice": true
+      },
+      {
+        "quote": "Figma",
+        "proof": "design-tools",
+        "nice": true
+      }
+    ]
+  }
+]

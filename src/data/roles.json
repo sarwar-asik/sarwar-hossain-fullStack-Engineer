@@ -1,22 +1,23 @@
 [
   {
+    "name": "Full-stack engineer",
+    "say": "I design, build and run an app for a whole island."
+  },
+  {
     "name": "AI engineer",
     "say": "I built an AI assistant that can’t make up a price."
   },
   {
-    "name": "Forward deployed engineer",
-    "say": "I join the customer call, then fix the integration."
+    "name": "DevOps engineer",
+    "say": "I automate the deployment and monitoring of the application."
   },
   {
     "name": "Backend engineer",
     "say": "I cut a response time from 800 ms to 200 ms."
   },
+
   {
-    "name": "Full-stack engineer",
-    "say": "I design, build and run an app for a whole island."
-  },
-  {
-    "name": "Platform engineer",
-    "say": "I set up the tracing and alerts that catch it first."
+    "name": "Forward deployed engineer",
+    "say": "I join the customer call, then fix the integration."
   }
 ]

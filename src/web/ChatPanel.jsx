@@ -10,8 +10,8 @@ import './chat.css'
  * The chat, in a panel above its button. It stays mounted once opened, so opening and closing
  * are plain CSS transitions that can turn around halfway. The page behind it stays usable.
  */
-export default function ChatPanel({ isOpen, onClose }) {
-  const chat = useChat()
+export default function ChatPanel({ isOpen, draft, onClose, onMatch }) {
+  const chat = useChat(draft)
   const panelRef = useRef(null)
   const inputRef = useRef(null)
   const [isPlaced, setIsPlaced] = useState(false)
@@ -52,9 +52,9 @@ export default function ChatPanel({ isOpen, onClose }) {
         </button>
       </header>
       <Log messages={chat.messages} isBusy={chat.isBusy} orbSize="64px">
-        <Starters ask={askStarter} className="starters" />
+        <Starters ask={askStarter} onMatch={onMatch} className="starters" />
       </Log>
-      <Composer chat={chat} inputRef={inputRef} />
+      <Composer chat={chat} inputRef={inputRef} onMatch={onMatch} />
     </section>
   )
 }

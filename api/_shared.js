@@ -13,6 +13,22 @@ export function isForeign(request) {
   return !URL.canParse(origin) || new URL(origin).host !== request.headers.get('host')
 }
 
+/** Reads the body, but gives up as soon as it is larger than any real request. */
+export async function readBody(request, maxBytes) {
+  const chunks = []
+  let size = 0
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength
+    if (size > maxBytes) return { isTooLarge: true }
+    chunks.push(chunk)
+  }
+  try {
+    return { json: JSON.parse(Buffer.concat(chunks).toString('utf8')) }
+  } catch {
+    return { json: null }
+  }
+}
+
 /** Vercel sets x-real-ip itself, so a visitor cannot choose it. */
 const addressOf = (request) => request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown'
 

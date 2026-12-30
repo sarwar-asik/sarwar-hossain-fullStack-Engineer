@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { Readable } from 'node:stream'
 import { defineConfig, loadEnv } from 'vite'
 import chat from './api/chat.js'
+import match from './api/match.js'
 import visitors from './api/visitors.js'
 import vercel from './vercel.json' with { type: 'json' }
 
@@ -9,7 +10,7 @@ import vercel from './vercel.json' with { type: 'json' }
 function localApi(env) {
   const visitor = `local-${Date.now()}` // each start gets its own question limit
   function use(server) {
-    for (const [path, { fetch: handle }] of Object.entries({ '/api/chat': chat, '/api/visitors': visitors })) {
+    for (const [path, { fetch: handle }] of Object.entries({ '/api/chat': chat, '/api/match': match, '/api/visitors': visitors })) {
       server.middlewares.use(path, async (req, res) => {
         const hasBody = req.method !== 'GET' && req.method !== 'HEAD'
         const request = new Request(`http://${req.headers.host}${path}`, {

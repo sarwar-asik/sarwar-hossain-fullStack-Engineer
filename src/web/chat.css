@@ -14,6 +14,7 @@
   .empty { padding: 20px 0 8px; }
   .empty h2 { margin: 18px 0 20px; font: 600 34px/1.06 var(--narrow); font-stretch: 75%; letter-spacing: -.025em; text-wrap: balance; }
   .starters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .starter-match { min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: 16px; }
   .starter { min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: 16px; }
   .starter:hover { background: #e2e7ed; }
   .turn { padding: 12px 0 8px; }

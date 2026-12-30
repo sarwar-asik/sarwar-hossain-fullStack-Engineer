@@ -72,8 +72,8 @@ button { touch-action: manipulation; }
 .update-go { padding: 0 20px; background: var(--bg); color: var(--ink); }
 .update-no { display: flex; align-items: center; justify-content: center; width: 44px; background: none; color: var(--bg); }
 @keyframes update-in { from { opacity: 0; transform: translateY(20px); } }
-/* Waits while the chat is open on a phone, where it would cover the text box */
-#phone:has(.sheet) ~ * > .update { display: none; }
+/* Waits while the chat or the job match is open on a phone, where it would cover the buttons */
+#phone:has(.sheet, .match) ~ * > .update { display: none; }
 @media (min-width: 720px) {
   .update { left: 24px; right: auto; bottom: 24px; width: 360px; }
 }

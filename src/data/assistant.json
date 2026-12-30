@@ -1,5 +1,6 @@
 {
   "questionsPerDay": 25,
+  "jobsPerDay": 5,
   "starters": [
     "Can he speed up our API?",
     "Can he stop AI making things up?",

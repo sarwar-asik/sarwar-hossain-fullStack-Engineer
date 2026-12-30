@@ -8,8 +8,8 @@ import { GLIDE_MS, slide } from './slide'
 import { usePan } from './usePan'
 
 /** The chat, on a sheet that slides up. Drag its top down to close it. */
-export default function ChatSheet({ isOpen, stageRef, onClose, onGone }) {
-  const chat = useChat()
+export default function ChatSheet({ isOpen, draft, stageRef, onClose, onGone, onMatch }) {
+  const chat = useChat(draft)
   const sheetRef = useRef(null)
   const scrimRef = useRef(null)
   const doneRef = useRef(null)
@@ -65,8 +65,8 @@ export default function ChatSheet({ isOpen, stageRef, onClose, onGone }) {
           </div>
         </div>
         <Log messages={chat.messages} isBusy={chat.isBusy} orbSize="128px" />
-        <Starters ask={chat.ask} className="chips" />
-        <Composer chat={chat} />
+        <Starters ask={chat.ask} onMatch={onMatch} className="chips" />
+        <Composer chat={chat} onMatch={onMatch} />
       </div>
     </>
   )

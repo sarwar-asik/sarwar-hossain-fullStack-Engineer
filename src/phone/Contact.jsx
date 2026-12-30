@@ -37,52 +37,53 @@ export default function Contact() {
           </p>
         )}
       </div>
-      <div className="pair topics" role="group" aria-label="What are you writing about?">
-        {topics.map(({ label, isOn, pick }) => (
-          <button key={label} type="button" aria-pressed={isOn} onClick={pick}>
-            {label}
-          </button>
-        ))}
+      <div className="group write">
+        <h3 id="write-topic">{contact.ask}</h3>
+        <div className="pair topics" role="group" aria-labelledby="write-topic">
+          {topics.map(({ label, isOn, pick }) => (
+            <button key={label} type="button" aria-pressed={isOn} onClick={pick}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="draft">
+          <p aria-live="polite" ref={draftRef}>
+            {draft}
+          </p>
+        </div>
+        <div className="reaches">
+          <a className="cta press" href={mailTo}>
+            <BrandIcon name="Email" size={22} />
+            Email
+          </a>
+          <a className="cta press" href={whatsappTo} target="_blank" rel="noopener">
+            <BrandIcon name="WhatsApp" size={22} />
+            WhatsApp
+          </a>
+        </div>
       </div>
-      <div className="draft">
-        <p aria-live="polite" ref={draftRef}>
-          {draft}
-        </p>
-      </div>
-      <div className="reaches">
-        <a className="cta press" href={mailTo}>
-          <BrandIcon name="Email" size={22} />
-          Email
-        </a>
-        <a className="cta press" href={whatsappTo} target="_blank" rel="noopener">
-          <BrandIcon name="WhatsApp" size={23} />
-          WhatsApp
-        </a>
-      </div>
-      <div className="group profiles" style={{ '--rows': profile.social.length }}>
-        {profile.social.map(({ name, handle, url }) => (
-          <a key={name} href={url} target="_blank" rel="noopener">
-            <BrandIcon name={name} size={26} />
-            <b>{name}</b>
-            <span>{handle}</span>
-            <Icon name="right" size={16} />
+      <div className="profiles">
+        {profile.social.map(({ name, url }) => (
+          <a key={name} className="press" href={url} target="_blank" rel="noopener">
+            <BrandIcon name={name} size={24} />
+            {name}
           </a>
         ))}
       </div>
-      <div className="group profiles" style={{ '--rows': canInstall || isByHand ? 3 : 2 }}>
+      <div className="group rows">
         <CopyAddress />
         <a href={profile.resumeUrl} target="_blank" rel="noopener">
           <b>Résumé</b>
           <Icon name="right" size={16} />
         </a>
         {canInstall && (
-          <button type="button" className="row-button" onClick={install}>
+          <button type="button" onClick={install}>
             <b>Get the app</b>
             <span>Full screen, works offline</span>
           </button>
         )}
         {!canInstall && isByHand && (
-          <p className="row-button">
+          <p>
             <b>Get the app</b>
             <span>Share, then Add to Home Screen</span>
           </p>

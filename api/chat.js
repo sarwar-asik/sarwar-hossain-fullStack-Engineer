@@ -3,29 +3,24 @@ import profile from '../src/data/profile.json' with { type: 'json' }
 import projects from '../src/data/projects.json' with { type: 'json' }
 import skills from '../src/data/skills.json' with { type: 'json' }
 import { LINKS } from '../src/chat/links.js'
+import { askGroq, limitOf } from './_groq.js'
+import { DAY, MINUTE, limiter, refuse } from './_limits.js'
 import { findNotes } from './_notes.js'
-import { isForeign, redis, reply, visitorId } from './_shared.js'
+import { isForeign, readBody, reply } from './_shared.js'
 
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
 const UPSTREAM_TIMEOUT_MS = 20_000
-// Groq gives each model its own small budget per minute, so the second steps in when the first is busy or hangs.
-// The larger one writes better Bangla and keeps to the notes more closely.
-const MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']
 const START_TIMEOUTS_MS = [6_000, 12_000]
-const SHORT_WAIT_SECONDS = 120
 const MAX_BODY_BYTES = 16_000
 const MAX_TURNS = 8
 const MAX_QUESTION = 500
 const MAX_ANSWER = 1000
 
-const MINUTE = 60
-const DAY = 24 * 60 * 60
-// Groq allows 100 questions a day for each of the two models. The limit for the whole site stays below that sum.
-const LIMITS = [
+// Groq allows 100 requests a day for each of the two models. The site limits here and in match.js together stay below that sum.
+const { count, giveBack } = limiter('chat', [
   { name: 'minute', scope: 'visitor', max: 6, seconds: MINUTE },
   { name: 'day', scope: 'visitor', max: assistant.questionsPerDay, seconds: DAY },
   { name: 'site', scope: 'site', max: 150, seconds: DAY },
-]
+])
 
 const lines = (items, describe) => items.map((item) => `- ${describe(item)}`).join('\n')
 
@@ -70,22 +65,6 @@ function toMessages(history) {
   return messages
 }
 
-/** Reads the body, but gives up as soon as it is larger than any real conversation. */
-async function readBody(request) {
-  const chunks = []
-  let size = 0
-  for await (const chunk of request.body ?? []) {
-    size += chunk.byteLength
-    if (size > MAX_BODY_BYTES) return { isTooLarge: true }
-    chunks.push(chunk)
-  }
-  try {
-    return { json: JSON.parse(Buffer.concat(chunks).toString('utf8')) }
-  } catch {
-    return { json: null }
-  }
-}
-
 /** Accepts only user and assistant turns, so a caller cannot add its own system message. */
 function readHistory(body) {
   if (!Array.isArray(body?.messages)) return null
@@ -96,70 +75,11 @@ function readHistory(body) {
   return history.at(-1)?.role === 'user' ? history : null
 }
 
-/** Counts this question. Gives the counters, the one whose limit it breaks if any, and how many questions the visitor has left today. */
-async function count(request) {
-  const visitor = await visitorId(request)
-  const now = Math.floor(Date.now() / 1000)
-  const counters = LIMITS.map((limit) => {
-    const period = Math.floor(now / limit.seconds)
-    return {
-      ...limit,
-      key: `portfolio:chat:${limit.name}:${limit.scope === 'site' ? 'all' : visitor}:${period}`,
-      resetsAt: (period + 1) * limit.seconds,
-    }
-  })
-  const results = await redis(
-    counters.flatMap(({ key, seconds }) => [
-      ['INCR', key],
-      ['EXPIRE', key, String(seconds)],
-    ]),
-  )
-  const isOver = ({ max }, i) => results[i * 2] > max
-  const daily = counters.map(({ max }, i) => max - results[i * 2]).filter((_, i) => counters[i].seconds === DAY)
-  return { counters, broken: counters.find(isOver), left: Math.max(0, Math.min(...daily)) }
-}
-
-/** A question that got no answer must not use up the day, neither the visitor's nor everyone's. */
-async function giveBack(counters, broken) {
-  const keys = counters.filter((counter) => counter.seconds === DAY && counter !== broken).map(({ key }) => key)
-  await redis(keys.map((key) => ['DECR', key])).catch((error) => console.error('Question not given back:', error.message))
-}
-
-/** Asks each model in turn until one starts to answer. The text itself may take until UPSTREAM_TIMEOUT_MS. */
-async function askGroq(messages, visitorGone) {
-  const isOver = AbortSignal.any([visitorGone, AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)])
-  let refusal
-  for (const [i, model] of MODELS.entries()) {
-    const attempt = new AbortController()
-    const timer = setTimeout(() => attempt.abort(), START_TIMEOUTS_MS[i])
-    try {
-      const response = await fetch(GROQ_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-        body: JSON.stringify({ model, messages, reasoning_effort: 'low', stream: true, max_tokens: 600, temperature: 0.3 }),
-        signal: AbortSignal.any([isOver, attempt.signal]),
-      })
-      if (response.ok) return response
-      console.error(`Groq answered ${response.status} for ${model}`)
-      // Being busy is the more useful thing to tell the visitor
-      if (refusal?.status !== 429) refusal = response
-    } catch (error) {
-      console.error(`Groq did not answer for ${model}:`, error.message)
-      if (isOver.aborted) break
-    } finally {
-      clearTimeout(timer)
-    }
-  }
-  return refusal
-}
-
-const refuse = (limit, resetsAt) => reply(429, JSON.stringify({ limit, resetsAt }), { 'Content-Type': 'application/json' })
-
 async function handle(request) {
   if (request.method !== 'POST') return reply(405, 'Method Not Allowed', { Allow: 'POST' })
   if (isForeign(request)) return reply(403, 'Forbidden')
 
-  const { isTooLarge, json } = await readBody(request)
+  const { isTooLarge, json } = await readBody(request, MAX_BODY_BYTES)
   if (isTooLarge) return reply(413, 'Payload Too Large')
   const history = readHistory(json)
   if (!history) return reply(400, 'Bad Request')
@@ -178,12 +98,12 @@ async function handle(request) {
     return refuse(broken.name, broken.resetsAt)
   }
 
-  const upstream = await askGroq(toMessages(history), request.signal)
+  const upstream = await askGroq(
+    { messages: toMessages(history), stream: true, max_tokens: 600, temperature: 0.3 },
+    { startTimeouts: START_TIMEOUTS_MS, timeout: UPSTREAM_TIMEOUT_MS, visitorGone: request.signal },
+  )
   if (!upstream?.ok) await giveBack(counters)
-  if (upstream?.status === 429) {
-    const isShort = Number(upstream.headers.get('retry-after') ?? Infinity) <= SHORT_WAIT_SECONDS
-    return refuse(isShort ? 'busy' : 'site')
-  }
+  if (upstream?.status === 429) return refuse(limitOf(upstream))
   if (!upstream?.ok) return reply(502, 'Service unavailable')
   return reply(200, upstream.body, { 'Content-Type': 'text/event-stream; charset=utf-8', 'X-Questions-Left': String(left) })
 }

@@ -42,12 +42,19 @@ const toHistory = (messages) =>
       { role: 'assistant', content: m.answer },
     ])
 
-export function useChat() {
+/** `given` is { text }, a question to put in the box. A new object puts it there again. */
+export function useChat(given) {
   const [messages, setMessages] = useState(kept)
-  const [draft, setDraft] = useState('')
+  const [draft, setDraft] = useState(given?.text ?? '')
+  const [taken, setTaken] = useState(given)
   const [isBusy, setIsBusy] = useState(false)
   const [left, setLeft] = useState(keptLeft)
   const request = useRef(null)
+
+  if (given && given !== taken) {
+    setTaken(given)
+    setDraft(given.text)
+  }
 
   useEffect(() => {
     if (!isBusy) kept = messages

@@ -20,6 +20,7 @@
   .say-more { margin: 4px 0 0; font-size: 18px; line-height: 1.42; font-weight: 500; overflow-wrap: anywhere; }
   .mail-instead { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; padding: 0 20px; border-radius: 24px; background: #000; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
   .chips button { min-height: 46px; border-radius: 23px; }
+  .chips .starter-match { background: #000; color: #fff; }
   .composer { margin: 0; padding: 0 12px calc(env(safe-area-inset-bottom) + 12px); }
   .composer-box { display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 20px; border-radius: 30px; background: #eef1f5; }
   .composer .go { flex: none; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: #000; color: #fff; }
