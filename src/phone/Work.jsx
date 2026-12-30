@@ -11,15 +11,19 @@ const SIDES = [
   { value: 'challenges', label: 'Challenges' },
   { value: 'projects', label: 'Projects' },
 ]
+const LEADS = { challenges: 'Challenges I solved. Try one.', projects: 'Things I built. Open one.' }
 const [starconnect, doob] = projects
 
 function Challenge({ demo, isDark, onOpen, children }) {
   return (
     <button type="button" className={`group press challenge ${isDark ? 'dark' : ''}`} onClick={onOpen}>
-      {children}
-      <span className="challenge-foot">
-        <span>{demo.short}</span>
+      <span className="challenge-top">
+        {children}
         <em>Try</em>
+      </span>
+      <span>
+        <b>{demo.short}</b>
+        <small>{demo.how}</small>
       </span>
     </button>
   )
@@ -55,6 +59,7 @@ export default function Work({ isShown, onChallenge, onProject }) {
   return (
     <>
       <h2 className="title">Work</h2>
+      <p className="lead">{LEADS[side]}</p>
       <Pair options={SIDES} value={side} onChange={setSide} />
       <div className="column" ref={ref}>
         {isProjects ? (

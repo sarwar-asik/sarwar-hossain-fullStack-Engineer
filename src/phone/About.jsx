@@ -11,6 +11,7 @@ const SIDES = [
   { value: 'experience', label: 'Experience' },
   { value: 'skills', label: 'Skills' },
 ]
+const LEADS = { experience: 'Where I have worked, year by year.', skills: 'What I work with. Open one.' }
 const MOTION = { selector: '.career > *', slide: 44, duration: 240 }
 
 function Career({ isShown }) {
@@ -83,6 +84,7 @@ export default function About({ isShown }) {
   return (
     <>
       <h2 className="title">About</h2>
+      <p className="lead">{LEADS[side]}</p>
       <Pair options={SIDES} value={side} onChange={setSide} />
       {side === 'experience' ? <Career isShown={isShown} /> : <Skills />}
     </>
